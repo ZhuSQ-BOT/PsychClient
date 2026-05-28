@@ -1,0 +1,3 @@
+C:\APP\QT\Tools\CMake_64\bin\cmake.exe -E rm -f CMakeFiles\psych_client.dir/objects.a
+C:\APP\QT\Tools\mingw1310_64\bin\ar.exe qc CMakeFiles\psych_client.dir/objects.a @CMakeFiles\psych_client.dir\objects1.rsp
+C:\APP\QT\Tools\mingw1310_64\bin\g++.exe -g -Wl,--whole-archive CMakeFiles\psych_client.dir/objects.a -Wl,--no-whole-archive -o psych_client.exe -Wl,--out-implib,libpsych_client.dll.a -Wl,--major-image-version,0,--minor-image-version,0 @CMakeFiles\psych_client.dir\linkLibs.rsp

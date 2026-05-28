@@ -1,0 +1,147 @@
+#ifndef ADMIN_PAGE_H
+#define ADMIN_PAGE_H
+
+#include <QWidget>
+#include <QTabWidget>
+#include <QTableWidget>
+#include <QPushButton>
+#include <QLabel>
+#include <QComboBox>
+#include <QLineEdit>
+#include <QTextEdit>
+#include <QVector>
+
+struct DashboardStats {
+    int totalUsers = 0;
+    int activeUsers = 0;
+    int totalAssessments = 0;
+    int totalAppointments = 0;
+    int totalPosts = 0;
+    int pendingReports = 0;
+};
+
+struct ManagedUser {
+    int userId = 0;
+    QString username;
+    QString role;       // "user", "counselor", "admin"
+    QString status;     // "active", "banned", "inactive"
+    QString joinDate;
+    QString lastLogin;
+    int assessmentCount = 0;
+    int postCount = 0;
+};
+
+struct ContentReport {
+    int reportId = 0;
+    int targetId = 0;       // post or reply id
+    QString type;           // "post", "reply"
+    QString reporterName;
+    QString reason;
+    QString status;         // "pending", "resolved", "dismissed"
+    QString reportDate;
+};
+
+struct SystemLog {
+    int logId = 0;
+    QString timestamp;
+    QString level;          // "INFO", "WARNING", "ERROR"
+    QString module;
+    QString message;
+};
+
+class AdminPage : public QWidget {
+    Q_OBJECT
+
+public:
+    explicit AdminPage(QWidget* parent = nullptr);
+    ~AdminPage() override = default;
+
+    void loadMockData();
+
+    // Widget accessors for testing
+    QTabWidget* tabWidget() const { return m_tabWidget; }
+    QTableWidget* userTable() const { return m_userTable; }
+    QTableWidget* reportTable() const { return m_reportTable; }
+    QTableWidget* logTable() const { return m_logTable; }
+    QComboBox* userRoleFilter() const { return m_userRoleFilter; }
+    QComboBox* userStatusFilter() const { return m_userStatusFilter; }
+    QComboBox* logLevelFilter() const { return m_logLevelFilter; }
+    QLabel* totalUsersLabel() const { return m_totalUsersLabel; }
+    QLabel* activeUsersLabel() const { return m_activeUsersLabel; }
+    QLabel* totalAssessmentsLabel() const { return m_totalAssessmentsLabel; }
+    QLabel* pendingReportsLabel() const { return m_pendingReportsLabel; }
+    QPushButton* banButton() const { return m_banButton; }
+    QPushButton* unbanButton() const { return m_unbanButton; }
+    QPushButton* resolveButton() const { return m_resolveButton; }
+    QPushButton* dismissButton() const { return m_dismissButton; }
+
+    DashboardStats stats() const { return m_stats; }
+    int userCount() const;
+    ManagedUser getUser(int index) const;
+    int reportCount() const;
+    ContentReport getReport(int index) const;
+    int logCount() const;
+    SystemLog getLog(int index) const;
+
+    void banUser(int index);
+    void unbanUser(int index);
+    void resolveReport(int index);
+    void dismissReport(int index);
+    void filterUsers(const QString& role, const QString& status);
+    void filterLogs(const QString& level);
+
+private slots:
+    void onBanClicked();
+    void onUnbanClicked();
+    void onResolveClicked();
+    void onDismissClicked();
+    void onUserRoleFilterChanged();
+    void onLogLevelFilterChanged();
+
+private:
+    void setupUi();
+    void setupDashboardTab();
+    void setupUserManagementTab();
+    void setupContentModerationTab();
+    void setupSystemLogsTab();
+    void populateDashboard();
+    void populateUsers();
+    void populateReports();
+    void populateLogs();
+
+    DashboardStats m_stats;
+    QVector<ManagedUser> m_users;
+    QVector<ContentReport> m_reports;
+    QVector<SystemLog> m_logs;
+
+    // Filtered views
+    QVector<ManagedUser*> m_filteredUsers;
+    QVector<ContentReport*> m_filteredReports;
+    QVector<SystemLog*> m_filteredLogs;
+
+    QTabWidget* m_tabWidget;
+
+    // Dashboard tab
+    QLabel* m_totalUsersLabel;
+    QLabel* m_activeUsersLabel;
+    QLabel* m_totalAssessmentsLabel;
+    QLabel* m_pendingReportsLabel;
+
+    // User management tab
+    QComboBox* m_userRoleFilter;
+    QComboBox* m_userStatusFilter;
+    QTableWidget* m_userTable;
+    QPushButton* m_banButton;
+    QPushButton* m_unbanButton;
+
+    // Content moderation tab
+    QTableWidget* m_reportTable;
+    QPushButton* m_resolveButton;
+    QPushButton* m_dismissButton;
+
+    // System logs tab
+    QComboBox* m_logLevelFilter;
+    QTableWidget* m_logTable;
+};
+
+#endif // ADMIN_PAGE_H
