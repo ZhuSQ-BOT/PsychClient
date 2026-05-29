@@ -10,6 +10,7 @@
 #include <QTextEdit>
 #include <QStackedWidget>
 #include <QVector>
+#include <QDateTimeEdit>
 
 struct Counselor {
     int counselorId = 0;
@@ -19,20 +20,10 @@ struct Counselor {
     QString bio;
 };
 
-struct TimeSlot {
-    int slotId = 0;
-    int counselorId = 0;
-    QString date;
-    QString startTime;
-    QString endTime;
-    bool isAvailable = true;
-};
-
 struct Appointment {
     int appointmentId = 0;
     int counselorId = 0;
     QString counselorName;
-    int slotId = 0;
     QString date;
     QString time;
     QString status;  // "pending", "confirmed", "completed", "cancelled"
@@ -46,11 +37,11 @@ public:
     explicit AppointmentPage(QWidget* parent = nullptr);
     ~AppointmentPage() override = default;
 
-    void loadMockData();
+    void loadData();
 
     // Widget accessors for testing
     QListWidget* counselorList() const { return m_counselorList; }
-    QTableWidget* slotTable() const { return m_slotTable; }
+    QTableWidget* slotTable() const { return m_appointmentTable; }
     QTableWidget* appointmentTable() const { return m_appointmentTable; }
     QPushButton* bookButton() const { return m_bookButton; }
     QPushButton* cancelButton() const { return m_cancelButton; }
@@ -61,22 +52,17 @@ public:
 
     int counselorCount() const;
     Counselor getCounselor(int index) const;
-    int availableSlotCount() const;
-    TimeSlot getSlot(int index) const;
     int appointmentCount() const;
     Appointment getAppointment(int index) const;
 
     void selectCounselor(int index);
-    void selectSlot(int index);
     void bookAppointment(const QString& notes = "");
     void cancelAppointment(int index);
 
     int currentCounselorIndex() const { return m_currentCounselorIndex; }
-    int selectedSlotIndex() const { return m_selectedSlotIndex; }
 
 private slots:
     void onCounselorSelected(int row);
-    void onSlotSelected(int row, int column);
     void onBookClicked();
     void onCancelClicked();
     void onBackToList();
@@ -87,16 +73,13 @@ private:
     void setupBookingView();
     void setupMyAppointmentsView();
     void populateCounselors();
-    void populateSlots();
     void populateAppointments();
+    void loadAppointments();
 
     QVector<Counselor> m_counselors;
-    QVector<TimeSlot> m_allSlots;
-    QVector<TimeSlot> m_filteredSlots;
     QVector<Appointment> m_appointments;
 
     int m_currentCounselorIndex = -1;
-    int m_selectedSlotIndex = -1;
     int m_nextAppointmentId = 100;
 
     QStackedWidget* m_viewStack;
@@ -107,7 +90,7 @@ private:
 
     // Booking view
     QLabel* m_counselorInfoLabel;
-    QTableWidget* m_slotTable;
+    QDateTimeEdit* m_dateTimeEdit;
     QTextEdit* m_notesEdit;
     QPushButton* m_bookButton;
     QPushButton* m_backButton;

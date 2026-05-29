@@ -399,8 +399,19 @@ CMakeFiles/psych_client.dir/src/ui/main_window.cpp.obj: \
  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qabstractbutton.h \
  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QStackedWidget \
  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qstackedwidget.h \
- C:/graduat_design/client/include/ui/assessment_page.h \
+ C:/graduat_design/client/include/ui/login_window.h \
  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QWidget \
+ C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QLineEdit \
+ C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qlineedit.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtGui/qtextcursor.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtGui/qtextformat.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtGui/qpen.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtGui/qtextoption.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QMessageBox \
+ C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qmessagebox.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qdialog.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qdialogbuttonbox.h \
+ C:/graduat_design/client/include/ui/assessment_page.h \
  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QRadioButton \
  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qradiobutton.h \
  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QButtonGroup \
@@ -438,16 +449,16 @@ CMakeFiles/psych_client.dir/src/ui/main_window.cpp.obj: \
  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qlistview.h \
  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QTextEdit \
  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qtextedit.h \
- C:/APP/QT/6.11.1/mingw_64/include/QtGui/qtextoption.h \
- C:/APP/QT/6.11.1/mingw_64/include/QtGui/qtextcursor.h \
- C:/APP/QT/6.11.1/mingw_64/include/QtGui/qtextformat.h \
- C:/APP/QT/6.11.1/mingw_64/include/QtGui/qpen.h \
- C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QLineEdit \
- C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qlineedit.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtCore/QMap \
  C:/graduat_design/client/include/ui/forum_page.h \
  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QComboBox \
  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qcombobox.h \
  C:/graduat_design/client/include/ui/appointment_page.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QDateTimeEdit \
+ C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qdatetimeedit.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtCore/qtimezone.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtCore/qdatetime.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtCore/qcalendar.h \
  C:/graduat_design/client/include/ui/resource_page.h \
  C:/graduat_design/client/include/ui/profile_page.h \
  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QCheckBox \
@@ -475,8 +486,6 @@ CMakeFiles/psych_client.dir/src/ui/main_window.cpp.obj: \
  C:/APP/QT/6.11.1/mingw_64/include/QtCore/qjsonvalue.h \
  C:/APP/QT/6.11.1/mingw_64/include/QtCore/qcborvalue.h \
  C:/APP/QT/6.11.1/mingw_64/include/QtCore/qcborcommon.h \
- C:/APP/QT/6.11.1/mingw_64/include/QtCore/qdatetime.h \
- C:/APP/QT/6.11.1/mingw_64/include/QtCore/qcalendar.h \
  C:/APP/QT/6.11.1/mingw_64/include/QtCore/quuid.h \
  C:/APP/QT/6.11.1/mingw_64/include/QtCore/qjsondocument.h \
  C:/APP/QT/6.11.1/mingw_64/include/QtCore/qjsonparseerror.h \
@@ -485,8 +494,5 @@ CMakeFiles/psych_client.dir/src/ui/main_window.cpp.obj: \
  C:/APP/QT/6.11.1/mingw_64/include/QtCore/QDataStream \
  C:/graduat_design/client/include/protocol.h \
  C:/APP/QT/6.11.1/mingw_64/include/QtCore/QString \
- C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QHBoxLayout \
- C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QMessageBox \
- C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qmessagebox.h \
- C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qdialog.h \
- C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qdialogbuttonbox.h
+ C:/graduat_design/client/include/protocol.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QHBoxLayout

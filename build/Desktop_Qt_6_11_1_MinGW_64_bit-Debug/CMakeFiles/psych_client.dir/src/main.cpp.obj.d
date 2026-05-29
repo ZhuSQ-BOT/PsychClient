@@ -384,5 +384,41 @@ CMakeFiles/psych_client.dir/src/main.cpp.obj: \
  C:/APP/QT/6.11.1/mingw_64/include/QtCore/qvarlengtharray.h \
  C:/APP/QT/6.11.1/mingw_64/include/QtCore/qalloc.h \
  C:/APP/QT/6.11.1/mingw_64/include/QtGui/qguiapplication_platform.h \
+ C:/graduat_design/client/include/ui/login_window.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QWidget \
+ C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qwidget.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtGui/qaction.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtGui/qkeysequence.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtGui/qicon.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtGui/qpalette.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtGui/qbrush.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtGui/qfont.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtCore/qendian.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtGui/qfontmetrics.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtGui/qfontinfo.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtGui/qfontvariableaxis.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qsizepolicy.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QLineEdit \
+ C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qlineedit.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qframe.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtGui/qtextcursor.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtGui/qtextdocument.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtCore/qurl.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtGui/qtextformat.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtGui/qpen.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtGui/qtextoption.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QPushButton \
+ C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qpushbutton.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qabstractbutton.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QLabel \
+ C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qlabel.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtGui/qpicture.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtCore/qiodevice.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QStackedWidget \
+ C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qstackedwidget.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QMessageBox \
+ C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qmessagebox.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qdialog.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qdialogbuttonbox.h \
  C:/graduat_design/client/include/app_config.h \
  C:/APP/QT/6.11.1/mingw_64/include/QtCore/QString

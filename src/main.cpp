@@ -1,8 +1,6 @@
 #include <QApplication>
+#include "ui/login_window.h"
 #include "app_config.h"
-
-// Forward declaration - will be implemented in UI module
-class LoginWindow;
 
 int main(int argc, char *argv[]) {
     QApplication app(argc, argv);
@@ -13,12 +11,14 @@ int main(int argc, char *argv[]) {
     // Set application style
     app.setStyle("Fusion");
 
-    // LoginWindow will be created when UI module is ready
-    // For now, just verify the app starts
     qInfo() << "Psychology Counseling Client starting...";
     qInfo() << "Connecting to server:" << AppConfig::SERVER_HOST
             << "TCP:" << AppConfig::TCP_PORT
             << "WS:" << AppConfig::WS_PORT;
+
+    // Heap-allocated: LoginWindow deletes itself via deleteLater()
+    auto* loginWindow = new LoginWindow();
+    loginWindow->show();
 
     return app.exec();
 }

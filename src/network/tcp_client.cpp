@@ -104,12 +104,16 @@ void TcpClient::processBuffer() {
 
         Message msg;
         if (Message::deserialize(msgData, msg)) {
-            // Check seq-based callback
+            // Check seq-based callback first
             if (m_callbacks.contains(msg.seq())) {
                 auto cb = m_callbacks.take(msg.seq());
                 cb(msg);
             }
-            // Emit for push messages (like incoming chat)
+            // Check push handler (for server-initiated messages)
+            else if (m_pushHandlers.contains(msg.type())) {
+                m_pushHandlers[msg.type()](msg);
+            }
+            // Emit for generic message handling
             emit messageReceived(msg);
         }
     }
@@ -133,4 +137,17 @@ void TcpClient::tryReconnect() {
     if (!isConnected() && !m_host.isEmpty()) {
         m_socket->connectToHost(m_host, m_port);
     }
+}
+
+void TcpClient::registerPushHandler(Protocol::MessageType type, std::function<void(const Message&)> handler) {
+    m_pushHandlers[type] = handler;
+}
+
+void TcpClient::clearSession() {
+    m_userId = -1;
+    m_username.clear();
+    m_nickname.clear();
+    m_token.clear();
+    m_role.clear();
+    m_callbacks.clear();
 }

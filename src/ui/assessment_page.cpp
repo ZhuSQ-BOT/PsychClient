@@ -1,14 +1,81 @@
 #include "ui/assessment_page.h"
+#include "network/tcp_client.h"
 #include <QHBoxLayout>
 #include <QGroupBox>
 #include <QFont>
+#include <QJsonArray>
+#include <QJsonObject>
+#include <QDateTime>
 
 AssessmentPage::AssessmentPage(QWidget* parent) : QWidget(parent) {
     setupUi();
-    loadMockData();
-    m_answers.resize(m_questions.size());
-    m_answers.fill(-1);
-    displayQuestion();
+    m_answers.clear();
+    m_currentIndex = 0;
+    m_selectedAnswer = -1;
+    m_completed = false;
+    m_currentScaleId = 0;
+    m_startedAt = 0;
+}
+
+void AssessmentPage::loadData() {
+    // Request scale list from server
+    QJsonObject payload;
+    TcpClient::instance().send(
+        Message(Protocol::MessageType::GET_SCALES_REQUEST, 0, payload),
+        [this](const Message& response) {
+            QJsonObject resp = response.payload();
+            if (resp["code"].toInt() == 0) {
+                QJsonArray scales = resp["scales"].toArray();
+                if (!scales.isEmpty()) {
+                    // Load the first scale by default
+                    int scaleId = scales[0].toObject()["id"].toInt();
+                    loadScaleDetail(scaleId);
+                }
+            }
+        }
+    );
+}
+
+void AssessmentPage::loadScaleDetail(int scaleId) {
+    QJsonObject payload;
+    payload["scaleId"] = scaleId;
+    m_currentScaleId = scaleId;
+    m_startedAt = QDateTime::currentSecsSinceEpoch();
+
+    TcpClient::instance().send(
+        Message(Protocol::MessageType::GET_SCALE_DETAIL_REQUEST, 0, payload),
+        [this](const Message& response) {
+            QJsonObject resp = response.payload();
+            if (resp["code"].toInt() == 0) {
+                QJsonObject scale = resp["scale"].toObject();
+                m_titleLabel->setText(scale["name"].toString());
+
+                QJsonArray questions = scale["questions"].toArray();
+                m_questions.clear();
+                for (const auto& q : questions) {
+                    QJsonObject qObj = q.toObject();
+                    Question question;
+                    question.id = qObj["id"].toInt();
+                    question.text = qObj["content"].toString();
+
+                    QJsonArray options = qObj["options"].toArray();
+                    for (const auto& opt : options) {
+                        QJsonObject optObj = opt.toObject();
+                        QuestionOption option;
+                        option.label = optObj["label"].toString();
+                        option.value = optObj["value"].toInt();
+                        question.options.append(option);
+                    }
+                    m_questions.append(question);
+                }
+
+                m_answers.resize(m_questions.size());
+                m_answers.fill(-1);
+                m_currentIndex = 0;
+                displayQuestion();
+            }
+        }
+    );
 }
 
 void AssessmentPage::setupUi() {
@@ -17,7 +84,7 @@ void AssessmentPage::setupUi() {
     mainLayout->setSpacing(20);
 
     // Title
-    m_titleLabel = new QLabel("PHQ-9 抑郁症筛查量表");
+    m_titleLabel = new QLabel("加载中...");
     m_titleLabel->setStyleSheet("font-size: 22px; font-weight: bold; color: #1a237e;");
     mainLayout->addWidget(m_titleLabel);
 
@@ -31,7 +98,7 @@ void AssessmentPage::setupUi() {
     m_questionLabel->setWordWrap(true);
     m_questionLabel->setStyleSheet(
         "font-size: 16px; color: #333; padding: 20px; "
-        "background: #fff; border-radius: 8px; border: 1px solid #e0e0e0;"
+        "background: #fff; border-radius: 8px; border:1px solid #e0e0e0;"
     );
     mainLayout->addWidget(m_questionLabel);
 
@@ -112,23 +179,9 @@ void AssessmentPage::setupUi() {
     mainLayout->addStretch();
 }
 
-void AssessmentPage::loadMockData() {
-    m_questions = {
-        {1, "做事时提不起劲或没有兴趣", {
-            {"完全不会", 0}, {"好几天", 1}, {"一半以上的天数", 2}, {"几乎每天", 3}
-        }},
-        {2, "感到心情低落、沮丧或绝望", {
-            {"完全不会", 0}, {"好几天", 1}, {"一半以上的天数", 2}, {"几乎每天", 3}
-        }},
-        {3, "入睡困难、睡不安稳或睡眠过多", {
-            {"完全不会", 0}, {"好几天", 1}, {"一半以上的天数", 2}, {"几乎每天", 3}
-        }}
-    };
-}
-
 void AssessmentPage::displayQuestion() {
     if (m_currentIndex >= m_questions.size()) {
-        showResult();
+        submitAssessment();
         return;
     }
 
@@ -151,7 +204,6 @@ void AssessmentPage::displayQuestion() {
     m_nextButton->setText(m_currentIndex == m_questions.size() - 1 ? "提交" : "下一题");
 }
 
-
 void AssessmentPage::onNextClicked() {
     if (m_selectedAnswer < 0) return;
 
@@ -159,41 +211,71 @@ void AssessmentPage::onNextClicked() {
     m_currentIndex++;
 
     if (m_currentIndex >= m_questions.size()) {
-        showResult();
+        submitAssessment();
     } else {
         displayQuestion();
     }
 }
 
-void AssessmentPage::showResult() {
+void AssessmentPage::submitAssessment() {
+    // Calculate total score
     int totalScore = 0;
     for (int score : m_answers) {
         if (score >= 0) totalScore += score;
     }
 
-    QString severity;
-    QString color;
-    if (totalScore <= 4) { severity = "无抑郁症状"; color = "#4caf50"; }
-    else if (totalScore <= 9) { severity = "轻度抑郁"; color = "#8bc34a"; }
-    else if (totalScore <= 14) { severity = "中度抑郁"; color = "#ff9800"; }
-    else if (totalScore <= 19) { severity = "中重度抑郁"; color = "#f44336"; }
-    else { severity = "重度抑郁"; color = "#b71c1c"; }
+    // Submit to server
+    QJsonObject payload;
+    payload["scaleId"] = m_currentScaleId;
+    payload["startedAt"] = m_startedAt;
+    payload["completedAt"] = QDateTime::currentSecsSinceEpoch();
 
-    m_resultLabel->setStyleSheet(
-        QString("font-size: 16px; color: #333; padding: 30px; "
-                "background: %1; border-radius: 10px;").arg(color + "33"));
-    m_resultLabel->setText(
-        QString("测评完成！\n\n总分：%1 分\n严重程度：%2\n\n"
-                "注：此结果仅供参考，如有需要请咨询专业心理咨询师。")
-            .arg(totalScore).arg(severity));
+    QJsonArray answers;
+    for (int i = 0; i < m_questions.size(); ++i) {
+        QJsonObject answer;
+        answer["questionId"] = m_questions[i].id;
+        answer["score"] = m_answers[i];
+        answers.append(answer);
+    }
+    payload["answers"] = answers;
 
-    // Hide question UI, show result
-    m_questionLabel->setVisible(false);
-    m_optionsContainer->setVisible(false);
-    m_nextButton->setVisible(false);
-    m_progressLabel->setText("测评已完成");
-    m_resultWidget->setVisible(true);
-    m_completed = true;
+    TcpClient::instance().send(
+        Message(Protocol::MessageType::SUBMIT_ASSESSMENT_REQUEST, 0, payload),
+        [this, totalScore](const Message& response) {
+            QJsonObject resp = response.payload();
+            if (resp["code"].toInt() == 0) {
+                // Show result from server or calculate locally
+                QString severity;
+                QString color;
+                if (totalScore <= 4) { severity = "无抑郁症状"; color = "#4caf50"; }
+                else if (totalScore <= 9) { severity = "轻度抑郁"; color = "#8bc34a"; }
+                else if (totalScore <= 14) { severity = "中度抑郁"; color = "#ff9800"; }
+                else if (totalScore <= 19) { severity = "中重度抑郁"; color = "#f44336"; }
+                else { severity = "重度抑郁"; color = "#b71c1c"; }
+
+                m_resultLabel->setStyleSheet(
+                    QString("font-size: 16px; color: #333; padding: 30px; "
+                            "background: %1; border-radius: 10px;").arg(color + "33"));
+                m_resultLabel->setText(
+                    QString("测评完成！\n\n总分：%1 分\n严重程度：%2\n\n"
+                            "注：此结果仅供参考，如有需要请咨询专业心理咨询师。")
+                        .arg(totalScore).arg(severity));
+
+                // Hide question UI, show result
+                m_questionLabel->setVisible(false);
+                m_optionsContainer->setVisible(false);
+                m_nextButton->setVisible(false);
+                m_progressLabel->setText("测评已完成");
+                m_resultWidget->setVisible(true);
+                m_completed = true;
+            }
+        }
+    );
+}
+
+void AssessmentPage::showResult() {
+    // This method is now replaced by submitAssessment
+    // Keeping empty implementation for compatibility
 }
 
 void AssessmentPage::resetAssessment() {

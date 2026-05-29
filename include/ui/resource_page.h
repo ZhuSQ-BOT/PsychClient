@@ -12,14 +12,17 @@
 #include <QVector>
 
 struct Resource {
-    int resourceId = 0;
+    int id = 0;
     QString title;
-    QString summary;
-    QString category;    // 科普文章, 放松音频, 教学视频, 自我调节
-    QString content;     // Full content (articles) or URL (videos/audio)
-    QString author;
-    QString publishDate;
+    QString description;
+    QString resourceType;  // "article", "video", "audio", "document"
+    QString url;
+    QString coverImage;
+    QString category;     // "relaxation", "knowledge", "self_help", "story", "general"
     int viewCount = 0;
+    int likeCount = 0;
+    int durationSeconds = -1;
+    QString createdAt;
     bool isBookmarked = false;
 };
 
@@ -30,7 +33,12 @@ public:
     explicit ResourcePage(QWidget* parent = nullptr);
     ~ResourcePage() override = default;
 
-    void loadMockData();
+    void loadData();
+    void loadResourceDetail(int resourceId);
+
+    QString typeToApi(const QString& uiText) const;
+    QString typeToChinese(const QString& type) const;
+    QString categoryToChinese(const QString& category) const;
 
     // Widget accessors for testing
     QListWidget* resourceList() const { return m_resourceList; }
@@ -68,6 +76,8 @@ private:
     void setupDetailView();
     void populateResources();
     void populateDetail();
+    void handleResourcesResponse(const QJsonObject& data);
+    void handleResourceDetailResponse(const QJsonObject& data);
 
     QVector<Resource> m_resources;
     QVector<Resource*> m_filteredResources;

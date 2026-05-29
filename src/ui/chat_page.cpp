@@ -1,4 +1,6 @@
 #include "ui/chat_page.h"
+#include "network/tcp_client.h"
+#include "protocol.h"
 #include <QHBoxLayout>
 #include <QVBoxLayout>
 #include <QSplitter>
@@ -6,9 +8,75 @@
 #include <QGroupBox>
 #include <QFont>
 #include <QTime>
+#include <QDateTime>
+#include <QJsonArray>
+#include <QJsonObject>
 
 ChatPage::ChatPage(QWidget* parent) : QWidget(parent) {
     setupUi();
+    // Don't load data in constructor - will be called by MainWindow
+}
+
+void ChatPage::loadData() {
+    // Request contact list from server
+    QJsonObject payload;
+    TcpClient::instance().send(
+        Message(Protocol::MessageType::GET_CONTACTS_REQUEST, 0, payload),
+        [this](const Message& response) {
+            QJsonObject resp = response.payload();
+            if (resp["code"].toInt() == 0) {
+                m_contacts.clear();
+                QJsonArray contacts = resp["contacts"].toArray();
+                for (const auto& c : contacts) {
+                    QJsonObject cObj = c.toObject();
+                    ChatContact contact;
+                    contact.userId = cObj["userId"].toInt();
+                    contact.username = cObj["username"].toString();
+                    contact.nickname = cObj["nickname"].toString();
+                    contact.role = cObj["role"].toString();
+                    contact.online = cObj["isOnline"].toBool();
+                    contact.unreadCount = 0;
+                    m_contacts.append(contact);
+                }
+                populateContacts();
+
+                // Auto-select first contact and load their messages
+                if (!m_contacts.isEmpty()) {
+                    m_contactList->setCurrentRow(0);
+                    onContactSelected(0);
+                }
+            }
+        }
+    );
+}
+
+void ChatPage::loadMessageHistory(int contactId) {
+    QJsonObject payload;
+    payload["contactId"] = contactId;
+
+    TcpClient::instance().send(
+        Message(Protocol::MessageType::GET_MESSAGE_HISTORY_REQUEST, 0, payload),
+        [this, contactId](const Message& response) {
+            QJsonObject resp = response.payload();
+            if (resp["code"].toInt() == 0) {
+                QVector<ChatMessage> messages;
+                QJsonArray msgs = resp["messages"].toArray();
+                for (const auto& m : msgs) {
+                    QJsonObject mObj = m.toObject();
+                    ChatMessage msg;
+                    msg.messageId = mObj["id"].toInt();
+                    msg.senderId = mObj["senderId"].toInt();
+                    msg.senderName = mObj["senderName"].toString();
+                    msg.content = mObj["content"].toString();
+                    msg.timestamp = mObj["createdAt"].toString();
+                    msg.isRead = mObj["isRead"].toBool();
+                    messages.append(msg);
+                }
+                m_conversations[contactId] = messages;
+                displayMessages();
+            }
+        }
+    );
 }
 
 void ChatPage::setupUi() {
@@ -93,41 +161,12 @@ void ChatPage::setupUi() {
     mainLayout->addWidget(splitter);
 }
 
-void ChatPage::loadMockData() {
-    m_contacts.clear();
-    m_conversations.clear();
-
-    m_contacts = {
-        {2, "王咨询师", "counselor", true, 1},
-        {3, "李明", "user", true, 0},
-        {4, "张芳", "user", false, 2}
-    };
-
-    // Mock conversation with counselor (userId=2)
-    m_conversations[2] = {
-        {1, 2, "王咨询师", "你好，我是王咨询师。请问最近感觉怎么样？", "10:30", true},
-        {2, 1, "我", "最近睡眠不太好，有点焦虑。", "10:32", true},
-        {3, 2, "王咨询师", "这种情况持续多久了？", "10:33", true},
-        {4, 1, "我", "大概两周了。", "10:35", true}
-    };
-
-    // Mock conversation with Li Ming (userId=3)
-    m_conversations[3] = {
-        {5, 3, "李明", "社区里那篇文章写得真好", "昨天", true},
-        {6, 1, "我", "是的，对我帮助很大", "昨天", true}
-    };
-
-    // No conversation with Zhang Fang (userId=4) - empty
-
-    populateContacts();
-}
-
 void ChatPage::populateContacts() {
     m_contactList->clear();
 
     for (const auto& contact : m_contacts) {
         QString display = QString("%1 [%2]")
-            .arg(contact.username)
+            .arg(contact.nickname.isEmpty() ? contact.username : contact.nickname)
             .arg(contact.role == "counselor" ? "咨询师" : "用户");
 
         if (contact.unreadCount > 0) {
@@ -153,7 +192,7 @@ void ChatPage::onContactSelected(int row) {
 
     const auto& contact = m_contacts[row];
     m_currentContactId = contact.userId;
-    m_currentContactName = contact.username;
+    m_currentContactName = contact.nickname.isEmpty() ? contact.username : contact.nickname;
 
     // Clear unread
     for (auto& c : m_contacts) {
@@ -165,7 +204,8 @@ void ChatPage::onContactSelected(int row) {
     populateContacts();
     m_contactList->setCurrentRow(row);
 
-    displayMessages();
+    // Load message history for this contact
+    loadMessageHistory(m_currentContactId);
 }
 
 void ChatPage::displayMessages() {
@@ -180,7 +220,8 @@ void ChatPage::displayMessages() {
 }
 
 void ChatPage::appendMessage(const ChatMessage& msg) {
-    bool isMe = (msg.senderId == 1);
+    int myUserId = TcpClient::instance().currentUserId();
+    bool isMe = (msg.senderId == myUserId);
     QString align = isMe ? "right" : "left";
     QString bgColor = isMe ? "#1a237e" : "#e0e0e0";
     QString textColor = isMe ? "white" : "#333";
@@ -204,18 +245,32 @@ void ChatPage::onSendMessage() {
     QString text = m_inputEdit->text().trimmed();
     if (text.isEmpty() || text.length() > 2000 || m_currentContactId < 0) return;
 
-    ChatMessage msg;
-    msg.messageId = 0; // will be assigned by server
-    msg.senderId = 1;
-    msg.senderName = "我";
-    msg.content = text;
-    msg.timestamp = QTime::currentTime().toString("hh:mm");
-    msg.isRead = true;
+    // Send message to server
+    QJsonObject payload;
+    payload["receiverId"] = m_currentContactId;
+    payload["content"] = text;
+    payload["timestamp"] = QDateTime::currentDateTime().toString(Qt::ISODate);
 
-    m_conversations[m_currentContactId].append(msg);
-    appendMessage(msg);
+    TcpClient::instance().send(
+        Message(Protocol::MessageType::SEND_MESSAGE, 0, payload),
+        [this, text](const Message& response) {
+            QJsonObject resp = response.payload();
+            if (resp["code"].toInt() == 0) {
+                // Message sent successfully, add to local conversation
+                ChatMessage msg;
+                msg.messageId = resp["messageId"].toInt();
+                msg.senderId = TcpClient::instance().currentUserId();
+                msg.senderName = TcpClient::instance().currentUsername();
+                msg.content = text;
+                msg.timestamp = QDateTime::currentDateTime().toString("hh:mm");
+                msg.isRead = true;
 
-    m_inputEdit->clear();
+                m_conversations[m_currentContactId].append(msg);
+                appendMessage(msg);
+                m_inputEdit->clear();
+            }
+        }
+    );
 }
 
 int ChatPage::messageCount() const {
@@ -235,4 +290,48 @@ int ChatPage::getUnreadCount(int contactId) const {
         if (c.userId == contactId) return c.unreadCount;
     }
     return 0;
+}
+
+void ChatPage::handleIncomingMessage(const QJsonObject& data) {
+    // 服务器推送过来的新消息（RECEIVE_MESSAGE）
+    ChatMessage msg;
+    msg.messageId = data["messageId"].toInt();
+    msg.senderId = data["senderId"].toInt();
+    msg.senderName = data["senderName"].toString();
+    msg.content = data["content"].toString();
+    msg.timestamp = data["createdAt"].toString();
+    msg.isRead = false;
+
+    int senderId = msg.senderId;
+
+    // 存入会话记录
+    m_conversations[senderId].append(msg);
+
+    // 更新未读计数
+    for (auto& c : m_contacts) {
+        if (c.userId == senderId) {
+            c.unreadCount++;
+            break;
+        }
+    }
+    populateContacts();
+
+    // 如果当前正在查看该联系人的消息，立即显示
+    if (m_currentContactId == senderId) {
+        appendMessage(msg);
+    }
+}
+
+void ChatPage::handleOnlineStatusUpdate(const QJsonObject& data) {
+    // 服务器推送联系人在线状态变化（ONLINE_STATUS_UPDATE）
+    int userId = data["userId"].toInt();
+    bool online = data["isOnline"].toBool();
+
+    for (auto& c : m_contacts) {
+        if (c.userId == userId) {
+            c.online = online;
+            break;
+        }
+    }
+    populateContacts();
 }

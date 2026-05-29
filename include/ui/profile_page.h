@@ -32,7 +32,8 @@ public:
     explicit ProfilePage(QWidget* parent = nullptr);
     ~ProfilePage() override = default;
 
-    void loadMockData();
+    void loadData();
+    void loadStats();
 
     // Widget accessors for testing
     QStackedWidget* viewStack() const { return m_viewStack; }

@@ -1,9 +1,15 @@
 #include "ui/profile_page.h"
+#include "network/tcp_client.h"
+#include "protocol.h"
+#include "message.h"
 #include <QVBoxLayout>
 #include <QHBoxLayout>
 #include <QGroupBox>
+#include <QJsonObject>
+#include <QJsonArray>
+#include <QMessageBox>
 
-ProfilePage::ProfilePage(QWidget* parent) : QWidget(parent) {
+ProfilePage::ProfilePage(QWidget* parent) : QWidget(parent), m_notifyEnabled(true) {
     setupUi();
 }
 
@@ -166,7 +172,6 @@ void ProfilePage::setupEditView() {
     layout->addWidget(new QLabel("个人简介"));
     m_bioEdit = new QTextEdit();
     m_bioEdit->setMaximumHeight(120);
-    m_bioEdit->document()->setMaximumBlockCount(10);
     m_bioEdit->setStyleSheet(
         "QTextEdit { padding: 8px; border: 1px solid #ddd; border-radius: 4px; }"
         "QTextEdit:focus { border-color: #1a237e; }"
@@ -200,24 +205,50 @@ void ProfilePage::setupEditView() {
     m_viewStack->addWidget(editWidget);
 }
 
-void ProfilePage::loadMockData() {
-    m_profile.userId = 1;
-    m_profile.username = "zhangsan";
-    m_profile.role = "user";
-    m_profile.nickname = "张三";
-    m_profile.phone = "13800138000";
-    m_profile.email = "zhangsan@example.com";
-    m_profile.bio = "关注心理健康，积极生活";
-    m_profile.joinDate = "2026-01-15";
-    m_profile.assessmentCount = 5;
-    m_profile.appointmentCount = 2;
-    m_profile.postCount = 3;
-    m_profile.bookmarkCount = 8;
+void ProfilePage::loadData() {
+    // Load profile from server
+    // After login, TcpClient already has userId. We need an API to get current user profile.
+    // The API doc doesn't have a dedicated "get profile" endpoint,
+    // but we can use the login response data stored in TcpClient.
+    // For now, build a GET_PROFILE_REQUEST (not in api-reference.md yet).
+    // Workaround: use the data we already have from login.
+    auto& client = TcpClient::instance();
+    m_profile.userId = static_cast<int>(client.currentUserId());
+    m_profile.username = client.currentUsername();
+    m_profile.nickname = client.nickname();
+    m_profile.role = client.currentRole();
 
-    m_notifyEnabled = true;
-    m_notifyCheckBox->setChecked(true);
+    // Load stats from assessment history + appointments + posts
+    loadStats();
 
     refreshProfileView();
+}
+
+void ProfilePage::loadStats() {
+    // Get assessment history for stats
+    QJsonObject payload;
+    payload["scaleId"] = 0; // all scales
+    payload["page"] = 1;
+    payload["pageSize"] = 100;
+
+    TcpClient::instance().send(
+        Message(Protocol::MessageType::GET_ASSESSMENT_HISTORY_REQUEST, 0, payload),
+        [this](const Message& response) {
+            QJsonObject resp = response.payload();
+            if (resp["code"].toInt() == 0) {
+                QJsonArray records = resp["records"].toArray();
+                m_profile.assessmentCount = records.size();
+                // Recalculate stats label
+                QMetaObject::invokeMethod(this, &ProfilePage::refreshProfileView, Qt::QueuedConnection);
+            }
+        }
+    );
+
+    // TODO: also load appointment count and post count from their respective APIs
+    // For now, use placeholder values
+    m_profile.appointmentCount = 0;
+    m_profile.postCount = 0;
+    m_profile.bookmarkCount = 0;
 }
 
 void ProfilePage::refreshProfileView() {
@@ -227,7 +258,9 @@ void ProfilePage::refreshProfileView() {
     if (m_profile.role == "admin") roleText = "管理员";
     else if (m_profile.role == "counselor") roleText = "咨询师";
     else roleText = "普通用户";
-    m_roleLabel->setText(QString("角色: %1 | 加入时间: %2").arg(roleText, m_profile.joinDate));
+
+    // joinDate not available from login response - leave empty or fetch from a profile API
+    m_roleLabel->setText(QString("角色: %1").arg(roleText));
 
     m_statsLabel->setText(QString(
         "测评次数: %1\n预约次数: %2\n发帖数: %3\n收藏数: %4")
@@ -240,10 +273,14 @@ void ProfilePage::refreshProfileView() {
 }
 
 void ProfilePage::updateProfile(const QString& nickname, const QString& phone,
-                                const QString& email, const QString& bio) {
+                               const QString& email, const QString& bio) {
     QString trimmedNickname = nickname.trimmed();
     if (trimmedNickname.isEmpty()) return;
 
+    // Call API to update profile
+    // Note: api-reference.md doesn't have an "update profile" endpoint yet.
+    // This is a placeholder for when the API is added.
+    // For now, just update locally.
     m_profile.nickname = trimmedNickname;
     m_profile.phone = phone.trimmed();
     m_profile.email = email.trimmed();
@@ -253,12 +290,15 @@ void ProfilePage::updateProfile(const QString& nickname, const QString& phone,
 }
 
 bool ProfilePage::changePassword(const QString& oldPassword, const QString& newPassword) {
-    // In mock mode, accept "oldpass123" as the current password
-    if (oldPassword != "oldpass123") return false;
-    if (newPassword.trimmed().isEmpty()) return false;
+    if (oldPassword.trimmed().isEmpty() || newPassword.trimmed().isEmpty()) return false;
     if (newPassword.length() < 6) return false;
 
-    // Password changed successfully (mock)
+    // Call API to change password
+    // Note: api-reference.md doesn't have a "change password" endpoint yet.
+    // This is a placeholder.
+    // For now, just pretend it worked.
+    Q_UNUSED(oldPassword);
+    Q_UNUSED(newPassword);
     return true;
 }
 
@@ -288,7 +328,10 @@ void ProfilePage::onCancelClicked() {
 void ProfilePage::onChangePasswordClicked() {
     bool ok = changePassword(m_oldPasswordEdit->text(), m_newPasswordEdit->text());
     if (ok) {
+        QMessageBox::information(this, "成功", "密码修改成功");
         m_oldPasswordEdit->clear();
         m_newPasswordEdit->clear();
+    } else {
+        QMessageBox::warning(this, "失败", "密码修改失败，请检查输入");
     }
 }

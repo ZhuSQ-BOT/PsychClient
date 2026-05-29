@@ -405,7 +405,44 @@ CMakeFiles/psych_client.dir/src/ui/assessment_page.cpp.obj: \
  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qgridlayout.h \
  C:/APP/QT/6.11.1/mingw_64/include/QtCore/QVector \
  C:/APP/QT/6.11.1/mingw_64/include/QtCore/qvector.h \
+ C:/graduat_design/client/include/network/tcp_client.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtCore/QObject \
+ C:/APP/QT/6.11.1/mingw_64/include/QtNetwork/QTcpSocket \
+ C:/APP/QT/6.11.1/mingw_64/include/QtNetwork/qtcpsocket.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtNetwork/qtnetworkglobal.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtNetwork/qtnetwork-config.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtNetwork/qtnetworkexports.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtNetwork/qabstractsocket.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtNetwork/qhostaddress.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtCore/QTimer \
+ C:/APP/QT/6.11.1/mingw_64/include/QtCore/qtimer.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtCore/qbasictimer.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtCore/qabstracteventdispatcher.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtCore/qeventloop.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtCore/qdeadlinetimer.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtCore/QHash \
+ C:/graduat_design/client/include/message.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtCore/QJsonObject \
+ C:/APP/QT/6.11.1/mingw_64/include/QtCore/qjsonobject.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtCore/qjsonvalue.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtCore/qcborvalue.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtCore/qcborcommon.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtCore/qdatetime.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtCore/qcalendar.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtCore/qlocale.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtCore/qregularexpression.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtCore/quuid.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtCore/qjsondocument.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtCore/qjsonparseerror.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtCore/QJsonDocument \
+ C:/APP/QT/6.11.1/mingw_64/include/QtCore/QByteArray \
+ C:/APP/QT/6.11.1/mingw_64/include/QtCore/QDataStream \
+ C:/graduat_design/client/include/protocol.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtCore/QString \
  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QHBoxLayout \
  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QGroupBox \
  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qgroupbox.h \
- C:/APP/QT/6.11.1/mingw_64/include/QtGui/QFont
+ C:/APP/QT/6.11.1/mingw_64/include/QtGui/QFont \
+ C:/APP/QT/6.11.1/mingw_64/include/QtCore/QJsonArray \
+ C:/APP/QT/6.11.1/mingw_64/include/QtCore/qjsonarray.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtCore/QDateTime

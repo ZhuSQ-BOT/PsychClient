@@ -1,8 +1,16 @@
 #include "ui/admin_page.h"
+#include "network/tcp_client.h"
+#include "protocol.h"
+#include "message.h"
 #include <QVBoxLayout>
 #include <QHBoxLayout>
 #include <QGroupBox>
 #include <QHeaderView>
+#include <QJsonObject>
+#include <QJsonArray>
+#include <QJsonDocument>
+#include <QMessageBox>
+#include <QMetaObject>
 
 AdminPage::AdminPage(QWidget* parent) : QWidget(parent) {
     setupUi();
@@ -29,8 +37,28 @@ void AdminPage::setupUi() {
     setupContentModerationTab();
     setupSystemLogsTab();
 
+    connect(m_tabWidget, &QTabWidget::currentChanged, this, &AdminPage::onTabChanged);
+
     mainLayout->addWidget(m_tabWidget, 1);
 }
+
+void AdminPage::onTabChanged(int index) {
+    if (index == 0) requestDashboardStats();
+    else if (index == 1) requestUsers();
+    else if (index == 3) requestLogs();
+}
+
+void AdminPage::loadData() {
+    m_users.clear();
+    m_reports.clear();
+    m_logs.clear();
+    m_filteredUsers.clear();
+    m_filteredReports.clear();
+    m_filteredLogs.clear();
+    requestDashboardStats();
+}
+
+// ---------------- Dashboard ----------------
 
 void AdminPage::setupDashboardTab() {
     auto* dashboardWidget = new QWidget();
@@ -38,7 +66,6 @@ void AdminPage::setupDashboardTab() {
     layout->setContentsMargins(10, 10, 10, 10);
     layout->setSpacing(10);
 
-    // Stats cards row
     auto* statsLayout = new QHBoxLayout();
 
     auto createStatCard = [](const QString& title, QLabel*& label) -> QGroupBox* {
@@ -71,6 +98,37 @@ void AdminPage::setupDashboardTab() {
 
     m_tabWidget->addTab(dashboardWidget, "仪表盘");
 }
+
+void AdminPage::requestDashboardStats() {
+    TcpClient::instance().send(
+        Message(Protocol::MessageType::GET_DASHBOARD_STATS_REQUEST, 0, QJsonObject{}),
+        [this](const Message& response) {
+            QJsonObject resp = response.payload();
+            if (resp["code"].toInt() == 0) {
+                handleDashboardResponse(resp["data"].toObject());
+            }
+        }
+    );
+}
+
+void AdminPage::handleDashboardResponse(const QJsonObject& data) {
+    m_stats.totalUsers = data["totalUsers"].toInt();
+    m_stats.activeUsers = data["activeUsers"].toInt();
+    m_stats.totalAssessments = data["totalAssessments"].toInt();
+    m_stats.totalAppointments = data["totalAppointments"].toInt();
+    m_stats.totalPosts = data["totalPosts"].toInt();
+    m_stats.pendingReports = data["pendingReports"].toInt();
+    populateDashboard();
+}
+
+void AdminPage::populateDashboard() {
+    m_totalUsersLabel->setText(QString::number(m_stats.totalUsers));
+    m_activeUsersLabel->setText(QString::number(m_stats.activeUsers));
+    m_totalAssessmentsLabel->setText(QString::number(m_stats.totalAssessments));
+    m_pendingReportsLabel->setText(QString::number(m_stats.pendingReports));
+}
+
+// ---------------- User Management ----------------
 
 void AdminPage::setupUserManagementTab() {
     auto* userWidget = new QWidget();
@@ -130,18 +188,120 @@ void AdminPage::setupUserManagementTab() {
 
     connect(m_userTable, &QTableWidget::currentCellChanged,
             this, [this](int row, int, int, int) {
-        m_banButton->setEnabled(row >= 0);
-        m_unbanButton->setEnabled(row >= 0);
+        bool hasSelection = row >= 0;
+        m_banButton->setEnabled(hasSelection);
+        m_unbanButton->setEnabled(hasSelection);
     });
     connect(m_banButton, &QPushButton::clicked, this, &AdminPage::onBanClicked);
     connect(m_unbanButton, &QPushButton::clicked, this, &AdminPage::onUnbanClicked);
     connect(m_userRoleFilter, &QComboBox::currentTextChanged,
             this, &AdminPage::onUserRoleFilterChanged);
     connect(m_userStatusFilter, &QComboBox::currentTextChanged,
-            this, &AdminPage::onUserRoleFilterChanged);
+            this, &AdminPage::onUserStatusFilterChanged);
 
     m_tabWidget->addTab(userWidget, "用户管理");
 }
+
+void AdminPage::requestUsers(const QString& roleFilter, const QString& statusFilter) {
+    QJsonObject payload;
+    payload["action"] = "list";
+    if (roleFilter != "全部") payload["role"] = roleFilter;
+    if (statusFilter != "全部") payload["status"] = statusFilter;
+
+    TcpClient::instance().send(
+        Message(Protocol::MessageType::MANAGE_USER_REQUEST, 0, payload),
+        [this](const Message& response) {
+            QJsonObject resp = response.payload();
+            if (resp["code"].toInt() == 0) {
+                handleUsersResponse(resp["data"].toObject());
+            }
+        }
+    );
+}
+
+void AdminPage::handleUsersResponse(const QJsonObject& data) {
+    m_users.clear();
+    QJsonArray users = data["users"].toArray();
+    for (const auto& v : users) {
+        QJsonObject u = v.toObject();
+        ManagedUser user;
+        user.userId = u["id"].toInt();
+        user.username = u["username"].toString();
+        user.role = u["role"].toString();
+        user.status = u["status"].toString();
+        user.joinDate = u["createdAt"].toString();
+        user.lastLogin = u["lastLogin"].toString();
+        user.assessmentCount = 0;
+        user.postCount = 0;
+        m_users.append(user);
+    }
+    populateUsers();
+}
+
+void AdminPage::populateUsers() {
+    m_userTable->blockSignals(true);
+    m_userTable->setRowCount(0);
+    m_filteredUsers.clear();
+
+    QString roleFilter = m_userRoleFilter->currentText();
+    QString statusFilter = m_userStatusFilter->currentText();
+
+    for (auto& u : m_users) {
+        bool roleMatch = (roleFilter == "全部" || u.role == roleFilter);
+        bool statusMatch = (statusFilter == "全部" || u.status == statusFilter);
+        if (roleMatch && statusMatch) {
+            m_filteredUsers.append(&u);
+            int row = m_userTable->rowCount();
+            m_userTable->insertRow(row);
+            m_userTable->setItem(row, 0, new QTableWidgetItem(QString::number(u.userId)));
+            m_userTable->setItem(row, 1, new QTableWidgetItem(u.username));
+            m_userTable->setItem(row, 2, new QTableWidgetItem(u.role));
+
+            auto* statusItem = new QTableWidgetItem(u.status);
+            if (u.status == "banned") statusItem->setForeground(Qt::red);
+            else if (u.status == "active") statusItem->setForeground(Qt::darkGreen);
+            m_userTable->setItem(row, 3, statusItem);
+
+            m_userTable->setItem(row, 4, new QTableWidgetItem(u.joinDate));
+            m_userTable->setItem(row, 5, new QTableWidgetItem(u.lastLogin));
+            m_userTable->setItem(row, 6, new QTableWidgetItem(QString::number(u.assessmentCount)));
+        }
+    }
+    m_userTable->blockSignals(false);
+}
+
+void AdminPage::banUser(int index) {
+    if (index < 0 || index >= m_users.size()) return;
+    requestUserAction("ban", m_users[index].userId);
+}
+
+void AdminPage::unbanUser(int index) {
+    if (index < 0 || index >= m_users.size()) return;
+    requestUserAction("unban", m_users[index].userId);
+}
+
+void AdminPage::requestUserAction(const QString& action, int userId) {
+    QJsonObject payload;
+    payload["action"] = action;
+    payload["userId"] = userId;
+
+    TcpClient::instance().send(
+        Message(Protocol::MessageType::MANAGE_USER_REQUEST, 0, payload),
+        [this, action, userId](const Message& response) {
+            QJsonObject resp = response.payload();
+            if (resp["code"].toInt() == 0) {
+                // Refresh user list
+                requestUsers(m_userRoleFilter->currentText(), m_userStatusFilter->currentText());
+                // Refresh dashboard stats
+                requestDashboardStats();
+            } else {
+                QMessageBox::warning(this, "操作失败", resp["message"].toString());
+            }
+        }
+    );
+}
+
+// ---------------- Content Moderation (placeholder) ----------------
 
 void AdminPage::setupContentModerationTab() {
     auto* reportWidget = new QWidget();
@@ -149,53 +309,31 @@ void AdminPage::setupContentModerationTab() {
     layout->setContentsMargins(10, 10, 10, 10);
     layout->setSpacing(8);
 
+    auto* placeholder = new QLabel("内容审核功能（待后端 API 对接）");
+    placeholder->setStyleSheet("color: #999; font-size: 14px; padding: 40px;");
+    placeholder->setAlignment(Qt::AlignCenter);
+    layout->addWidget(placeholder);
+
     m_reportTable = new QTableWidget();
     m_reportTable->setColumnCount(7);
-    m_reportTable->setHorizontalHeaderLabels(
-        {"ID", "类型", "目标ID", "举报人", "原因", "状态", "日期"});
+    m_reportTable->setHorizontalHeaderLabels({"ID", "类型", "目标ID", "举报人", "原因", "状态", "日期"});
     m_reportTable->horizontalHeader()->setStretchLastSection(true);
-    m_reportTable->setSelectionBehavior(QAbstractItemView::SelectRows);
-    m_reportTable->setSelectionMode(QAbstractItemView::SingleSelection);
-    m_reportTable->setEditTriggers(QAbstractItemView::NoEditTriggers);
-    m_reportTable->setStyleSheet(
-        "QTableWidget { border: 1px solid #ddd; border-radius: 4px; }"
-        "QTableWidget::item:selected { background-color: #e3f2fd; }"
-    );
     layout->addWidget(m_reportTable, 1);
 
     auto* buttonLayout = new QHBoxLayout();
     m_resolveButton = new QPushButton("处理举报");
-    m_resolveButton->setStyleSheet(
-        "QPushButton { background-color: #1a237e; color: white; padding: 8px 16px; "
-        "border-radius: 4px; font-weight: bold; }"
-        "QPushButton:hover { background-color: #283593; }"
-        "QPushButton:disabled { background-color: #ccc; }"
-    );
     m_resolveButton->setEnabled(false);
     buttonLayout->addWidget(m_resolveButton);
-
     m_dismissButton = new QPushButton("驳回举报");
-    m_dismissButton->setStyleSheet(
-        "QPushButton { background-color: #757575; color: white; padding: 8px 16px; "
-        "border-radius: 4px; font-weight: bold; }"
-        "QPushButton:hover { background-color: #616161; }"
-        "QPushButton:disabled { background-color: #ccc; }"
-    );
     m_dismissButton->setEnabled(false);
     buttonLayout->addWidget(m_dismissButton);
     buttonLayout->addStretch();
     layout->addLayout(buttonLayout);
 
-    connect(m_reportTable, &QTableWidget::currentCellChanged,
-            this, [this](int row, int, int, int) {
-        m_resolveButton->setEnabled(row >= 0);
-        m_dismissButton->setEnabled(row >= 0);
-    });
-    connect(m_resolveButton, &QPushButton::clicked, this, &AdminPage::onResolveClicked);
-    connect(m_dismissButton, &QPushButton::clicked, this, &AdminPage::onDismissClicked);
-
     m_tabWidget->addTab(reportWidget, "内容审核");
 }
+
+// ---------------- System Logs ----------------
 
 void AdminPage::setupSystemLogsTab() {
     auto* logWidget = new QWidget();
@@ -230,113 +368,35 @@ void AdminPage::setupSystemLogsTab() {
     m_tabWidget->addTab(logWidget, "系统日志");
 }
 
-void AdminPage::loadMockData() {
-    m_users.clear();
-    m_reports.clear();
-    m_logs.clear();
-    m_filteredUsers.clear();
-    m_filteredReports.clear();
-    m_filteredLogs.clear();
+void AdminPage::requestLogs(const QString& levelFilter) {
+    QJsonObject payload;
+    if (levelFilter != "全部") payload["level"] = levelFilter;
 
-    m_stats = {150, 42, 320, 85, 210, 3};
-
-    m_users = {
-        {1, "zhangsan", "user", "active", "2026-01-15", "2026-05-27", 5, 3},
-        {2, "lisi", "user", "active", "2026-02-20", "2026-05-26", 8, 12},
-        {3, "wangwu", "counselor", "active", "2026-01-10", "2026-05-28", 0, 5},
-        {4, "zhaoliu", "user", "banned", "2026-03-01", "2026-04-15", 2, 0},
-        {5, "admin01", "admin", "active", "2025-12-01", "2026-05-28", 0, 0},
-        {6, "sunqi", "counselor", "active", "2026-02-10", "2026-05-25", 0, 8}
-    };
-
-    m_reports = {
-        {1, 101, "post", "zhangsan", "不当言论", "pending", "2026-05-27"},
-        {2, 55, "reply", "lisi", "广告推广", "pending", "2026-05-26"},
-        {3, 88, "post", "wangwu", "虚假信息", "pending", "2026-05-25"},
-        {4, 42, "reply", "zhangsan", "人身攻击", "resolved", "2026-05-20"}
-    };
-
-    m_logs = {
-        {1, "2026-05-28 10:30:00", "INFO", "Auth", "用户 zhangsan 登录成功"},
-        {2, "2026-05-28 10:25:00", "INFO", "Assessment", "用户 lisi 完成测评 #12"},
-        {3, "2026-05-28 09:00:00", "WARNING", "System", "数据库连接池使用率达到 80%"},
-        {4, "2026-05-27 23:00:00", "ERROR", "Network", "TCP 连接超时: 192.168.1.100:8080"},
-        {5, "2026-05-27 20:15:00", "INFO", "Forum", "新帖子创建: 用户 sunqi"},
-        {6, "2026-05-27 18:00:00", "WARNING", "Auth", "用户 zhaoliu 登录失败 3 次"}
-    };
-
-    populateDashboard();
-    populateUsers();
-    populateReports();
-    populateLogs();
-}
-
-void AdminPage::populateDashboard() {
-    m_totalUsersLabel->setText(QString::number(m_stats.totalUsers));
-    m_activeUsersLabel->setText(QString::number(m_stats.activeUsers));
-    m_totalAssessmentsLabel->setText(QString::number(m_stats.totalAssessments));
-    m_pendingReportsLabel->setText(QString::number(m_stats.pendingReports));
-}
-
-void AdminPage::populateUsers() {
-    m_userTable->blockSignals(true);
-    m_userTable->setRowCount(0);
-    m_filteredUsers.clear();
-
-    QString roleFilter = m_userRoleFilter->currentText();
-    QString statusFilter = m_userStatusFilter->currentText();
-
-    for (auto& u : m_users) {
-        bool roleMatch = (roleFilter == "全部" || u.role == roleFilter);
-        bool statusMatch = (statusFilter == "全部" || u.status == statusFilter);
-
-        if (roleMatch && statusMatch) {
-            m_filteredUsers.append(&u);
-            int row = m_userTable->rowCount();
-            m_userTable->insertRow(row);
-            m_userTable->setItem(row, 0, new QTableWidgetItem(QString::number(u.userId)));
-            m_userTable->setItem(row, 1, new QTableWidgetItem(u.username));
-            m_userTable->setItem(row, 2, new QTableWidgetItem(u.role));
-
-            auto* statusItem = new QTableWidgetItem(u.status);
-            if (u.status == "banned") statusItem->setForeground(Qt::red);
-            else if (u.status == "active") statusItem->setForeground(Qt::darkGreen);
-            m_userTable->setItem(row, 3, statusItem);
-
-            m_userTable->setItem(row, 4, new QTableWidgetItem(u.joinDate));
-            m_userTable->setItem(row, 5, new QTableWidgetItem(u.lastLogin));
-            m_userTable->setItem(row, 6, new QTableWidgetItem(QString::number(u.assessmentCount)));
+    TcpClient::instance().send(
+        Message(Protocol::MessageType::GET_SYSTEM_LOGS_REQUEST, 0, payload),
+        [this](const Message& response) {
+            QJsonObject resp = response.payload();
+            if (resp["code"].toInt() == 0) {
+                handleLogsResponse(resp["data"].toObject());
+            }
         }
-    }
-
-    m_userTable->blockSignals(false);
+    );
 }
 
-void AdminPage::populateReports() {
-    m_reportTable->blockSignals(true);
-    m_reportTable->setRowCount(0);
-    m_filteredReports.clear();
-
-    for (auto& r : m_reports) {
-        m_filteredReports.append(&r);
-        int row = m_reportTable->rowCount();
-        m_reportTable->insertRow(row);
-        m_reportTable->setItem(row, 0, new QTableWidgetItem(QString::number(r.reportId)));
-        m_reportTable->setItem(row, 1, new QTableWidgetItem(r.type));
-        m_reportTable->setItem(row, 2, new QTableWidgetItem(QString::number(r.targetId)));
-        m_reportTable->setItem(row, 3, new QTableWidgetItem(r.reporterName));
-        m_reportTable->setItem(row, 4, new QTableWidgetItem(r.reason));
-
-        auto* statusItem = new QTableWidgetItem(r.status);
-        if (r.status == "pending") statusItem->setForeground(Qt::blue);
-        else if (r.status == "resolved") statusItem->setForeground(Qt::darkGreen);
-        else if (r.status == "dismissed") statusItem->setForeground(Qt::gray);
-        m_reportTable->setItem(row, 5, statusItem);
-
-        m_reportTable->setItem(row, 6, new QTableWidgetItem(r.reportDate));
+void AdminPage::handleLogsResponse(const QJsonObject& data) {
+    m_logs.clear();
+    QJsonArray logs = data["logs"].toArray();
+    for (const auto& v : logs) {
+        QJsonObject l = v.toObject();
+        SystemLog log;
+        log.logId = l["id"].toInt();
+        log.timestamp = l["timestamp"].toString();
+        log.level = l["level"].toString();
+        log.module = l["module"].toString();
+        log.message = l["message"].toString();
+        m_logs.append(log);
     }
-
-    m_reportTable->blockSignals(false);
+    populateLogs();
 }
 
 void AdminPage::populateLogs() {
@@ -348,7 +408,6 @@ void AdminPage::populateLogs() {
 
     for (auto& l : m_logs) {
         bool levelMatch = (levelFilter == "全部" || l.level == levelFilter);
-
         if (levelMatch) {
             m_filteredLogs.append(&l);
             int row = m_logTable->rowCount();
@@ -365,9 +424,10 @@ void AdminPage::populateLogs() {
             m_logTable->setItem(row, 4, new QTableWidgetItem(l.message));
         }
     }
-
     m_logTable->blockSignals(false);
 }
+
+// ---------------- Slots ----------------
 
 int AdminPage::userCount() const { return m_users.size(); }
 
@@ -390,65 +450,12 @@ SystemLog AdminPage::getLog(int index) const {
     return m_logs[index];
 }
 
-void AdminPage::banUser(int index) {
-    if (index < 0 || index >= m_users.size()) return;
-    if (m_users[index].status == "banned") return;
-
-    m_users[index].status = "banned";
-    populateUsers();
-}
-
-void AdminPage::unbanUser(int index) {
-    if (index < 0 || index >= m_users.size()) return;
-    if (m_users[index].status != "banned") return;
-
-    m_users[index].status = "active";
-    populateUsers();
-}
-
-void AdminPage::resolveReport(int index) {
-    if (index < 0 || index >= m_reports.size()) return;
-    if (m_reports[index].status != "pending") return;
-
-    m_reports[index].status = "resolved";
-
-    // Update pending count
-    m_stats.pendingReports = 0;
-    for (const auto& r : m_reports) {
-        if (r.status == "pending") m_stats.pendingReports++;
-    }
-    populateDashboard();
-    populateReports();
-}
-
-void AdminPage::dismissReport(int index) {
-    if (index < 0 || index >= m_reports.size()) return;
-    if (m_reports[index].status != "pending") return;
-
-    m_reports[index].status = "dismissed";
-
-    m_stats.pendingReports = 0;
-    for (const auto& r : m_reports) {
-        if (r.status == "pending") m_stats.pendingReports++;
-    }
-    populateDashboard();
-    populateReports();
-}
-
 void AdminPage::filterUsers(const QString& role, const QString& status) {
-    int roleIdx = m_userRoleFilter->findText(role.isEmpty() ? "全部" : role);
-    if (roleIdx >= 0) m_userRoleFilter->setCurrentIndex(roleIdx);
-
-    int statusIdx = m_userStatusFilter->findText(status.isEmpty() ? "全部" : status);
-    if (statusIdx >= 0) m_userStatusFilter->setCurrentIndex(statusIdx);
-
-    populateUsers();
+    requestUsers(role.isEmpty() ? "全部" : role, status.isEmpty() ? "全部" : status);
 }
 
 void AdminPage::filterLogs(const QString& level) {
-    int idx = m_logLevelFilter->findText(level.isEmpty() ? "全部" : level);
-    if (idx >= 0) m_logLevelFilter->setCurrentIndex(idx);
-    populateLogs();
+    requestLogs(level.isEmpty() ? "全部" : level);
 }
 
 void AdminPage::onBanClicked() {
@@ -469,28 +476,17 @@ void AdminPage::onUnbanClicked() {
     }
 }
 
-void AdminPage::onResolveClicked() {
-    int row = m_reportTable->currentRow();
-    if (row >= 0 && row < m_filteredReports.size()) {
-        auto* ptr = m_filteredReports[row];
-        int origIndex = static_cast<int>(ptr - m_reports.data());
-        resolveReport(origIndex);
-    }
-}
-
-void AdminPage::onDismissClicked() {
-    int row = m_reportTable->currentRow();
-    if (row >= 0 && row < m_filteredReports.size()) {
-        auto* ptr = m_filteredReports[row];
-        int origIndex = static_cast<int>(ptr - m_reports.data());
-        dismissReport(origIndex);
-    }
-}
+void AdminPage::onResolveClicked() {}
+void AdminPage::onDismissClicked() {}
 
 void AdminPage::onUserRoleFilterChanged() {
-    populateUsers();
+    requestUsers(m_userRoleFilter->currentText(), m_userStatusFilter->currentText());
+}
+
+void AdminPage::onUserStatusFilterChanged() {
+    requestUsers(m_userRoleFilter->currentText(), m_userStatusFilter->currentText());
 }
 
 void AdminPage::onLogLevelFilterChanged() {
-    populateLogs();
+    requestLogs(m_logLevelFilter->currentText());
 }

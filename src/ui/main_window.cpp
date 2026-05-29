@@ -1,4 +1,5 @@
 #include "ui/main_window.h"
+#include "ui/login_window.h"
 #include "ui/assessment_page.h"
 #include "ui/history_page.h"
 #include "ui/chat_page.h"
@@ -8,17 +9,30 @@
 #include "ui/profile_page.h"
 #include "ui/admin_page.h"
 #include "network/tcp_client.h"
+#include "protocol.h"
 #include <QHBoxLayout>
 #include <QVBoxLayout>
 #include <QLabel>
 #include <QPushButton>
 #include <QMessageBox>
 
-
 MainWindow::MainWindow(QWidget* parent) : QMainWindow(parent) {
     setWindowTitle("心理辅助诊疗与社区系统");
     resize(1100, 700);
     setupUi();
+
+    // 注册推送消息处理
+    auto& tcp = TcpClient::instance();
+    tcp.registerPushHandler(Protocol::MessageType::RECEIVE_MESSAGE, [this](const Message& msg) {
+        if (m_chatPage) {
+            static_cast<ChatPage*>(m_chatPage)->handleIncomingMessage(msg.payload());
+        }
+    });
+    tcp.registerPushHandler(Protocol::MessageType::ONLINE_STATUS_UPDATE, [this](const Message& msg) {
+        if (m_chatPage) {
+            static_cast<ChatPage*>(m_chatPage)->handleOnlineStatusUpdate(msg.payload());
+        }
+    });
 }
 
 MainWindow::~MainWindow() = default;
@@ -40,6 +54,10 @@ void MainWindow::setupUi() {
     m_contentStack->setStyleSheet("background-color: #f5f5f5;");
     setupPages();
     mainLayout->addWidget(m_contentStack, 1);
+
+    // 触发首页数据加载（临时禁用，排查 crash）
+    // switchPage(0);
+    qWarning() << "[MainWindow] switchPage(0) 已临时禁用，逐页手动测试";
 }
 
 void MainWindow::setupSidebar() {
@@ -126,37 +144,13 @@ void MainWindow::setupSidebar() {
 }
 
 void MainWindow::setupPages() {
-    // Create placeholder pages - will be replaced with real implementations
-    auto createPage = [](const QString& title, const QString& desc) -> QWidget* {
-        auto* page = new QWidget();
-        auto* layout = new QVBoxLayout(page);
-        layout->setContentsMargins(30, 30, 30, 30);
-
-        auto* titleLabel = new QLabel(title);
-        titleLabel->setStyleSheet("font-size: 24px; font-weight: bold; color: #1a237e;");
-        layout->addWidget(titleLabel);
-
-        auto* descLabel = new QLabel(desc);
-        descLabel->setStyleSheet("font-size: 14px; color: #666; margin-top: 10px;");
-        descLabel->setWordWrap(true);
-        layout->addWidget(descLabel);
-
-        layout->addStretch();
-        return page;
-    };
-
     m_assessmentPage = new AssessmentPage();
     m_historyPage = new HistoryPage();
     m_chatPage = new ChatPage();
-    static_cast<ChatPage*>(m_chatPage)->loadMockData();
     m_forumPage = new ForumPage();
-    static_cast<ForumPage*>(m_forumPage)->loadMockData();
     m_appointmentPage = new AppointmentPage();
-    static_cast<AppointmentPage*>(m_appointmentPage)->loadMockData();
     m_resourcePage = new ResourcePage();
-    static_cast<ResourcePage*>(m_resourcePage)->loadMockData();
     m_profilePage = new ProfilePage();
-    static_cast<ProfilePage*>(m_profilePage)->loadMockData();
 
     m_contentStack->addWidget(m_assessmentPage);
     m_contentStack->addWidget(m_historyPage);
@@ -169,14 +163,38 @@ void MainWindow::setupPages() {
     // Admin page (only for admins)
     if (TcpClient::instance().currentRole() == "admin") {
         m_adminPage = new AdminPage();
-        static_cast<AdminPage*>(m_adminPage)->loadMockData();
         m_contentStack->addWidget(m_adminPage);
     }
 }
 
 void MainWindow::switchPage(int index) {
-    if (index >= 0 && index < m_contentStack->count()) {
-        m_contentStack->setCurrentIndex(index);
+    if (index < 0 || index >= m_contentStack->count()) return;
+
+    m_contentStack->setCurrentIndex(index);
+
+    // 临时禁用所有 loadData()，排查 crash 根因
+    Q_UNUSED(index)
+    qWarning() << "[MainWindow] switchPage: loadData() 已临时禁用";
+    return;
+
+    // 切换页面时调用 loadData() 加载真实数据
+    if (index == 0 && m_assessmentPage) {
+        static_cast<AssessmentPage*>(m_assessmentPage)->loadData();
+    } else if (index == 1 && m_historyPage) {
+        static_cast<HistoryPage*>(m_historyPage)->loadData();
+    } else if (index == 2 && m_chatPage) {
+        static_cast<ChatPage*>(m_chatPage)->loadData();
+    } else if (index == 3 && m_forumPage) {
+        static_cast<ForumPage*>(m_forumPage)->loadData();
+    } else if (index == 4 && m_appointmentPage) {
+        static_cast<AppointmentPage*>(m_appointmentPage)->loadData();
+    } else if (index == 5 && m_resourcePage) {
+        static_cast<ResourcePage*>(m_resourcePage)->loadData();
+    } else if (index == 6 && m_profilePage) {
+        static_cast<ProfilePage*>(m_profilePage)->loadData();
+        static_cast<ProfilePage*>(m_profilePage)->loadStats();
+    } else if (index == 7 && m_adminPage) {
+        static_cast<AdminPage*>(m_adminPage)->loadData();
     }
 }
 
@@ -206,8 +224,8 @@ void MainWindow::onLogout() {
         this->close();
         this->deleteLater();
 
-        // Re-create login window (simplified - in production use proper window management)
-        auto* loginWindow = new class LoginWindow();
+        // Re-create login window
+        auto* loginWindow = new LoginWindow();
         loginWindow->show();
     }
 }

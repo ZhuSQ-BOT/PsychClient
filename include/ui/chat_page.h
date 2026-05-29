@@ -8,10 +8,12 @@
 #include <QPushButton>
 #include <QVBoxLayout>
 #include <QVector>
+#include <QMap>
 
 struct ChatContact {
     int userId;
     QString username;
+    QString nickname;
     QString role;
     bool online;
     int unreadCount;
@@ -33,7 +35,11 @@ public:
     explicit ChatPage(QWidget* parent = nullptr);
     ~ChatPage() override = default;
 
-    void loadMockData();
+    void loadData();
+
+    // 处理服务器推送的消息和在线状态更新（由 MainWindow 推送注册调用）
+    void handleIncomingMessage(const QJsonObject& data);
+    void handleOnlineStatusUpdate(const QJsonObject& data);
 
     QListWidget* contactList() const { return m_contactList; }
     QTextEdit* messageArea() const { return m_messageArea; }
@@ -56,6 +62,7 @@ private:
     void populateContacts();
     void displayMessages();
     void appendMessage(const ChatMessage& msg);
+    void loadMessageHistory(int contactId);
 
     QVector<ChatContact> m_contacts;
     QMap<int, QVector<ChatMessage>> m_conversations;

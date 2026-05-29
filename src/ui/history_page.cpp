@@ -1,4 +1,6 @@
 #include "ui/history_page.h"
+#include "network/tcp_client.h"
+#include "protocol.h"
 #include <QtCharts/QChartView>
 #include <QtCharts/QChart>
 #include <QtCharts/QLineSeries>
@@ -9,11 +11,14 @@
 #include <QHeaderView>
 #include <QGroupBox>
 #include <QSplitter>
+#include <QJsonArray>
+#include <QJsonObject>
+#include <QDateTime>
 #include <algorithm>
 
 HistoryPage::HistoryPage(QWidget* parent) : QWidget(parent) {
     setupUi();
-    loadMockData();
+    // Don't load data in constructor - will be called by MainWindow
 }
 
 void HistoryPage::setupUi() {
@@ -82,26 +87,8 @@ void HistoryPage::setupUi() {
     mainLayout->addWidget(splitter, 1);
 }
 
-void HistoryPage::loadMockData() {
-    m_records.clear();
-    m_records = {
-        {1, "2024-11-15 14:30", "PHQ-9", 5, "轻度抑郁", "建议持续关注情绪变化"},
-        {2, "2024-12-02 10:15", "GAD-7", 8, "轻度焦虑", "可尝试放松训练"},
-        {3, "2024-12-20 16:45", "PHQ-9", 11, "中度抑郁", "建议咨询专业心理咨询师"},
-        {4, "2025-01-10 09:00", "PHQ-9", 7, "轻度抑郁", "保持规律作息和运动"},
-        {5, "2025-01-25 15:20", "GAD-7", 4, "无焦虑症状", "状态良好，继续保持"}
-    };
-
-    // Sort by date descending
-    std::sort(m_records.begin(), m_records.end(),
-              [](const AssessmentRecord& a, const AssessmentRecord& b) {
-                  return a.date > b.date;
-              });
-
-    populateTable();
-    createChart();
-    updateStats();
-}
+// loadMockData() removed - use loadData() to load from server
+// (loadMockData body was moved to loadData() which calls the API)
 
 void HistoryPage::populateTable() {
     m_recordTable->clearContents();
@@ -192,6 +179,59 @@ void HistoryPage::updateStats() {
             .arg(gadCount)
             .arg(avg, 0, 'f', 1)
             .arg(m_records.first().date)
+    );
+}
+
+void HistoryPage::loadData() {
+    // Load assessment history from server
+    QJsonObject payload;
+    TcpClient::instance().send(
+        Message(Protocol::MessageType::GET_ASSESSMENT_HISTORY_REQUEST, 0, payload),
+        [this](const Message& response) {
+            QJsonObject resp = response.payload();
+            if (resp["code"].toInt() == 0) {
+                m_records.clear();
+                QJsonArray records = resp["records"].toArray();
+                for (const auto& r : records) {
+                    QJsonObject rObj = r.toObject();
+                    AssessmentRecord record;
+                    record.id = rObj["id"].toInt();
+                    record.date = rObj["completedAt"].toString();
+                    record.scaleName = rObj["scaleName"].toString();
+                    record.totalScore = rObj["totalScore"].toInt();
+                    record.severity = calculateSeverity(record.scaleName, record.totalScore);
+                    record.suggestion = rObj["interpretation"].toString();
+                    m_records.append(record);
+                }
+
+                // Sort by date descending
+                std::sort(m_records.begin(), m_records.end(),
+                          [](const AssessmentRecord& a, const AssessmentRecord& b) {
+                              return a.date > b.date;
+                          });
+
+                populateTable();
+                createChart();
+                updateStats();
+            }
+        }
+    );
+
+    // Also load stats
+    loadStats();
+}
+
+void HistoryPage::loadStats() {
+    QJsonObject payload;
+    TcpClient::instance().send(
+        Message(Protocol::MessageType::GET_ASSESSMENT_STATS_REQUEST, 0, payload),
+        [this](const Message& response) {
+            QJsonObject resp = response.payload();
+            if (resp["code"].toInt() == 0) {
+                // Stats are already displayed in updateStats()
+                // This API can be used for more detailed statistics if required
+            }
+        }
     );
 }
 

@@ -56,7 +56,16 @@ public:
     explicit AdminPage(QWidget* parent = nullptr);
     ~AdminPage() override = default;
 
-    void loadMockData();
+    void loadData();
+    void onTabChanged(int index);
+
+    void requestDashboardStats();
+    void handleDashboardResponse(const QJsonObject& data);
+    void requestUsers(const QString& roleFilter = "全部", const QString& statusFilter = "全部");
+    void handleUsersResponse(const QJsonObject& data);
+    void requestUserAction(const QString& action, int userId);
+    void requestLogs(const QString& levelFilter = "全部");
+    void handleLogsResponse(const QJsonObject& data);
 
     // Widget accessors for testing
     QTabWidget* tabWidget() const { return m_tabWidget; }
@@ -96,6 +105,7 @@ private slots:
     void onResolveClicked();
     void onDismissClicked();
     void onUserRoleFilterChanged();
+    void onUserStatusFilterChanged();
     void onLogLevelFilterChanged();
 
 private:

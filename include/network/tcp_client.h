@@ -36,10 +36,15 @@ public:
     void setCurrentUserId(qint64 id) { m_userId = id; }
     QString currentUsername() const { return m_username; }
     void setCurrentUsername(const QString& name) { m_username = name; }
+    QString nickname() const { return m_nickname; }
+    void setNickname(const QString& nickname) { m_nickname = nickname; }
     QString currentToken() const { return m_token; }
     void setCurrentToken(const QString& token) { m_token = token; }
     QString currentRole() const { return m_role; }
     void setCurrentRole(const QString& role) { m_role = role; }
+
+    void registerPushHandler(Protocol::MessageType type, std::function<void(const Message&)> handler);
+    void clearSession();
 
 signals:
     void connected();
@@ -72,6 +77,7 @@ private:
     QString m_role;
     QString m_host;
     int m_port = 0;
+    QString m_nickname;
 
     QTimer* m_heartbeatTimer;
     QTimer* m_reconnectTimer;

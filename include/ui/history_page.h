@@ -28,7 +28,8 @@ public:
     explicit HistoryPage(QWidget* parent = nullptr);
     ~HistoryPage() override = default;
 
-    void loadMockData();
+    void loadData();
+    void loadStats();
     int recordCount() const { return m_records.size(); }
 
     QTableWidget* recordTable() const { return m_recordTable; }

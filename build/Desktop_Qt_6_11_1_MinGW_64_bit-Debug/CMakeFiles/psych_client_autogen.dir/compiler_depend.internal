@@ -7,6 +7,7 @@ C:/graduat_design/client/build/Desktop_Qt_6_11_1_MinGW_64_bit-Debug/psych_client
  C:/APP/QT/6.11.1/mingw_64/include/QtCore/QHash
  C:/APP/QT/6.11.1/mingw_64/include/QtCore/QJsonDocument
  C:/APP/QT/6.11.1/mingw_64/include/QtCore/QJsonObject
+ C:/APP/QT/6.11.1/mingw_64/include/QtCore/QMap
  C:/APP/QT/6.11.1/mingw_64/include/QtCore/QObject
  C:/APP/QT/6.11.1/mingw_64/include/QtCore/QString
  C:/APP/QT/6.11.1/mingw_64/include/QtCore/QTimer
@@ -141,6 +142,7 @@ C:/graduat_design/client/build/Desktop_Qt_6_11_1_MinGW_64_bit-Debug/psych_client
  C:/APP/QT/6.11.1/mingw_64/include/QtCore/qtextstream.h
  C:/APP/QT/6.11.1/mingw_64/include/QtCore/qtformat_impl.h
  C:/APP/QT/6.11.1/mingw_64/include/QtCore/qtimer.h
+ C:/APP/QT/6.11.1/mingw_64/include/QtCore/qtimezone.h
  C:/APP/QT/6.11.1/mingw_64/include/QtCore/qtmetamacros.h
  C:/APP/QT/6.11.1/mingw_64/include/QtCore/qtnoop.h
  C:/APP/QT/6.11.1/mingw_64/include/QtCore/qtpreprocessorsupport.h
@@ -202,7 +204,9 @@ C:/graduat_design/client/build/Desktop_Qt_6_11_1_MinGW_64_bit-Debug/psych_client
  C:/APP/QT/6.11.1/mingw_64/include/QtNetwork/qtnetworkexports.h
  C:/APP/QT/6.11.1/mingw_64/include/QtNetwork/qtnetworkglobal.h
  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QButtonGroup
+ C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QCheckBox
  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QComboBox
+ C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QDateTimeEdit
  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QLabel
  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QLineEdit
  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QListWidget
@@ -224,7 +228,9 @@ C:/graduat_design/client/build/Desktop_Qt_6_11_1_MinGW_64_bit-Debug/psych_client
  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qabstractspinbox.h
  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qboxlayout.h
  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qbuttongroup.h
+ C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qcheckbox.h
  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qcombobox.h
+ C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qdatetimeedit.h
  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qdialog.h
  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qdialogbuttonbox.h
  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qframe.h
@@ -838,6 +844,7 @@ C:/graduat_design/client/build/Desktop_Qt_6_11_1_MinGW_64_bit-Debug/psych_client
  C:/graduat_design/client/include/message.h
  C:/graduat_design/client/include/network/tcp_client.h
  C:/graduat_design/client/include/protocol.h
+ C:/graduat_design/client/include/ui/admin_page.h
  C:/graduat_design/client/include/ui/appointment_page.h
  C:/graduat_design/client/include/ui/assessment_page.h
  C:/graduat_design/client/include/ui/chat_page.h
@@ -845,8 +852,11 @@ C:/graduat_design/client/build/Desktop_Qt_6_11_1_MinGW_64_bit-Debug/psych_client
  C:/graduat_design/client/include/ui/history_page.h
  C:/graduat_design/client/include/ui/login_window.h
  C:/graduat_design/client/include/ui/main_window.h
+ C:/graduat_design/client/include/ui/profile_page.h
+ C:/graduat_design/client/include/ui/resource_page.h
  C:/graduat_design/client/src/main.cpp
  C:/graduat_design/client/src/network/tcp_client.cpp
+ C:/graduat_design/client/src/ui/admin_page.cpp
  C:/graduat_design/client/src/ui/appointment_page.cpp
  C:/graduat_design/client/src/ui/assessment_page.cpp
  C:/graduat_design/client/src/ui/chat_page.cpp
@@ -854,11 +864,14 @@ C:/graduat_design/client/build/Desktop_Qt_6_11_1_MinGW_64_bit-Debug/psych_client
  C:/graduat_design/client/src/ui/history_page.cpp
  C:/graduat_design/client/src/ui/login_window.cpp
  C:/graduat_design/client/src/ui/main_window.cpp
+ C:/graduat_design/client/src/ui/profile_page.cpp
+ C:/graduat_design/client/src/ui/resource_page.cpp
  C:/APP/QT/6.11.1/mingw_64/include/QtCore/QByteArray
  C:/APP/QT/6.11.1/mingw_64/include/QtCore/QDataStream
  C:/APP/QT/6.11.1/mingw_64/include/QtCore/QHash
  C:/APP/QT/6.11.1/mingw_64/include/QtCore/QJsonDocument
  C:/APP/QT/6.11.1/mingw_64/include/QtCore/QJsonObject
+ C:/APP/QT/6.11.1/mingw_64/include/QtCore/QMap
  C:/APP/QT/6.11.1/mingw_64/include/QtCore/QObject
  C:/APP/QT/6.11.1/mingw_64/include/QtCore/QString
  C:/APP/QT/6.11.1/mingw_64/include/QtCore/QTimer
@@ -993,6 +1006,7 @@ C:/graduat_design/client/build/Desktop_Qt_6_11_1_MinGW_64_bit-Debug/psych_client
  C:/APP/QT/6.11.1/mingw_64/include/QtCore/qtextstream.h
  C:/APP/QT/6.11.1/mingw_64/include/QtCore/qtformat_impl.h
  C:/APP/QT/6.11.1/mingw_64/include/QtCore/qtimer.h
+ C:/APP/QT/6.11.1/mingw_64/include/QtCore/qtimezone.h
  C:/APP/QT/6.11.1/mingw_64/include/QtCore/qtmetamacros.h
  C:/APP/QT/6.11.1/mingw_64/include/QtCore/qtnoop.h
  C:/APP/QT/6.11.1/mingw_64/include/QtCore/qtpreprocessorsupport.h
@@ -1054,7 +1068,9 @@ C:/graduat_design/client/build/Desktop_Qt_6_11_1_MinGW_64_bit-Debug/psych_client
  C:/APP/QT/6.11.1/mingw_64/include/QtNetwork/qtnetworkexports.h
  C:/APP/QT/6.11.1/mingw_64/include/QtNetwork/qtnetworkglobal.h
  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QButtonGroup
+ C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QCheckBox
  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QComboBox
+ C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QDateTimeEdit
  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QLabel
  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QLineEdit
  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QListWidget
@@ -1076,7 +1092,9 @@ C:/graduat_design/client/build/Desktop_Qt_6_11_1_MinGW_64_bit-Debug/psych_client
  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qabstractspinbox.h
  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qboxlayout.h
  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qbuttongroup.h
+ C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qcheckbox.h
  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qcombobox.h
+ C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qdatetimeedit.h
  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qdialog.h
  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qdialogbuttonbox.h
  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qframe.h
@@ -1690,6 +1708,7 @@ C:/graduat_design/client/build/Desktop_Qt_6_11_1_MinGW_64_bit-Debug/psych_client
  C:/graduat_design/client/include/message.h
  C:/graduat_design/client/include/network/tcp_client.h
  C:/graduat_design/client/include/protocol.h
+ C:/graduat_design/client/include/ui/admin_page.h
  C:/graduat_design/client/include/ui/appointment_page.h
  C:/graduat_design/client/include/ui/assessment_page.h
  C:/graduat_design/client/include/ui/chat_page.h
@@ -1697,8 +1716,11 @@ C:/graduat_design/client/build/Desktop_Qt_6_11_1_MinGW_64_bit-Debug/psych_client
  C:/graduat_design/client/include/ui/history_page.h
  C:/graduat_design/client/include/ui/login_window.h
  C:/graduat_design/client/include/ui/main_window.h
+ C:/graduat_design/client/include/ui/profile_page.h
+ C:/graduat_design/client/include/ui/resource_page.h
  C:/graduat_design/client/src/main.cpp
  C:/graduat_design/client/src/network/tcp_client.cpp
+ C:/graduat_design/client/src/ui/admin_page.cpp
  C:/graduat_design/client/src/ui/appointment_page.cpp
  C:/graduat_design/client/src/ui/assessment_page.cpp
  C:/graduat_design/client/src/ui/chat_page.cpp
@@ -1706,11 +1728,14 @@ C:/graduat_design/client/build/Desktop_Qt_6_11_1_MinGW_64_bit-Debug/psych_client
  C:/graduat_design/client/src/ui/history_page.cpp
  C:/graduat_design/client/src/ui/login_window.cpp
  C:/graduat_design/client/src/ui/main_window.cpp
+ C:/graduat_design/client/src/ui/profile_page.cpp
+ C:/graduat_design/client/src/ui/resource_page.cpp
  C:/APP/QT/6.11.1/mingw_64/include/QtCore/QByteArray
  C:/APP/QT/6.11.1/mingw_64/include/QtCore/QDataStream
  C:/APP/QT/6.11.1/mingw_64/include/QtCore/QHash
  C:/APP/QT/6.11.1/mingw_64/include/QtCore/QJsonDocument
  C:/APP/QT/6.11.1/mingw_64/include/QtCore/QJsonObject
+ C:/APP/QT/6.11.1/mingw_64/include/QtCore/QMap
  C:/APP/QT/6.11.1/mingw_64/include/QtCore/QObject
  C:/APP/QT/6.11.1/mingw_64/include/QtCore/QString
  C:/APP/QT/6.11.1/mingw_64/include/QtCore/QTimer
@@ -1845,6 +1870,7 @@ C:/graduat_design/client/build/Desktop_Qt_6_11_1_MinGW_64_bit-Debug/psych_client
  C:/APP/QT/6.11.1/mingw_64/include/QtCore/qtextstream.h
  C:/APP/QT/6.11.1/mingw_64/include/QtCore/qtformat_impl.h
  C:/APP/QT/6.11.1/mingw_64/include/QtCore/qtimer.h
+ C:/APP/QT/6.11.1/mingw_64/include/QtCore/qtimezone.h
  C:/APP/QT/6.11.1/mingw_64/include/QtCore/qtmetamacros.h
  C:/APP/QT/6.11.1/mingw_64/include/QtCore/qtnoop.h
  C:/APP/QT/6.11.1/mingw_64/include/QtCore/qtpreprocessorsupport.h
@@ -1906,7 +1932,9 @@ C:/graduat_design/client/build/Desktop_Qt_6_11_1_MinGW_64_bit-Debug/psych_client
  C:/APP/QT/6.11.1/mingw_64/include/QtNetwork/qtnetworkexports.h
  C:/APP/QT/6.11.1/mingw_64/include/QtNetwork/qtnetworkglobal.h
  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QButtonGroup
+ C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QCheckBox
  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QComboBox
+ C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QDateTimeEdit
  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QLabel
  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QLineEdit
  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QListWidget
@@ -1928,7 +1956,9 @@ C:/graduat_design/client/build/Desktop_Qt_6_11_1_MinGW_64_bit-Debug/psych_client
  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qabstractspinbox.h
  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qboxlayout.h
  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qbuttongroup.h
+ C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qcheckbox.h
  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qcombobox.h
+ C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qdatetimeedit.h
  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qdialog.h
  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qdialogbuttonbox.h
  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qframe.h
@@ -2542,6 +2572,7 @@ C:/graduat_design/client/build/Desktop_Qt_6_11_1_MinGW_64_bit-Debug/psych_client
  C:/graduat_design/client/include/message.h
  C:/graduat_design/client/include/network/tcp_client.h
  C:/graduat_design/client/include/protocol.h
+ C:/graduat_design/client/include/ui/admin_page.h
  C:/graduat_design/client/include/ui/appointment_page.h
  C:/graduat_design/client/include/ui/assessment_page.h
  C:/graduat_design/client/include/ui/chat_page.h
@@ -2549,8 +2580,11 @@ C:/graduat_design/client/build/Desktop_Qt_6_11_1_MinGW_64_bit-Debug/psych_client
  C:/graduat_design/client/include/ui/history_page.h
  C:/graduat_design/client/include/ui/login_window.h
  C:/graduat_design/client/include/ui/main_window.h
+ C:/graduat_design/client/include/ui/profile_page.h
+ C:/graduat_design/client/include/ui/resource_page.h
  C:/graduat_design/client/src/main.cpp
  C:/graduat_design/client/src/network/tcp_client.cpp
+ C:/graduat_design/client/src/ui/admin_page.cpp
  C:/graduat_design/client/src/ui/appointment_page.cpp
  C:/graduat_design/client/src/ui/assessment_page.cpp
  C:/graduat_design/client/src/ui/chat_page.cpp
@@ -2558,11 +2592,14 @@ C:/graduat_design/client/build/Desktop_Qt_6_11_1_MinGW_64_bit-Debug/psych_client
  C:/graduat_design/client/src/ui/history_page.cpp
  C:/graduat_design/client/src/ui/login_window.cpp
  C:/graduat_design/client/src/ui/main_window.cpp
+ C:/graduat_design/client/src/ui/profile_page.cpp
+ C:/graduat_design/client/src/ui/resource_page.cpp
  C:/APP/QT/6.11.1/mingw_64/include/QtCore/QByteArray
  C:/APP/QT/6.11.1/mingw_64/include/QtCore/QDataStream
  C:/APP/QT/6.11.1/mingw_64/include/QtCore/QHash
  C:/APP/QT/6.11.1/mingw_64/include/QtCore/QJsonDocument
  C:/APP/QT/6.11.1/mingw_64/include/QtCore/QJsonObject
+ C:/APP/QT/6.11.1/mingw_64/include/QtCore/QMap
  C:/APP/QT/6.11.1/mingw_64/include/QtCore/QObject
  C:/APP/QT/6.11.1/mingw_64/include/QtCore/QString
  C:/APP/QT/6.11.1/mingw_64/include/QtCore/QTimer
@@ -2697,6 +2734,7 @@ C:/graduat_design/client/build/Desktop_Qt_6_11_1_MinGW_64_bit-Debug/psych_client
  C:/APP/QT/6.11.1/mingw_64/include/QtCore/qtextstream.h
  C:/APP/QT/6.11.1/mingw_64/include/QtCore/qtformat_impl.h
  C:/APP/QT/6.11.1/mingw_64/include/QtCore/qtimer.h
+ C:/APP/QT/6.11.1/mingw_64/include/QtCore/qtimezone.h
  C:/APP/QT/6.11.1/mingw_64/include/QtCore/qtmetamacros.h
  C:/APP/QT/6.11.1/mingw_64/include/QtCore/qtnoop.h
  C:/APP/QT/6.11.1/mingw_64/include/QtCore/qtpreprocessorsupport.h
@@ -2758,7 +2796,9 @@ C:/graduat_design/client/build/Desktop_Qt_6_11_1_MinGW_64_bit-Debug/psych_client
  C:/APP/QT/6.11.1/mingw_64/include/QtNetwork/qtnetworkexports.h
  C:/APP/QT/6.11.1/mingw_64/include/QtNetwork/qtnetworkglobal.h
  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QButtonGroup
+ C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QCheckBox
  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QComboBox
+ C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QDateTimeEdit
  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QLabel
  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QLineEdit
  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QListWidget
@@ -2780,7 +2820,9 @@ C:/graduat_design/client/build/Desktop_Qt_6_11_1_MinGW_64_bit-Debug/psych_client
  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qabstractspinbox.h
  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qboxlayout.h
  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qbuttongroup.h
+ C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qcheckbox.h
  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qcombobox.h
+ C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qdatetimeedit.h
  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qdialog.h
  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qdialogbuttonbox.h
  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qframe.h
@@ -3394,6 +3436,7 @@ C:/graduat_design/client/build/Desktop_Qt_6_11_1_MinGW_64_bit-Debug/psych_client
  C:/graduat_design/client/include/message.h
  C:/graduat_design/client/include/network/tcp_client.h
  C:/graduat_design/client/include/protocol.h
+ C:/graduat_design/client/include/ui/admin_page.h
  C:/graduat_design/client/include/ui/appointment_page.h
  C:/graduat_design/client/include/ui/assessment_page.h
  C:/graduat_design/client/include/ui/chat_page.h
@@ -3401,8 +3444,11 @@ C:/graduat_design/client/build/Desktop_Qt_6_11_1_MinGW_64_bit-Debug/psych_client
  C:/graduat_design/client/include/ui/history_page.h
  C:/graduat_design/client/include/ui/login_window.h
  C:/graduat_design/client/include/ui/main_window.h
+ C:/graduat_design/client/include/ui/profile_page.h
+ C:/graduat_design/client/include/ui/resource_page.h
  C:/graduat_design/client/src/main.cpp
  C:/graduat_design/client/src/network/tcp_client.cpp
+ C:/graduat_design/client/src/ui/admin_page.cpp
  C:/graduat_design/client/src/ui/appointment_page.cpp
  C:/graduat_design/client/src/ui/assessment_page.cpp
  C:/graduat_design/client/src/ui/chat_page.cpp
@@ -3410,4 +3456,6 @@ C:/graduat_design/client/build/Desktop_Qt_6_11_1_MinGW_64_bit-Debug/psych_client
  C:/graduat_design/client/src/ui/history_page.cpp
  C:/graduat_design/client/src/ui/login_window.cpp
  C:/graduat_design/client/src/ui/main_window.cpp
+ C:/graduat_design/client/src/ui/profile_page.cpp
+ C:/graduat_design/client/src/ui/resource_page.cpp
 

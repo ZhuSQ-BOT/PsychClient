@@ -6,6 +6,7 @@ psych_client_autogen/timestamp: C:/APP/QT/6.11.1/mingw_64/include/QtCore/QByteAr
   C:/APP/QT/6.11.1/mingw_64/include/QtCore/QHash \
   C:/APP/QT/6.11.1/mingw_64/include/QtCore/QJsonDocument \
   C:/APP/QT/6.11.1/mingw_64/include/QtCore/QJsonObject \
+  C:/APP/QT/6.11.1/mingw_64/include/QtCore/QMap \
   C:/APP/QT/6.11.1/mingw_64/include/QtCore/QObject \
   C:/APP/QT/6.11.1/mingw_64/include/QtCore/QString \
   C:/APP/QT/6.11.1/mingw_64/include/QtCore/QTimer \
@@ -140,6 +141,7 @@ psych_client_autogen/timestamp: C:/APP/QT/6.11.1/mingw_64/include/QtCore/QByteAr
   C:/APP/QT/6.11.1/mingw_64/include/QtCore/qtextstream.h \
   C:/APP/QT/6.11.1/mingw_64/include/QtCore/qtformat_impl.h \
   C:/APP/QT/6.11.1/mingw_64/include/QtCore/qtimer.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtCore/qtimezone.h \
   C:/APP/QT/6.11.1/mingw_64/include/QtCore/qtmetamacros.h \
   C:/APP/QT/6.11.1/mingw_64/include/QtCore/qtnoop.h \
   C:/APP/QT/6.11.1/mingw_64/include/QtCore/qtpreprocessorsupport.h \
@@ -201,7 +203,9 @@ psych_client_autogen/timestamp: C:/APP/QT/6.11.1/mingw_64/include/QtCore/QByteAr
   C:/APP/QT/6.11.1/mingw_64/include/QtNetwork/qtnetworkexports.h \
   C:/APP/QT/6.11.1/mingw_64/include/QtNetwork/qtnetworkglobal.h \
   C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QButtonGroup \
+  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QCheckBox \
   C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QComboBox \
+  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QDateTimeEdit \
   C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QLabel \
   C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QLineEdit \
   C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QListWidget \
@@ -223,7 +227,9 @@ psych_client_autogen/timestamp: C:/APP/QT/6.11.1/mingw_64/include/QtCore/QByteAr
   C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qabstractspinbox.h \
   C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qboxlayout.h \
   C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qbuttongroup.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qcheckbox.h \
   C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qcombobox.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qdatetimeedit.h \
   C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qdialog.h \
   C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qdialogbuttonbox.h \
   C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qframe.h \
@@ -837,6 +843,7 @@ psych_client_autogen/timestamp: C:/APP/QT/6.11.1/mingw_64/include/QtCore/QByteAr
   C:/graduat_design/client/include/message.h \
   C:/graduat_design/client/include/network/tcp_client.h \
   C:/graduat_design/client/include/protocol.h \
+  C:/graduat_design/client/include/ui/admin_page.h \
   C:/graduat_design/client/include/ui/appointment_page.h \
   C:/graduat_design/client/include/ui/assessment_page.h \
   C:/graduat_design/client/include/ui/chat_page.h \
@@ -844,8 +851,11 @@ psych_client_autogen/timestamp: C:/APP/QT/6.11.1/mingw_64/include/QtCore/QByteAr
   C:/graduat_design/client/include/ui/history_page.h \
   C:/graduat_design/client/include/ui/login_window.h \
   C:/graduat_design/client/include/ui/main_window.h \
+  C:/graduat_design/client/include/ui/profile_page.h \
+  C:/graduat_design/client/include/ui/resource_page.h \
   C:/graduat_design/client/src/main.cpp \
   C:/graduat_design/client/src/network/tcp_client.cpp \
+  C:/graduat_design/client/src/ui/admin_page.cpp \
   C:/graduat_design/client/src/ui/appointment_page.cpp \
   C:/graduat_design/client/src/ui/assessment_page.cpp \
   C:/graduat_design/client/src/ui/chat_page.cpp \
@@ -853,11 +863,14 @@ psych_client_autogen/timestamp: C:/APP/QT/6.11.1/mingw_64/include/QtCore/QByteAr
   C:/graduat_design/client/src/ui/history_page.cpp \
   C:/graduat_design/client/src/ui/login_window.cpp \
   C:/graduat_design/client/src/ui/main_window.cpp \
+  C:/graduat_design/client/src/ui/profile_page.cpp \
+  C:/graduat_design/client/src/ui/resource_page.cpp \
   C:/APP/QT/6.11.1/mingw_64/include/QtCore/QByteArray \
   C:/APP/QT/6.11.1/mingw_64/include/QtCore/QDataStream \
   C:/APP/QT/6.11.1/mingw_64/include/QtCore/QHash \
   C:/APP/QT/6.11.1/mingw_64/include/QtCore/QJsonDocument \
   C:/APP/QT/6.11.1/mingw_64/include/QtCore/QJsonObject \
+  C:/APP/QT/6.11.1/mingw_64/include/QtCore/QMap \
   C:/APP/QT/6.11.1/mingw_64/include/QtCore/QObject \
   C:/APP/QT/6.11.1/mingw_64/include/QtCore/QString \
   C:/APP/QT/6.11.1/mingw_64/include/QtCore/QTimer \
@@ -992,6 +1005,7 @@ psych_client_autogen/timestamp: C:/APP/QT/6.11.1/mingw_64/include/QtCore/QByteAr
   C:/APP/QT/6.11.1/mingw_64/include/QtCore/qtextstream.h \
   C:/APP/QT/6.11.1/mingw_64/include/QtCore/qtformat_impl.h \
   C:/APP/QT/6.11.1/mingw_64/include/QtCore/qtimer.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtCore/qtimezone.h \
   C:/APP/QT/6.11.1/mingw_64/include/QtCore/qtmetamacros.h \
   C:/APP/QT/6.11.1/mingw_64/include/QtCore/qtnoop.h \
   C:/APP/QT/6.11.1/mingw_64/include/QtCore/qtpreprocessorsupport.h \
@@ -1053,7 +1067,9 @@ psych_client_autogen/timestamp: C:/APP/QT/6.11.1/mingw_64/include/QtCore/QByteAr
   C:/APP/QT/6.11.1/mingw_64/include/QtNetwork/qtnetworkexports.h \
   C:/APP/QT/6.11.1/mingw_64/include/QtNetwork/qtnetworkglobal.h \
   C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QButtonGroup \
+  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QCheckBox \
   C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QComboBox \
+  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QDateTimeEdit \
   C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QLabel \
   C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QLineEdit \
   C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QListWidget \
@@ -1075,7 +1091,9 @@ psych_client_autogen/timestamp: C:/APP/QT/6.11.1/mingw_64/include/QtCore/QByteAr
   C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qabstractspinbox.h \
   C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qboxlayout.h \
   C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qbuttongroup.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qcheckbox.h \
   C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qcombobox.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qdatetimeedit.h \
   C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qdialog.h \
   C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qdialogbuttonbox.h \
   C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qframe.h \
@@ -1689,6 +1707,7 @@ psych_client_autogen/timestamp: C:/APP/QT/6.11.1/mingw_64/include/QtCore/QByteAr
   C:/graduat_design/client/include/message.h \
   C:/graduat_design/client/include/network/tcp_client.h \
   C:/graduat_design/client/include/protocol.h \
+  C:/graduat_design/client/include/ui/admin_page.h \
   C:/graduat_design/client/include/ui/appointment_page.h \
   C:/graduat_design/client/include/ui/assessment_page.h \
   C:/graduat_design/client/include/ui/chat_page.h \
@@ -1696,8 +1715,11 @@ psych_client_autogen/timestamp: C:/APP/QT/6.11.1/mingw_64/include/QtCore/QByteAr
   C:/graduat_design/client/include/ui/history_page.h \
   C:/graduat_design/client/include/ui/login_window.h \
   C:/graduat_design/client/include/ui/main_window.h \
+  C:/graduat_design/client/include/ui/profile_page.h \
+  C:/graduat_design/client/include/ui/resource_page.h \
   C:/graduat_design/client/src/main.cpp \
   C:/graduat_design/client/src/network/tcp_client.cpp \
+  C:/graduat_design/client/src/ui/admin_page.cpp \
   C:/graduat_design/client/src/ui/appointment_page.cpp \
   C:/graduat_design/client/src/ui/assessment_page.cpp \
   C:/graduat_design/client/src/ui/chat_page.cpp \
@@ -1705,11 +1727,14 @@ psych_client_autogen/timestamp: C:/APP/QT/6.11.1/mingw_64/include/QtCore/QByteAr
   C:/graduat_design/client/src/ui/history_page.cpp \
   C:/graduat_design/client/src/ui/login_window.cpp \
   C:/graduat_design/client/src/ui/main_window.cpp \
+  C:/graduat_design/client/src/ui/profile_page.cpp \
+  C:/graduat_design/client/src/ui/resource_page.cpp \
   C:/APP/QT/6.11.1/mingw_64/include/QtCore/QByteArray \
   C:/APP/QT/6.11.1/mingw_64/include/QtCore/QDataStream \
   C:/APP/QT/6.11.1/mingw_64/include/QtCore/QHash \
   C:/APP/QT/6.11.1/mingw_64/include/QtCore/QJsonDocument \
   C:/APP/QT/6.11.1/mingw_64/include/QtCore/QJsonObject \
+  C:/APP/QT/6.11.1/mingw_64/include/QtCore/QMap \
   C:/APP/QT/6.11.1/mingw_64/include/QtCore/QObject \
   C:/APP/QT/6.11.1/mingw_64/include/QtCore/QString \
   C:/APP/QT/6.11.1/mingw_64/include/QtCore/QTimer \
@@ -1844,6 +1869,7 @@ psych_client_autogen/timestamp: C:/APP/QT/6.11.1/mingw_64/include/QtCore/QByteAr
   C:/APP/QT/6.11.1/mingw_64/include/QtCore/qtextstream.h \
   C:/APP/QT/6.11.1/mingw_64/include/QtCore/qtformat_impl.h \
   C:/APP/QT/6.11.1/mingw_64/include/QtCore/qtimer.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtCore/qtimezone.h \
   C:/APP/QT/6.11.1/mingw_64/include/QtCore/qtmetamacros.h \
   C:/APP/QT/6.11.1/mingw_64/include/QtCore/qtnoop.h \
   C:/APP/QT/6.11.1/mingw_64/include/QtCore/qtpreprocessorsupport.h \
@@ -1905,7 +1931,9 @@ psych_client_autogen/timestamp: C:/APP/QT/6.11.1/mingw_64/include/QtCore/QByteAr
   C:/APP/QT/6.11.1/mingw_64/include/QtNetwork/qtnetworkexports.h \
   C:/APP/QT/6.11.1/mingw_64/include/QtNetwork/qtnetworkglobal.h \
   C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QButtonGroup \
+  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QCheckBox \
   C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QComboBox \
+  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QDateTimeEdit \
   C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QLabel \
   C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QLineEdit \
   C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QListWidget \
@@ -1927,7 +1955,9 @@ psych_client_autogen/timestamp: C:/APP/QT/6.11.1/mingw_64/include/QtCore/QByteAr
   C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qabstractspinbox.h \
   C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qboxlayout.h \
   C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qbuttongroup.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qcheckbox.h \
   C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qcombobox.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qdatetimeedit.h \
   C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qdialog.h \
   C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qdialogbuttonbox.h \
   C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qframe.h \
@@ -2541,6 +2571,7 @@ psych_client_autogen/timestamp: C:/APP/QT/6.11.1/mingw_64/include/QtCore/QByteAr
   C:/graduat_design/client/include/message.h \
   C:/graduat_design/client/include/network/tcp_client.h \
   C:/graduat_design/client/include/protocol.h \
+  C:/graduat_design/client/include/ui/admin_page.h \
   C:/graduat_design/client/include/ui/appointment_page.h \
   C:/graduat_design/client/include/ui/assessment_page.h \
   C:/graduat_design/client/include/ui/chat_page.h \
@@ -2548,8 +2579,11 @@ psych_client_autogen/timestamp: C:/APP/QT/6.11.1/mingw_64/include/QtCore/QByteAr
   C:/graduat_design/client/include/ui/history_page.h \
   C:/graduat_design/client/include/ui/login_window.h \
   C:/graduat_design/client/include/ui/main_window.h \
+  C:/graduat_design/client/include/ui/profile_page.h \
+  C:/graduat_design/client/include/ui/resource_page.h \
   C:/graduat_design/client/src/main.cpp \
   C:/graduat_design/client/src/network/tcp_client.cpp \
+  C:/graduat_design/client/src/ui/admin_page.cpp \
   C:/graduat_design/client/src/ui/appointment_page.cpp \
   C:/graduat_design/client/src/ui/assessment_page.cpp \
   C:/graduat_design/client/src/ui/chat_page.cpp \
@@ -2557,11 +2591,14 @@ psych_client_autogen/timestamp: C:/APP/QT/6.11.1/mingw_64/include/QtCore/QByteAr
   C:/graduat_design/client/src/ui/history_page.cpp \
   C:/graduat_design/client/src/ui/login_window.cpp \
   C:/graduat_design/client/src/ui/main_window.cpp \
+  C:/graduat_design/client/src/ui/profile_page.cpp \
+  C:/graduat_design/client/src/ui/resource_page.cpp \
   C:/APP/QT/6.11.1/mingw_64/include/QtCore/QByteArray \
   C:/APP/QT/6.11.1/mingw_64/include/QtCore/QDataStream \
   C:/APP/QT/6.11.1/mingw_64/include/QtCore/QHash \
   C:/APP/QT/6.11.1/mingw_64/include/QtCore/QJsonDocument \
   C:/APP/QT/6.11.1/mingw_64/include/QtCore/QJsonObject \
+  C:/APP/QT/6.11.1/mingw_64/include/QtCore/QMap \
   C:/APP/QT/6.11.1/mingw_64/include/QtCore/QObject \
   C:/APP/QT/6.11.1/mingw_64/include/QtCore/QString \
   C:/APP/QT/6.11.1/mingw_64/include/QtCore/QTimer \
@@ -2696,6 +2733,7 @@ psych_client_autogen/timestamp: C:/APP/QT/6.11.1/mingw_64/include/QtCore/QByteAr
   C:/APP/QT/6.11.1/mingw_64/include/QtCore/qtextstream.h \
   C:/APP/QT/6.11.1/mingw_64/include/QtCore/qtformat_impl.h \
   C:/APP/QT/6.11.1/mingw_64/include/QtCore/qtimer.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtCore/qtimezone.h \
   C:/APP/QT/6.11.1/mingw_64/include/QtCore/qtmetamacros.h \
   C:/APP/QT/6.11.1/mingw_64/include/QtCore/qtnoop.h \
   C:/APP/QT/6.11.1/mingw_64/include/QtCore/qtpreprocessorsupport.h \
@@ -2757,7 +2795,9 @@ psych_client_autogen/timestamp: C:/APP/QT/6.11.1/mingw_64/include/QtCore/QByteAr
   C:/APP/QT/6.11.1/mingw_64/include/QtNetwork/qtnetworkexports.h \
   C:/APP/QT/6.11.1/mingw_64/include/QtNetwork/qtnetworkglobal.h \
   C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QButtonGroup \
+  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QCheckBox \
   C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QComboBox \
+  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QDateTimeEdit \
   C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QLabel \
   C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QLineEdit \
   C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QListWidget \
@@ -2779,7 +2819,9 @@ psych_client_autogen/timestamp: C:/APP/QT/6.11.1/mingw_64/include/QtCore/QByteAr
   C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qabstractspinbox.h \
   C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qboxlayout.h \
   C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qbuttongroup.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qcheckbox.h \
   C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qcombobox.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qdatetimeedit.h \
   C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qdialog.h \
   C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qdialogbuttonbox.h \
   C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qframe.h \
@@ -3393,6 +3435,7 @@ psych_client_autogen/timestamp: C:/APP/QT/6.11.1/mingw_64/include/QtCore/QByteAr
   C:/graduat_design/client/include/message.h \
   C:/graduat_design/client/include/network/tcp_client.h \
   C:/graduat_design/client/include/protocol.h \
+  C:/graduat_design/client/include/ui/admin_page.h \
   C:/graduat_design/client/include/ui/appointment_page.h \
   C:/graduat_design/client/include/ui/assessment_page.h \
   C:/graduat_design/client/include/ui/chat_page.h \
@@ -3400,15 +3443,20 @@ psych_client_autogen/timestamp: C:/APP/QT/6.11.1/mingw_64/include/QtCore/QByteAr
   C:/graduat_design/client/include/ui/history_page.h \
   C:/graduat_design/client/include/ui/login_window.h \
   C:/graduat_design/client/include/ui/main_window.h \
+  C:/graduat_design/client/include/ui/profile_page.h \
+  C:/graduat_design/client/include/ui/resource_page.h \
   C:/graduat_design/client/src/main.cpp \
   C:/graduat_design/client/src/network/tcp_client.cpp \
+  C:/graduat_design/client/src/ui/admin_page.cpp \
   C:/graduat_design/client/src/ui/appointment_page.cpp \
   C:/graduat_design/client/src/ui/assessment_page.cpp \
   C:/graduat_design/client/src/ui/chat_page.cpp \
   C:/graduat_design/client/src/ui/forum_page.cpp \
   C:/graduat_design/client/src/ui/history_page.cpp \
   C:/graduat_design/client/src/ui/login_window.cpp \
-  C:/graduat_design/client/src/ui/main_window.cpp
+  C:/graduat_design/client/src/ui/main_window.cpp \
+  C:/graduat_design/client/src/ui/profile_page.cpp \
+  C:/graduat_design/client/src/ui/resource_page.cpp
 
 
 C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/system_error:
@@ -3463,6 +3511,10 @@ C:/APP/QT/6.11.1/mingw_64/lib/cmake/Qt6Gui/Qt6QGifPluginTargetsPrecheck.cmake:
 
 C:/APP/QT/6.11.1/mingw_64/lib/cmake/Qt6Network/Qt6NetworkConfigVersionImpl.cmake:
 
+C:/APP/QT/6.11.1/mingw_64/include/QtCore/QString:
+
+C:/APP/QT/6.11.1/mingw_64/lib/cmake/Qt6GuiTools/Qt6GuiToolsConfig.cmake:
+
 C:/APP/QT/6.11.1/mingw_64/lib/cmake/Qt6Core/Qt6CoreConfigVersion.cmake:
 
 C:/APP/QT/6.11.1/mingw_64/include/QtCore/q17memory.h:
@@ -3470,6 +3522,8 @@ C:/APP/QT/6.11.1/mingw_64/include/QtCore/q17memory.h:
 C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/cwchar:
 
 C:/APP/QT/6.11.1/mingw_64/include/QtCore/QTimer:
+
+C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QDateTimeEdit:
 
 C:/APP/QT/6.11.1/mingw_64/lib/cmake/Qt6Gui/Qt6QICNSPluginAdditionalTargetInfo.cmake:
 
@@ -3481,9 +3535,19 @@ C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qbuttongroup.h:
 
 C:/APP/QT/6.11.1/mingw_64/lib/cmake/Qt6/QtPublicSbomCommonGenerationHelpers.cmake:
 
-C:/APP/QT/6.11.1/mingw_64/include/QtCore/QString:
+C:/APP/QT/6.11.1/mingw_64/include/QtCore/qgenericatomic.h:
 
-C:/APP/QT/6.11.1/mingw_64/lib/cmake/Qt6GuiTools/Qt6GuiToolsConfig.cmake:
+C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/atomic_lockfree_defines.h:
+
+C:/APP/QT/6.11.1/mingw_64/include/QtCore/qdarwinhelpers.h:
+
+C:/APP/QT/6.11.1/mingw_64/include/QtCore/qcontainerfwd.h:
+
+C:/APP/QT/6.11.1/mingw_64/include/QtCore/qset.h:
+
+C:/APP/QT/6.11.1/mingw_64/include/QtCore/QMap:
+
+C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qpushbutton.h:
 
 C:/APP/QT/6.11.1/mingw_64/include/QtCore/QVector:
 
@@ -3577,14 +3641,6 @@ C:/APP/QT/6.11.1/mingw_64/lib/cmake/Qt6Charts/Qt6ChartsTargets-relwithdebinfo.cm
 
 C:/APP/QT/6.11.1/mingw_64/include/QtCore/qassert.h:
 
-.qtcreator/cmake-helper/maintenance_tool_provider.cmake:
-
-C:/APP/QT/6.11.1/mingw_64/include/QtCore/qfunctionpointer.h:
-
-C:/APP/QT/6.11.1/mingw_64/lib/cmake/Qt6Network/Qt6QNLMNIPluginAdditionalTargetInfo.cmake:
-
-C:/APP/QT/6.11.1/mingw_64/lib/cmake/Qt6GuiTools/Qt6GuiToolsConfigVersionImpl.cmake:
-
 C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/stl_numeric.h:
 
 C:/APP/QT/6.11.1/mingw_64/lib/cmake/Qt6OpenGLWidgets/Qt6OpenGLWidgetsConfigVersionImpl.cmake:
@@ -3643,16 +3699,6 @@ C:/APP/QT/6.11.1/mingw_64/include/QtCore/qconstructormacros.h:
 
 C:/APP/QT/6.11.1/mingw_64/lib/cmake/Qt6Gui/Qt6QOffscreenIntegrationPluginAdditionalTargetInfo.cmake:
 
-C:/APP/QT/6.11.1/mingw_64/include/QtCore/qgenericatomic.h:
-
-C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/atomic_lockfree_defines.h:
-
-C:/APP/QT/6.11.1/mingw_64/include/QtCore/qdarwinhelpers.h:
-
-C:/APP/QT/6.11.1/mingw_64/include/QtCore/qcontainerfwd.h:
-
-C:/APP/QT/6.11.1/mingw_64/include/QtCore/qset.h:
-
 C:/APP/QT/6.11.1/mingw_64/lib/cmake/Qt6Network/Qt6QNLMNIPluginConfig.cmake:
 
 C:/APP/QT/6.11.1/mingw_64/include/QtCore/qcontainerinfo.h:
@@ -3688,6 +3734,14 @@ C:/APP/QT/6.11.1/mingw_64/lib/cmake/Qt6Gui/Qt6QTgaPluginTargets-relwithdebinfo.c
 C:/APP/QT/6.11.1/mingw_64/include/QtCore/qendian.h:
 
 C:/APP/QT/6.11.1/mingw_64/include/QtCore/qforeach.h:
+
+.qtcreator/cmake-helper/maintenance_tool_provider.cmake:
+
+C:/APP/QT/6.11.1/mingw_64/include/QtCore/qfunctionpointer.h:
+
+C:/APP/QT/6.11.1/mingw_64/lib/cmake/Qt6Network/Qt6QNLMNIPluginAdditionalTargetInfo.cmake:
+
+C:/APP/QT/6.11.1/mingw_64/lib/cmake/Qt6GuiTools/Qt6GuiToolsConfigVersionImpl.cmake:
 
 C:/APP/QT/6.11.1/mingw_64/lib/cmake/Qt6Core/Qt6CoreTargets.cmake:
 
@@ -3798,6 +3852,8 @@ C:/APP/QT/6.11.1/mingw_64/lib/cmake/Qt6/QtPublicSbomOpsHelpers.cmake:
 C:/APP/QT/6.11.1/mingw_64/include/QtCore/qobjectdefs.h:
 
 C:/APP/QT/6.11.1/mingw_64/include/QtCore/qvector.h:
+
+C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QCheckBox:
 
 C:/APP/QT/6.11.1/mingw_64/include/QtCore/qobjectdefs_impl.h:
 
@@ -3911,9 +3967,9 @@ C:/APP/QT/6.11.1/mingw_64/lib/cmake/Qt6CoreTools/Qt6CoreToolsAdditionalTargetInf
 
 C:/APP/QT/6.11.1/mingw_64/include/QtCore/qtaggedpointer.h:
 
-C:/APP/QT/6.11.1/mingw_64/include/QtCore/qtconfiginclude.h:
-
 C:/APP/QT/6.11.1/mingw_64/lib/cmake/Qt6WidgetsTools/Qt6WidgetsToolsTargets-relwithdebinfo.cmake:
+
+C:/APP/QT/6.11.1/mingw_64/include/QtCore/qtconfiginclude.h:
 
 C:/APP/QT/6.11.1/mingw_64/include/QtCore/qtconfigmacros.h:
 
@@ -3942,6 +3998,10 @@ C:/APP/QT/6.11.1/mingw_64/lib/cmake/Qt6Gui/Qt6QWindowsDirect2DIntegrationPluginT
 C:/APP/QT/6.11.1/mingw_64/include/QtCore/qtextstream.h:
 
 C:/APP/QT/6.11.1/mingw_64/include/QtCore/qtimer.h:
+
+C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qdatetimeedit.h:
+
+C:/APP/QT/6.11.1/mingw_64/include/QtCore/qtimezone.h:
 
 C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/shared_ptr.h:
 
@@ -3989,6 +4049,8 @@ C:/APP/QT/6.11.1/mingw_64/include/QtCore/qtversionchecks.h:
 
 C:/APP/QT/6.11.1/mingw_64/include/QtCore/qtypeinfo.h:
 
+C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qcheckbox.h:
+
 C:/APP/QT/6.11.1/mingw_64/lib/cmake/Qt6Gui/Qt6QTuioTouchPluginTargets-relwithdebinfo.cmake:
 
 C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/nested_exception.h:
@@ -4018,8 +4080,6 @@ C:/APP/QT/6.11.1/mingw_64/lib/cmake/Qt6EntryPointPrivate/Qt6EntryPointPrivateVer
 C:/APP/QT/6.11.1/mingw_64/lib/cmake/Qt6Gui/Qt6QTgaPluginAdditionalTargetInfo.cmake:
 
 C:/APP/QT/6.11.1/mingw_64/lib/cmake/Qt6Gui/Qt6QSvgIconPluginTargets-relwithdebinfo.cmake:
-
-C:/APP/QT/6.11.1/mingw_64/lib/cmake/Qt6WidgetsTools/Qt6WidgetsToolsConfigVersionImpl.cmake:
 
 C:/APP/QT/6.11.1/mingw_64/include/QtCore/qyieldcpu.h:
 
@@ -4234,8 +4294,6 @@ C:/APP/QT/6.11.1/mingw_64/lib/cmake/Qt6Widgets/Qt6QModernWindowsStylePluginTarge
 C:/APP/QT/Tools/CMake_64/share/cmake-3.30/Modules/CMakeDetermineCompiler.cmake:
 
 C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qmainwindow.h:
-
-C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qpushbutton.h:
 
 C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/localefwd.h:
 
@@ -4651,6 +4709,8 @@ C:/APP/QT/Tools/mingw1310_64/x86_64-w64-mingw32/include/swprintf.inl:
 
 C:/APP/QT/6.11.1/mingw_64/lib/cmake/Qt6WidgetsTools/Qt6WidgetsToolsConfigVersion.cmake:
 
+C:/APP/QT/6.11.1/mingw_64/lib/cmake/Qt6WidgetsTools/Qt6WidgetsToolsConfigVersionImpl.cmake:
+
 C:/APP/QT/6.11.1/mingw_64/lib/cmake/Qt6WidgetsTools/Qt6WidgetsToolsDependencies.cmake:
 
 C:/APP/QT/6.11.1/mingw_64/lib/cmake/Qt6WidgetsTools/Qt6WidgetsToolsTargetsPrecheck.cmake:
@@ -4836,6 +4896,8 @@ C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/
 C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/align.h:
 
 C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/allocated_ptr.h:
+
+C:/graduat_design/client/include/ui/resource_page.h:
 
 C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/allocator.h:
 
@@ -5097,6 +5159,8 @@ C:/graduat_design/client/include/message.h:
 
 C:/graduat_design/client/include/network/tcp_client.h:
 
+C:/graduat_design/client/include/ui/admin_page.h:
+
 C:/graduat_design/client/include/ui/appointment_page.h:
 
 C:/graduat_design/client/include/ui/assessment_page.h:
@@ -5105,7 +5169,11 @@ C:/graduat_design/client/include/ui/chat_page.h:
 
 C:/graduat_design/client/include/ui/main_window.h:
 
+C:/graduat_design/client/include/ui/profile_page.h:
+
 C:/graduat_design/client/src/network/tcp_client.cpp:
+
+C:/graduat_design/client/src/ui/admin_page.cpp:
 
 C:/graduat_design/client/src/ui/appointment_page.cpp:
 
@@ -5114,3 +5182,7 @@ C:/graduat_design/client/src/ui/chat_page.cpp:
 C:/graduat_design/client/src/ui/forum_page.cpp:
 
 C:/graduat_design/client/src/ui/login_window.cpp:
+
+C:/graduat_design/client/src/ui/profile_page.cpp:
+
+C:/graduat_design/client/src/ui/resource_page.cpp:

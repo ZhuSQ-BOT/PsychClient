@@ -1,13 +1,76 @@
 #include "ui/appointment_page.h"
+#include "network/tcp_client.h"
+#include "protocol.h"
 #include <QHBoxLayout>
 #include <QVBoxLayout>
 #include <QLabel>
 #include <QGroupBox>
 #include <QFont>
 #include <QHeaderView>
+#include <QDateTimeEdit>
+#include <QJsonArray>
+#include <QJsonObject>
+#include <QMessageBox>
 
 AppointmentPage::AppointmentPage(QWidget* parent) : QWidget(parent) {
     setupUi();
+    // Don't load data in constructor - will be called by MainWindow
+}
+
+void AppointmentPage::loadData() {
+    // Load counselors from server
+    QJsonObject payload;
+    TcpClient::instance().send(
+        Message(Protocol::MessageType::GET_COUNSELORS_REQUEST, 0, payload),
+        [this](const Message& response) {
+            QJsonObject resp = response.payload();
+            if (resp["code"].toInt() == 0) {
+                m_counselors.clear();
+                QJsonArray counselors = resp["counselors"].toArray();
+                for (const auto& c : counselors) {
+                    QJsonObject cObj = c.toObject();
+                    Counselor counselor;
+                    counselor.counselorId = cObj["userId"].toInt();
+                    counselor.name = cObj["nickname"].toString();
+                    counselor.specialty = cObj["specialty"].toString();
+                    counselor.rating = cObj["rating"].toDouble();
+                    counselor.bio = cObj["bio"].toString();
+                    m_counselors.append(counselor);
+                }
+                populateCounselors();
+            }
+        }
+    );
+
+    // Load my appointments
+    loadAppointments();
+}
+
+void AppointmentPage::loadAppointments() {
+    QJsonObject payload;
+    TcpClient::instance().send(
+        Message(Protocol::MessageType::GET_APPOINTMENTS_REQUEST, 0, payload),
+        [this](const Message& response) {
+            QJsonObject resp = response.payload();
+            if (resp["code"].toInt() == 0) {
+                m_appointments.clear();
+                QJsonArray appointments = resp["appointments"].toArray();
+                for (const auto& a : appointments) {
+                    QJsonObject aObj = a.toObject();
+                    Appointment appointment;
+                    appointment.appointmentId = aObj["id"].toInt();
+                    appointment.counselorId = aObj["counselorId"].toInt();
+                    appointment.counselorName = aObj["counselorName"].toString();
+                    appointment.date = aObj["appointmentDate"].toString();
+                    appointment.time = aObj["appointmentTime"].toString();
+                    appointment.status = aObj["status"].toString();
+                    appointment.notes = aObj["notes"].toString();
+                    m_appointments.append(appointment);
+                }
+                populateAppointments();
+            }
+        }
+    );
 }
 
 void AppointmentPage::setupUi() {
@@ -60,7 +123,7 @@ void AppointmentPage::setupCounselorListView() {
 
     connect(m_counselorList, &QListWidget::currentRowChanged, this, &AppointmentPage::onCounselorSelected);
     connect(m_myAppointmentsButton, &QPushButton::clicked, this, [this]() {
-        populateAppointments();
+        loadAppointments();
         m_viewStack->setCurrentIndex(2);
     });
 
@@ -91,23 +154,19 @@ void AppointmentPage::setupBookingView() {
     m_counselorInfoLabel->setWordWrap(true);
     layout->addWidget(m_counselorInfoLabel);
 
-    auto* slotLabel = new QLabel("可用时段");
-    slotLabel->setStyleSheet("font-size: 14px; font-weight: bold; color: #333;");
-    layout->addWidget(slotLabel);
+    // Date and time selection
+    auto* timeLabel = new QLabel("选择预约时间");
+    timeLabel->setStyleSheet("font-size: 14px; font-weight: bold; color: #333;");
+    layout->addWidget(timeLabel);
 
-    m_slotTable = new QTableWidget();
-    m_slotTable->setColumnCount(4);
-    m_slotTable->setHorizontalHeaderLabels({"日期", "开始时间", "结束时间", "状态"});
-    m_slotTable->horizontalHeader()->setStretchLastSection(true);
-    m_slotTable->setSelectionBehavior(QAbstractItemView::SelectRows);
-    m_slotTable->setSelectionMode(QAbstractItemView::SingleSelection);
-    m_slotTable->setStyleSheet(
-        "QTableWidget { border: 1px solid #ddd; border-radius: 4px; }"
-        "QTableWidget::item:selected { background-color: #e3f2fd; }"
+    m_dateTimeEdit = new QDateTimeEdit();
+    m_dateTimeEdit->setCalendarPopup(true);
+    m_dateTimeEdit->setMinimumDateTime(QDateTime::currentDateTime());
+    m_dateTimeEdit->setDisplayFormat("yyyy-MM-dd HH:mm");
+    m_dateTimeEdit->setStyleSheet(
+        "QDateTimeEdit { padding: 8px; border: 1px solid #ddd; border-radius: 4px; font-size: 13px; }"
     );
-    layout->addWidget(m_slotTable, 1);
-
-    connect(m_slotTable, &QTableWidget::cellClicked, this, &AppointmentPage::onSlotSelected);
+    layout->addWidget(m_dateTimeEdit);
 
     auto* notesLabel = new QLabel("预约备注（可选）");
     notesLabel->setStyleSheet("font-size: 13px; color: #666;");
@@ -116,7 +175,6 @@ void AppointmentPage::setupBookingView() {
     m_notesEdit = new QTextEdit();
     m_notesEdit->setPlaceholderText("描述您的需求...");
     m_notesEdit->setMaximumHeight(80);
-    m_notesEdit->document()->setMaximumBlockCount(10);
     m_notesEdit->setStyleSheet(
         "QTextEdit { padding: 8px; border: 1px solid #ddd; border-radius: 4px; font-size: 13px; }"
         "QTextEdit:focus { border-color: #1a237e; }"
@@ -130,12 +188,13 @@ void AppointmentPage::setupBookingView() {
         "QPushButton:hover { background-color: #283593; }"
         "QPushButton:disabled { background-color: #ccc; }"
     );
-    m_bookButton->setEnabled(false);
+    m_bookButton->setEnabled(true);
     layout->addWidget(m_bookButton);
 
     connect(m_backButton, &QPushButton::clicked, this, &AppointmentPage::onBackToList);
     connect(m_bookButton, &QPushButton::clicked, this, &AppointmentPage::onBookClicked);
 
+    layout->addStretch();
     m_viewStack->addWidget(bookingWidget);
 }
 
@@ -188,44 +247,10 @@ void AppointmentPage::setupMyAppointmentsView() {
     connect(m_cancelButton, &QPushButton::clicked, this, &AppointmentPage::onCancelClicked);
     connect(m_appointmentTable, &QTableWidget::currentCellChanged,
             this, [this](int row, int, int, int) {
-        m_cancelButton->setEnabled(row >= 0);
-    });
+                m_cancelButton->setEnabled(row >= 0);
+            });
 
     m_viewStack->addWidget(appointmentsWidget);
-}
-
-void AppointmentPage::loadMockData() {
-    m_counselors.clear();
-    m_allSlots.clear();
-    m_appointments.clear();
-    m_currentCounselorIndex = -1;
-    m_selectedSlotIndex = -1;
-    m_nextAppointmentId = 100;
-
-    m_counselors = {
-        {1, "王咨询师", "焦虑/抑郁", 4.8, "10年咨询经验，擅长认知行为疗法"},
-        {2, "李咨询师", "婚姻家庭", 4.5, "8年咨询经验，专注家庭关系"},
-        {3, "陈咨询师", "青少年心理", 4.9, "12年咨询经验，青少年心理专家"}
-    };
-
-    m_allSlots = {
-        {1, 1, "2026-06-01", "09:00", "10:00", true},
-        {2, 1, "2026-06-01", "14:00", "15:00", true},
-        {3, 1, "2026-06-02", "10:00", "11:00", true},
-        {4, 1, "2026-06-03", "15:00", "16:00", false},
-        {5, 2, "2026-06-01", "10:00", "11:00", true},
-        {6, 2, "2026-06-02", "09:00", "10:00", true},
-        {7, 2, "2026-06-02", "14:00", "15:00", true},
-        {8, 3, "2026-06-01", "11:00", "12:00", true},
-        {9, 3, "2026-06-03", "09:00", "10:00", true},
-        {10, 3, "2026-06-04", "14:00", "15:00", true}
-    };
-
-    m_appointments = {
-        {1, 2, "李咨询师", 5, "2026-05-28", "10:00-11:00", "confirmed", "家庭关系咨询"}
-    };
-
-    populateCounselors();
 }
 
 void AppointmentPage::populateCounselors() {
@@ -236,37 +261,6 @@ void AppointmentPage::populateCounselors() {
             .arg(c.name, c.specialty, QString::number(c.rating, 'f', 1), c.bio);
         auto* item = new QListWidgetItem(display);
         m_counselorList->addItem(item);
-    }
-}
-
-void AppointmentPage::populateSlots() {
-    m_slotTable->setRowCount(0);
-    m_filteredSlots.clear();
-
-    if (m_currentCounselorIndex < 0 || m_currentCounselorIndex >= m_counselors.size()) return;
-
-    int counselorId = m_counselors[m_currentCounselorIndex].counselorId;
-
-    for (const auto& slot : m_allSlots) {
-        if (slot.counselorId == counselorId) {
-            m_filteredSlots.append(slot);
-        }
-    }
-
-    m_slotTable->setRowCount(m_filteredSlots.size());
-
-    for (int i = 0; i < m_filteredSlots.size(); ++i) {
-        const auto& slot = m_filteredSlots[i];
-        m_slotTable->setItem(i, 0, new QTableWidgetItem(slot.date));
-        m_slotTable->setItem(i, 1, new QTableWidgetItem(slot.startTime));
-        m_slotTable->setItem(i, 2, new QTableWidgetItem(slot.endTime));
-
-        QString status = slot.isAvailable ? "可预约" : "已预约";
-        auto* statusItem = new QTableWidgetItem(status);
-        if (!slot.isAvailable) {
-            statusItem->setForeground(Qt::gray);
-        }
-        m_slotTable->setItem(i, 3, statusItem);
     }
 }
 
@@ -299,19 +293,6 @@ Counselor AppointmentPage::getCounselor(int index) const {
     return m_counselors[index];
 }
 
-int AppointmentPage::availableSlotCount() const {
-    int count = 0;
-    for (const auto& slot : m_filteredSlots) {
-        if (slot.isAvailable) count++;
-    }
-    return count;
-}
-
-TimeSlot AppointmentPage::getSlot(int index) const {
-    if (index < 0 || index >= m_filteredSlots.size()) return {};
-    return m_filteredSlots[index];
-}
-
 int AppointmentPage::appointmentCount() const {
     return m_appointments.size();
 }
@@ -323,69 +304,45 @@ Appointment AppointmentPage::getAppointment(int index) const {
 
 void AppointmentPage::selectCounselor(int index) {
     if (index < 0 || index >= m_counselors.size()) return;
-    m_currentCounselorIndex = index;
-    m_selectedSlotIndex = -1;
-    m_bookButton->setEnabled(false);
 
+    m_currentCounselorIndex = index;
     const auto& c = m_counselors[index];
     m_counselorInfoLabel->setText(
         QString("%1 | 专长: %2 | 评分: %3\n%4")
             .arg(c.name, c.specialty, QString::number(c.rating, 'f', 1), c.bio)
     );
 
-    populateSlots();
     m_viewStack->setCurrentIndex(1);
 }
 
-void AppointmentPage::selectSlot(int index) {
-    if (index < 0 || index >= m_filteredSlots.size()) return;
-    if (!m_filteredSlots[index].isAvailable) return;
-
-    m_selectedSlotIndex = index;
-    m_slotTable->selectRow(index);
-    m_bookButton->setEnabled(true);
-}
-
 void AppointmentPage::bookAppointment(const QString& notes) {
-    if (m_selectedSlotIndex < 0 || m_selectedSlotIndex >= m_filteredSlots.size()) return;
     if (m_currentCounselorIndex < 0 || m_currentCounselorIndex >= m_counselors.size()) return;
 
-    const auto& slot = m_filteredSlots[m_selectedSlotIndex];
-    if (!slot.isAvailable) return;
-
     const auto& counselor = m_counselors[m_currentCounselorIndex];
+    QDateTime selectedDateTime = m_dateTimeEdit->dateTime();
 
-    Appointment newApt;
-    newApt.appointmentId = m_nextAppointmentId++;
-    newApt.counselorId = counselor.counselorId;
-    newApt.counselorName = counselor.name;
-    newApt.slotId = slot.slotId;
-    newApt.date = slot.date;
-    newApt.time = slot.startTime + "-" + slot.endTime;
-    newApt.status = "pending";
-    newApt.notes = notes.trimmed().left(500);
+    QJsonObject payload;
+    payload["counselorId"] = counselor.counselorId;
+    payload["appointmentDate"] = selectedDateTime.toString("yyyy-MM-dd");
+    payload["appointmentTime"] = selectedDateTime.toString("HH:mm");
+    payload["notes"] = notes.trimmed().left(500);
 
-    m_appointments.append(newApt);
-
-    // Mark slot as unavailable
-    for (auto& s : m_allSlots) {
-        if (s.slotId == slot.slotId) {
-            s.isAvailable = false;
-            break;
+    TcpClient::instance().send(
+        Message(Protocol::MessageType::CREATE_APPOINTMENT_REQUEST, 0, payload),
+        [this](const Message& response) {
+            QJsonObject resp = response.payload();
+            if (resp["code"].toInt() == 0) {
+                QMessageBox::information(this, "成功", "预约已创建！");
+                m_notesEdit->clear();
+                // Refresh appointments list
+                loadAppointments();
+                // Go back to counselor list
+                m_viewStack->setCurrentIndex(0);
+            } else {
+                QMessageBox::warning(this, "失败", resp["message"].toString());
+            }
         }
-    }
-    for (auto& s : m_filteredSlots) {
-        if (s.slotId == slot.slotId) {
-            s.isAvailable = false;
-            break;
-        }
-    }
-
-    // Refresh slot table and clear input
-    m_selectedSlotIndex = -1;
-    m_bookButton->setEnabled(false);
-    m_notesEdit->clear();
-    populateSlots();
+    );
 }
 
 void AppointmentPage::cancelAppointment(int index) {
@@ -394,36 +351,26 @@ void AppointmentPage::cancelAppointment(int index) {
     auto& apt = m_appointments[index];
     if (apt.status == "cancelled") return;
 
-    apt.status = "cancelled";
+    QJsonObject payload;
+    payload["appointmentId"] = apt.appointmentId;
 
-    // Restore slot availability in both collections
-    for (auto& s : m_allSlots) {
-        if (s.slotId == apt.slotId) {
-            s.isAvailable = true;
-            break;
+    TcpClient::instance().send(
+        Message(Protocol::MessageType::CANCEL_APPOINTMENT_REQUEST, 0, payload),
+        [this, index](const Message& response) {
+            QJsonObject resp = response.payload();
+            if (resp["code"].toInt() == 0) {
+                m_appointments[index].status = "cancelled";
+                populateAppointments();
+                QMessageBox::information(this, "成功", "预约已取消！");
+            } else {
+                QMessageBox::warning(this, "失败", resp["message"].toString());
+            }
         }
-    }
-    for (auto& s : m_filteredSlots) {
-        if (s.slotId == apt.slotId) {
-            s.isAvailable = true;
-            break;
-        }
-    }
-
-    populateAppointments();
-
-    // Refresh slot table if currently viewing this counselor
-    if (m_currentCounselorIndex >= 0) {
-        populateSlots();
-    }
+    );
 }
 
 void AppointmentPage::onCounselorSelected(int row) {
     selectCounselor(row);
-}
-
-void AppointmentPage::onSlotSelected(int row, int /*column*/) {
-    selectSlot(row);
 }
 
 void AppointmentPage::onBookClicked() {
@@ -440,7 +387,6 @@ void AppointmentPage::onCancelClicked() {
 
 void AppointmentPage::onBackToList() {
     m_currentCounselorIndex = -1;
-    m_selectedSlotIndex = -1;
     m_viewStack->setCurrentIndex(0);
     m_counselorList->clearSelection();
 }

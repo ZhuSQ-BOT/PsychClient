@@ -226,6 +226,30 @@ src/network/tcp_client.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\psych_client.dir\build.make CMakeFiles/psych_client.dir/src/network/tcp_client.cpp.s
 .PHONY : src/network/tcp_client.cpp.s
 
+src/ui/admin_page.obj: src/ui/admin_page.cpp.obj
+.PHONY : src/ui/admin_page.obj
+
+# target to build an object file
+src/ui/admin_page.cpp.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\psych_client.dir\build.make CMakeFiles/psych_client.dir/src/ui/admin_page.cpp.obj
+.PHONY : src/ui/admin_page.cpp.obj
+
+src/ui/admin_page.i: src/ui/admin_page.cpp.i
+.PHONY : src/ui/admin_page.i
+
+# target to preprocess a source file
+src/ui/admin_page.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\psych_client.dir\build.make CMakeFiles/psych_client.dir/src/ui/admin_page.cpp.i
+.PHONY : src/ui/admin_page.cpp.i
+
+src/ui/admin_page.s: src/ui/admin_page.cpp.s
+.PHONY : src/ui/admin_page.s
+
+# target to generate assembly for a file
+src/ui/admin_page.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\psych_client.dir\build.make CMakeFiles/psych_client.dir/src/ui/admin_page.cpp.s
+.PHONY : src/ui/admin_page.cpp.s
+
 src/ui/appointment_page.obj: src/ui/appointment_page.cpp.obj
 .PHONY : src/ui/appointment_page.obj
 
@@ -394,6 +418,54 @@ src/ui/main_window.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\psych_client.dir\build.make CMakeFiles/psych_client.dir/src/ui/main_window.cpp.s
 .PHONY : src/ui/main_window.cpp.s
 
+src/ui/profile_page.obj: src/ui/profile_page.cpp.obj
+.PHONY : src/ui/profile_page.obj
+
+# target to build an object file
+src/ui/profile_page.cpp.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\psych_client.dir\build.make CMakeFiles/psych_client.dir/src/ui/profile_page.cpp.obj
+.PHONY : src/ui/profile_page.cpp.obj
+
+src/ui/profile_page.i: src/ui/profile_page.cpp.i
+.PHONY : src/ui/profile_page.i
+
+# target to preprocess a source file
+src/ui/profile_page.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\psych_client.dir\build.make CMakeFiles/psych_client.dir/src/ui/profile_page.cpp.i
+.PHONY : src/ui/profile_page.cpp.i
+
+src/ui/profile_page.s: src/ui/profile_page.cpp.s
+.PHONY : src/ui/profile_page.s
+
+# target to generate assembly for a file
+src/ui/profile_page.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\psych_client.dir\build.make CMakeFiles/psych_client.dir/src/ui/profile_page.cpp.s
+.PHONY : src/ui/profile_page.cpp.s
+
+src/ui/resource_page.obj: src/ui/resource_page.cpp.obj
+.PHONY : src/ui/resource_page.obj
+
+# target to build an object file
+src/ui/resource_page.cpp.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\psych_client.dir\build.make CMakeFiles/psych_client.dir/src/ui/resource_page.cpp.obj
+.PHONY : src/ui/resource_page.cpp.obj
+
+src/ui/resource_page.i: src/ui/resource_page.cpp.i
+.PHONY : src/ui/resource_page.i
+
+# target to preprocess a source file
+src/ui/resource_page.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\psych_client.dir\build.make CMakeFiles/psych_client.dir/src/ui/resource_page.cpp.i
+.PHONY : src/ui/resource_page.cpp.i
+
+src/ui/resource_page.s: src/ui/resource_page.cpp.s
+.PHONY : src/ui/resource_page.s
+
+# target to generate assembly for a file
+src/ui/resource_page.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\psych_client.dir\build.make CMakeFiles/psych_client.dir/src/ui/resource_page.cpp.s
+.PHONY : src/ui/resource_page.cpp.s
+
 # Help Target
 help:
 	@echo The following are some of the valid targets for this Makefile:
@@ -414,6 +486,9 @@ help:
 	@echo ... src/network/tcp_client.obj
 	@echo ... src/network/tcp_client.i
 	@echo ... src/network/tcp_client.s
+	@echo ... src/ui/admin_page.obj
+	@echo ... src/ui/admin_page.i
+	@echo ... src/ui/admin_page.s
 	@echo ... src/ui/appointment_page.obj
 	@echo ... src/ui/appointment_page.i
 	@echo ... src/ui/appointment_page.s
@@ -435,6 +510,12 @@ help:
 	@echo ... src/ui/main_window.obj
 	@echo ... src/ui/main_window.i
 	@echo ... src/ui/main_window.s
+	@echo ... src/ui/profile_page.obj
+	@echo ... src/ui/profile_page.i
+	@echo ... src/ui/profile_page.s
+	@echo ... src/ui/resource_page.obj
+	@echo ... src/ui/resource_page.i
+	@echo ... src/ui/resource_page.s
 .PHONY : help
 
 

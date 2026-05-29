@@ -43,8 +43,6 @@ template <> constexpr inline auto AppointmentPage::qt_create_metaobjectdata<qt_m
         "onCounselorSelected",
         "",
         "row",
-        "onSlotSelected",
-        "column",
         "onBookClicked",
         "onCancelClicked",
         "onBackToList"
@@ -55,16 +53,12 @@ template <> constexpr inline auto AppointmentPage::qt_create_metaobjectdata<qt_m
         QtMocHelpers::SlotData<void(int)>(1, 2, QMC::AccessPrivate, QMetaType::Void, {{
             { QMetaType::Int, 3 },
         }}),
-        // Slot 'onSlotSelected'
-        QtMocHelpers::SlotData<void(int, int)>(4, 2, QMC::AccessPrivate, QMetaType::Void, {{
-            { QMetaType::Int, 3 }, { QMetaType::Int, 5 },
-        }}),
         // Slot 'onBookClicked'
-        QtMocHelpers::SlotData<void()>(6, 2, QMC::AccessPrivate, QMetaType::Void),
+        QtMocHelpers::SlotData<void()>(4, 2, QMC::AccessPrivate, QMetaType::Void),
         // Slot 'onCancelClicked'
-        QtMocHelpers::SlotData<void()>(7, 2, QMC::AccessPrivate, QMetaType::Void),
+        QtMocHelpers::SlotData<void()>(5, 2, QMC::AccessPrivate, QMetaType::Void),
         // Slot 'onBackToList'
-        QtMocHelpers::SlotData<void()>(8, 2, QMC::AccessPrivate, QMetaType::Void),
+        QtMocHelpers::SlotData<void()>(6, 2, QMC::AccessPrivate, QMetaType::Void),
     };
     QtMocHelpers::UintData qt_properties {
     };
@@ -89,10 +83,9 @@ void AppointmentPage::qt_static_metacall(QObject *_o, QMetaObject::Call _c, int 
     if (_c == QMetaObject::InvokeMetaMethod) {
         switch (_id) {
         case 0: _t->onCounselorSelected((*reinterpret_cast<std::add_pointer_t<int>>(_a[1]))); break;
-        case 1: _t->onSlotSelected((*reinterpret_cast<std::add_pointer_t<int>>(_a[1])),(*reinterpret_cast<std::add_pointer_t<int>>(_a[2]))); break;
-        case 2: _t->onBookClicked(); break;
-        case 3: _t->onCancelClicked(); break;
-        case 4: _t->onBackToList(); break;
+        case 1: _t->onBookClicked(); break;
+        case 2: _t->onCancelClicked(); break;
+        case 3: _t->onBackToList(); break;
         default: ;
         }
     }
@@ -117,14 +110,14 @@ int AppointmentPage::qt_metacall(QMetaObject::Call _c, int _id, void **_a)
     if (_id < 0)
         return _id;
     if (_c == QMetaObject::InvokeMetaMethod) {
-        if (_id < 5)
+        if (_id < 4)
             qt_static_metacall(this, _c, _id, _a);
-        _id -= 5;
+        _id -= 4;
     }
     if (_c == QMetaObject::RegisterMethodArgumentMetaType) {
-        if (_id < 5)
+        if (_id < 4)
             *reinterpret_cast<QMetaType *>(_a[0]) = QMetaType();
-        _id -= 5;
+        _id -= 4;
     }
     return _id;
 }

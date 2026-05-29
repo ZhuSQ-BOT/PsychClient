@@ -1,13 +1,97 @@
 #include "ui/forum_page.h"
+#include "network/tcp_client.h"
+#include "protocol.h"
 #include <QHBoxLayout>
 #include <QVBoxLayout>
 #include <QLabel>
 #include <QGroupBox>
 #include <QFont>
 #include <QDateTime>
+#include <QJsonArray>
+#include <QJsonObject>
+#include <QMessageBox>
+#include <QMapIterator>
 
 ForumPage::ForumPage(QWidget* parent) : QWidget(parent) {
     setupUi();
+    // Don't load data in constructor - will be called by MainWindow
+}
+
+void ForumPage::loadData() {
+    // Load posts from server
+    QJsonObject payload;
+    TcpClient::instance().send(
+        Message(Protocol::MessageType::GET_POSTS_REQUEST, 0, payload),
+        [this](const Message& response) {
+            QJsonObject resp = response.payload();
+            if (resp["code"].toInt() == 0) {
+                m_allPosts.clear();
+                QJsonArray posts = resp["posts"].toArray();
+                for (const auto& p : posts) {
+                    QJsonObject pObj = p.toObject();
+                    ForumPost post;
+                    post.postId = pObj["id"].toInt();
+                    post.authorId = pObj["authorId"].toInt();
+                    post.authorName = pObj["authorName"].toString();
+                    post.title = pObj["title"].toString();
+                    post.content = pObj["content"].toString();
+                    post.category = pObj["category"].toString();
+                    post.timestamp = pObj["createdAt"].toString();
+                    post.likeCount = pObj["likeCount"].toInt();
+                    post.replyCount = pObj["replyCount"].toInt();
+                    post.isLiked = pObj["isLiked"].toBool();
+                    m_allPosts.append(post);
+                }
+
+                // Populate categories
+                m_categoryFilter->blockSignals(true);
+                m_categoryFilter->clear();
+                m_categoryFilter->addItem("全部");
+                QStringList cats = categories();
+                m_categoryFilter->addItems(cats);
+                m_categoryFilter->blockSignals(false);
+
+                m_filteredPosts = m_allPosts;
+                populatePosts();
+            }
+        }
+    );
+}
+
+QStringList ForumPage::categories() const {
+    QStringList cats;
+    for (const auto& post : m_allPosts) {
+        // Convert English category to Chinese for display
+        QString displayCat;
+        if (post.category == "sharing") displayCat = "心情分享";
+        else if (post.category == "experience") displayCat = "经验交流";
+        else if (post.category == "question") displayCat = "求助提问";
+        else if (post.category == "general") displayCat = "科普知识";
+        else displayCat = post.category;
+
+        if (!cats.contains(displayCat)) {
+            cats.append(displayCat);
+        }
+    }
+    return cats;
+}
+
+QString ForumPage::categoryToEnglish(const QString& chinese) const {
+    static QMap<QString, QString> map;
+    map["心情分享"] = "sharing";
+    map["经验交流"] = "experience";
+    map["求助提问"] = "question";
+    map["科普知识"] = "general";
+    return map.value(chinese, "general");
+}
+
+QString ForumPage::categoryToChinese(const QString& english) const {
+    static QMap<QString, QString> map;
+    map["sharing"] = "心情分享";
+    map["experience"] = "经验交流";
+    map["question"] = "求助提问";
+    map["general"] = "科普知识";
+    return map.value(english, english);
 }
 
 void ForumPage::setupUi() {
@@ -163,7 +247,6 @@ void ForumPage::setupDetailView() {
         "QPushButton:hover { background-color: #e3f2fd; }"
     );
     topBar->addWidget(m_backButton);
-
     topBar->addStretch();
 
     m_likeButton = new QPushButton("点赞");
@@ -230,72 +313,13 @@ void ForumPage::setupDetailView() {
     m_viewStack->addWidget(detailWidget);
 }
 
-void ForumPage::loadMockData() {
-    m_allPosts.clear();
-    m_replies.clear();
-    m_currentPostIndex = -1;
-
-    m_allPosts = {
-        {1, 2, "王咨询师", "如何缓解考试焦虑？", "最近很多来访者提到考试焦虑，分享几个实用方法：\n1. 深呼吸放松法\n2. 正念冥想\n3. 合理规划复习时间", "经验交流", "2026-05-25 10:30", 15, 3, false},
-        {2, 3, "李明", "推荐一本好书《被讨厌的勇气》", "这本书真的改变了我的思维方式，推荐给所有人。阿德勒心理学的入门读物，讲课题分离非常好。", "心情分享", "2026-05-24 14:20", 8, 2, false},
-        {3, 4, "张芳", "失眠的自我调节方法", "长期失眠真的很痛苦，试过很多方法，最近发现睡前冥想和减少屏幕时间确实有效。大家有什么好的方法吗？", "求助提问", "2026-05-23 09:15", 12, 5, true},
-        {4, 5, "陈医生", "了解抑郁症的早期信号", "抑郁症的早期信号包括：持续的情绪低落、兴趣丧失、睡眠障碍、食欲变化等。及时识别这些信号很重要。", "科普知识", "2026-05-22 16:45", 25, 8, false},
-        {5, 1, "我", "今天心情不错", "天气很好，出去散了步，感觉整个人都轻松了。", "心情分享", "2026-05-21 11:00", 3, 1, false}
-    };
-
-    // Mock replies
-    m_replies[1] = {
-        {1, 1, 3, "李明", "深呼吸确实有用，我之前考试前也用过", "2026-05-25 11:00", 2, false},
-        {2, 1, 4, "张芳", "正念冥想APP推荐哪个？", "2026-05-25 12:30", 1, false},
-        {3, 1, 1, "我", "谢谢分享，收藏了", "2026-05-25 14:00", 0, false}
-    };
-
-    m_replies[2] = {
-        {4, 2, 1, "我", "这本书我也看过，确实很好", "2026-05-24 15:00", 3, true},
-        {5, 2, 4, "张芳", "加入书单了，谢谢推荐", "2026-05-24 16:30", 1, false}
-    };
-
-    m_replies[3] = {
-        {6, 3, 2, "王咨询师", "睡前避免蓝光很重要，可以尝试纸质书", "2026-05-23 10:00", 5, false},
-        {7, 3, 5, "陈医生", "规律的作息也很关键", "2026-05-23 11:20", 3, false},
-        {8, 3, 1, "我", "试试薰衣草精油，对我有帮助", "2026-05-23 13:00", 2, true},
-        {9, 3, 3, "赵阳", "运动也是好方法，跑步后睡眠质量明显提升", "2026-05-23 14:30", 1, false},
-        {10, 3, 4, "张芳", "谢谢大家的建议，都会试试", "2026-05-23 16:00", 0, false}
-    };
-
-    m_replies[5] = {
-        {11, 5, 3, "李明", "天气好心情也好", "2026-05-21 12:00", 1, false}
-    };
-
-    // Populate categories
-    m_categoryFilter->blockSignals(true);
-    m_categoryFilter->clear();
-    m_categoryFilter->addItem("全部");
-    QStringList cats = categories();
-    m_categoryFilter->addItems(cats);
-    m_categoryFilter->blockSignals(false);
-
-    m_filteredPosts = m_allPosts;
-    populatePosts();
-}
-
-QStringList ForumPage::categories() const {
-    QStringList cats;
-    for (const auto& post : m_allPosts) {
-        if (!cats.contains(post.category)) {
-            cats.append(post.category);
-        }
-    }
-    return cats;
-}
-
 void ForumPage::populatePosts() {
     m_postList->clear();
 
     for (const auto& post : m_filteredPosts) {
         QString display = QString("[%1] %2\n"
-                                  "   %3 | %4 | %5 赞 %6 回复")
-            .arg(post.category,
+                              "   %3 | %4 | 赞%5 回复%6")
+            .arg(categoryToChinese(post.category),
                  post.title,
                  post.authorName,
                  post.timestamp,
@@ -335,9 +359,48 @@ void ForumPage::onPostSelected(int row) {
     m_currentPostIndex = row;
     displayPostDetail(row);
     m_viewStack->setCurrentIndex(2);
+
+    // Load post detail and replies from server
+    loadPostDetail(m_filteredPosts[row].postId);
+}
+
+void ForumPage::loadPostDetail(int postId) {
+    QJsonObject payload;
+    payload["postId"] = postId;
+
+    TcpClient::instance().send(
+        Message(Protocol::MessageType::GET_POST_DETAIL_REQUEST, 0, payload),
+        [this, postId](const Message& response) {
+            QJsonObject resp = response.payload();
+            if (resp["code"].toInt() == 0) {
+                // Update post detail if needed
+                // Load replies
+                m_replies[postId].clear();
+                QJsonArray replies = resp["replies"].toArray();
+                for (const auto& r : replies) {
+                    QJsonObject rObj = r.toObject();
+                    ForumReply reply;
+                    reply.replyId = rObj["id"].toInt();
+                    reply.postId = postId;
+                    reply.authorId = rObj["authorId"].toInt();
+                    reply.authorName = rObj["authorName"].toString();
+                    reply.content = rObj["content"].toString();
+                    reply.timestamp = rObj["createdAt"].toString();
+                    reply.likeCount = rObj["likeCount"].toInt();
+                    reply.isLiked = rObj["isLiked"].toBool();
+                    m_replies[postId].append(reply);
+                }
+
+                // Refresh reply list display
+                displayPostDetail(m_currentPostIndex);
+            }
+        }
+    );
 }
 
 void ForumPage::displayPostDetail(int postIndex) {
+    if (postIndex < 0 || postIndex >= m_filteredPosts.size()) return;
+
     const auto& post = m_filteredPosts[postIndex];
 
     QString html = QString(
@@ -350,7 +413,7 @@ void ForumPage::displayPostDetail(int postIndex) {
     ).arg(post.title.toHtmlEscaped(),
           post.authorName.toHtmlEscaped(),
           post.timestamp.toHtmlEscaped(),
-          post.category.toHtmlEscaped(),
+          categoryToChinese(post.category).toHtmlEscaped(),
           post.content.toHtmlEscaped().replace("\n", "<br>"));
 
     m_detailView->setHtml(html);
@@ -381,64 +444,36 @@ void ForumPage::onSubmitPost() {
     QString content = m_contentEdit->toPlainText().trimmed();
     QString category = m_categoryEdit->currentText();
 
+    if (title.isEmpty() || content.isEmpty()) {
+        QMessageBox::warning(this, "警告", "标题和内容不能为空！");
+        return;
+    }
+
     createPost(title, content, category);
 }
 
 void ForumPage::createPost(const QString& title, const QString& content, const QString& category) {
-    QString trimmedTitle = title.trimmed();
-    QString trimmedCategory = category.trimmed();
-    if (trimmedTitle.isEmpty() || content.trimmed().isEmpty() || trimmedCategory.isEmpty()) return;
+    QJsonObject payload;
+    payload["title"] = title;
+    payload["content"] = content;
+    payload["category"] = categoryToEnglish(category);
 
-    static int s_nextPostId = 1000;
-
-    ForumPost newPost;
-    newPost.postId = s_nextPostId++;
-    newPost.authorId = 1;
-    newPost.authorName = "我";
-    newPost.title = trimmedTitle;
-    newPost.content = content.trimmed();
-    newPost.category = trimmedCategory;
-    newPost.timestamp = QDateTime::currentDateTime().toString("yyyy-MM-dd hh:mm");
-    newPost.likeCount = 0;
-    newPost.replyCount = 0;
-    newPost.isLiked = false;
-
-    m_allPosts.prepend(newPost);
-
-    // Save current filter selection before rebuilding
-    QString previousCat = m_categoryFilter->currentText();
-    int previousIndex = m_categoryFilter->currentIndex();
-
-    // Update category filter if new category
-    QStringList cats = categories();
-    m_categoryFilter->blockSignals(true);
-    m_categoryFilter->clear();
-    m_categoryFilter->addItem("全部");
-    m_categoryFilter->addItems(cats);
-
-    // Restore previous filter selection
-    if (previousIndex > 0) {
-        int restoreIdx = m_categoryFilter->findText(previousCat);
-        if (restoreIdx >= 0) {
-            m_categoryFilter->setCurrentIndex(restoreIdx);
+    TcpClient::instance().send(
+        Message(Protocol::MessageType::CREATE_POST_REQUEST, 0, payload),
+        [this](const Message& response) {
+            QJsonObject resp = response.payload();
+            if (resp["code"].toInt() == 0) {
+                QMessageBox::information(this, "成功", "帖子发布成功！");
+                m_titleEdit->clear();
+                m_contentEdit->clear();
+                // Refresh post list
+                loadData();
+                m_viewStack->setCurrentIndex(0);
+            } else {
+                QMessageBox::warning(this, "失败", resp["message"].toString());
+            }
         }
-    }
-    m_categoryFilter->blockSignals(false);
-
-    // Re-apply filter
-    int catIndex = m_categoryFilter->currentIndex();
-    if (catIndex == 0) {
-        m_filteredPosts = m_allPosts;
-    } else {
-        QString selectedCat = m_categoryFilter->currentText();
-        m_filteredPosts.clear();
-        for (const auto& p : m_allPosts) {
-            if (p.category == selectedCat) m_filteredPosts.append(p);
-        }
-    }
-
-    populatePosts();
-    m_viewStack->setCurrentIndex(0);
+    );
 }
 
 void ForumPage::onReplyClicked() {
@@ -453,41 +488,23 @@ void ForumPage::addReply(const QString& content) {
 
     int postId = m_filteredPosts[m_currentPostIndex].postId;
 
-    static int s_nextReplyId = 1000;
+    QJsonObject payload;
+    payload["postId"] = postId;
+    payload["content"] = content.trimmed();
 
-    ForumReply newReply;
-    newReply.replyId = s_nextReplyId++;
-    newReply.postId = postId;
-    newReply.authorId = 1;
-    newReply.authorName = "我";
-    newReply.content = content.trimmed();
-    newReply.timestamp = QDateTime::currentDateTime().toString("yyyy-MM-dd hh:mm");
-    newReply.likeCount = 0;
-    newReply.isLiked = false;
-
-    m_replies[postId].append(newReply);
-
-    // Update reply count in post
-    for (auto& p : m_allPosts) {
-        if (p.postId == postId) {
-            p.replyCount = m_replies[postId].size();
-            break;
+    TcpClient::instance().send(
+        Message(Protocol::MessageType::CREATE_REPLY_REQUEST, 0, payload),
+        [this, postId](const Message& response) {
+            QJsonObject resp = response.payload();
+            if (resp["code"].toInt() == 0) {
+                m_replyEdit->clear();
+                // Reload post detail to get updated replies
+                loadPostDetail(postId);
+            } else {
+                QMessageBox::warning(this, "失败", resp["message"].toString());
+            }
         }
-    }
-    for (auto& p : m_filteredPosts) {
-        if (p.postId == postId) {
-            p.replyCount = m_replies[postId].size();
-            break;
-        }
-    }
-
-    // Add to reply list UI
-    QString display = QString("%1 (%2):\n%3")
-        .arg(newReply.authorName, newReply.timestamp, newReply.content);
-    auto* item = new QListWidgetItem(display);
-    m_replyList->addItem(item);
-
-    m_replyEdit->clear();
+    );
 }
 
 void ForumPage::onLikeClicked() {
@@ -499,35 +516,40 @@ void ForumPage::likeCurrentPost() {
 
     int postId = m_filteredPosts[m_currentPostIndex].postId;
 
-    for (auto& p : m_allPosts) {
-        if (p.postId == postId) {
-            p.likeCount++;
-            p.isLiked = true;
-            break;
-        }
-    }
-    for (auto& p : m_filteredPosts) {
-        if (p.postId == postId) {
-            p.likeCount++;
-            p.isLiked = true;
-            break;
-        }
-    }
+    QJsonObject payload;
+    payload["postId"] = postId;
 
-    m_likeCountLabel->setText(QString::number(m_filteredPosts[m_currentPostIndex].likeCount));
-
-    // Block signals to prevent currentRowChanged(-1) from clearing state
-    m_postList->blockSignals(true);
-    populatePosts();
-    m_postList->setCurrentRow(m_currentPostIndex);
-    m_postList->blockSignals(false);
+    TcpClient::instance().send(
+        Message(Protocol::MessageType::LIKE_POST_REQUEST, 0, payload),
+        [this, postId](const Message& response) {
+            QJsonObject resp = response.payload();
+            if (resp["code"].toInt() == 0) {
+                // Update like count
+                for (auto& p : m_allPosts) {
+                    if (p.postId == postId) {
+                        p.likeCount++;
+                        p.isLiked = true;
+                        break;
+                    }
+                }
+                for (auto& p : m_filteredPosts) {
+                    if (p.postId == postId) {
+                        p.likeCount++;
+                        p.isLiked = true;
+                        m_likeCountLabel->setText(QString::number(p.likeCount));
+                        break;
+                    }
+                }
+            }
+        }
+    );
 }
 
 void ForumPage::onCategoryChanged(int index) {
     if (index == 0) {
         m_filteredPosts = m_allPosts;
     } else {
-        QString selectedCat = m_categoryFilter->currentText();
+        QString selectedCat = categoryToEnglish(m_categoryFilter->currentText());
         m_filteredPosts.clear();
         for (const auto& p : m_allPosts) {
             if (p.category == selectedCat) m_filteredPosts.append(p);

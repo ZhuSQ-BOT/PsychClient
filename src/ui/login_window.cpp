@@ -56,14 +56,14 @@ void LoginWindow::setupUi() {
 
     // Login page
     auto* loginWidget = new QWidget();
+    m_stackedWidget->addWidget(loginWidget);
     setupLoginTab();
 
     // Register page
     auto* registerWidget = new QWidget();
+    m_stackedWidget->addWidget(registerWidget);
     setupRegisterTab();
 
-    m_stackedWidget->addWidget(loginWidget);
-    m_stackedWidget->addWidget(registerWidget);
     m_stackedWidget->setCurrentIndex(0);
 
     // Auto-connect
@@ -206,7 +206,7 @@ void LoginWindow::onLogin() {
 
         if (code == static_cast<int>(Protocol::ErrorCode::SUCCESS)) {
             QJsonObject user = data["data"].toObject()["user"].toObject();
-            TcpClient::instance().setCurrentUserId(user["userId"].toInteger());
+            TcpClient::instance().setCurrentUserId(user["userId"].toInt());
             TcpClient::instance().setCurrentUsername(user["username"].toString());
             TcpClient::instance().setCurrentToken(user["token"].toString());
             TcpClient::instance().setCurrentRole(user["role"].toString());
@@ -218,10 +218,9 @@ void LoginWindow::onLogin() {
             this->deleteLater();
         } else {
             showError(data["message"].toString("登录失败"));
+            m_loginBtn->setEnabled(true);
+            m_loginBtn->setText("登 录");
         }
-
-        m_loginBtn->setEnabled(true);
-        m_loginBtn->setText("登 录");
     });
 }
 
@@ -270,10 +269,9 @@ void LoginWindow::onRegister() {
             m_loginUsernameEdit->setText(m_regUsernameEdit->text());
         } else {
             showError(data["message"].toString("注册失败"));
+            m_registerBtn->setEnabled(true);
+            m_registerBtn->setText("注 册");
         }
-
-        m_registerBtn->setEnabled(true);
-        m_registerBtn->setText("注 册");
     });
 }
 

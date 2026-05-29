@@ -1,5 +1,6 @@
 C:/graduat_design/client/build/Desktop_Qt_6_11_1_MinGW_64_bit-Debug/psych_client_autogen/JCP2AIONHY/moc_chat_page.cpp: C:/graduat_design/client/include/ui/chat_page.h \
   C:/graduat_design/client/build/Desktop_Qt_6_11_1_MinGW_64_bit-Debug/psych_client_autogen/moc_predefs.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtCore/QMap \
   C:/APP/QT/6.11.1/mingw_64/include/QtCore/QVector \
   C:/APP/QT/6.11.1/mingw_64/include/QtCore/q17memory.h \
   C:/APP/QT/6.11.1/mingw_64/include/QtCore/q20bit.h \

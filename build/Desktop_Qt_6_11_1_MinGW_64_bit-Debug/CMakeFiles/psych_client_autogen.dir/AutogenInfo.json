@@ -556,6 +556,12 @@
 			null
 		],
 		[
+			"C:/graduat_design/client/include/ui/admin_page.h",
+			"MU",
+			"JCP2AIONHY/moc_admin_page.cpp",
+			null
+		],
+		[
 			"C:/graduat_design/client/include/ui/appointment_page.h",
 			"MU",
 			"JCP2AIONHY/moc_appointment_page.cpp",
@@ -595,6 +601,18 @@
 			"C:/graduat_design/client/include/ui/main_window.h",
 			"MU",
 			"JCP2AIONHY/moc_main_window.cpp",
+			null
+		],
+		[
+			"C:/graduat_design/client/include/ui/profile_page.h",
+			"MU",
+			"JCP2AIONHY/moc_profile_page.cpp",
+			null
+		],
+		[
+			"C:/graduat_design/client/include/ui/resource_page.h",
+			"MU",
+			"JCP2AIONHY/moc_resource_page.cpp",
 			null
 		]
 	],
@@ -683,13 +701,16 @@
 	[
 		[ "C:/graduat_design/client/src/main.cpp", "MU", null ],
 		[ "C:/graduat_design/client/src/network/tcp_client.cpp", "MU", null ],
+		[ "C:/graduat_design/client/src/ui/admin_page.cpp", "MU", null ],
 		[ "C:/graduat_design/client/src/ui/appointment_page.cpp", "MU", null ],
 		[ "C:/graduat_design/client/src/ui/assessment_page.cpp", "MU", null ],
 		[ "C:/graduat_design/client/src/ui/chat_page.cpp", "MU", null ],
 		[ "C:/graduat_design/client/src/ui/forum_page.cpp", "MU", null ],
 		[ "C:/graduat_design/client/src/ui/history_page.cpp", "MU", null ],
 		[ "C:/graduat_design/client/src/ui/login_window.cpp", "MU", null ],
-		[ "C:/graduat_design/client/src/ui/main_window.cpp", "MU", null ]
+		[ "C:/graduat_design/client/src/ui/main_window.cpp", "MU", null ],
+		[ "C:/graduat_design/client/src/ui/profile_page.cpp", "MU", null ],
+		[ "C:/graduat_design/client/src/ui/resource_page.cpp", "MU", null ]
 	],
 	"UIC_OPTIONS" : [],
 	"UIC_SEARCH_PATHS" : [],

@@ -42,7 +42,8 @@ public:
     explicit ForumPage(QWidget* parent = nullptr);
     ~ForumPage() override = default;
 
-    void loadMockData();
+    void loadData();
+    void loadStats();
 
     // Widget accessors for testing
     QListWidget* postList() const { return m_postList; }
@@ -86,6 +87,9 @@ private:
     void setupDetailView();
     void populatePosts();
     void displayPostDetail(int postIndex);
+    void loadPostDetail(int postId);
+    QString categoryToEnglish(const QString& chinese) const;
+    QString categoryToChinese(const QString& english) const;
 
     QVector<ForumPost> m_allPosts;
     QVector<ForumPost> m_filteredPosts;

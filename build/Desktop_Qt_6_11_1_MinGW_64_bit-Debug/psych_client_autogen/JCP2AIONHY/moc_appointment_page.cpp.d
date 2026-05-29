@@ -26,6 +26,7 @@ C:/graduat_design/client/build/Desktop_Qt_6_11_1_MinGW_64_bit-Debug/psych_client
   C:/APP/QT/6.11.1/mingw_64/include/QtCore/qbytearrayalgorithms.h \
   C:/APP/QT/6.11.1/mingw_64/include/QtCore/qbytearraylist.h \
   C:/APP/QT/6.11.1/mingw_64/include/QtCore/qbytearrayview.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtCore/qcalendar.h \
   C:/APP/QT/6.11.1/mingw_64/include/QtCore/qchar.h \
   C:/APP/QT/6.11.1/mingw_64/include/QtCore/qcheckedint_impl.h \
   C:/APP/QT/6.11.1/mingw_64/include/QtCore/qcompare.h \
@@ -40,6 +41,7 @@ C:/graduat_design/client/build/Desktop_Qt_6_11_1_MinGW_64_bit-Debug/psych_client
   C:/APP/QT/6.11.1/mingw_64/include/QtCore/qcontiguouscache.h \
   C:/APP/QT/6.11.1/mingw_64/include/QtCore/qdarwinhelpers.h \
   C:/APP/QT/6.11.1/mingw_64/include/QtCore/qdatastream.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtCore/qdatetime.h \
   C:/APP/QT/6.11.1/mingw_64/include/QtCore/qdebug.h \
   C:/APP/QT/6.11.1/mingw_64/include/QtCore/qendian.h \
   C:/APP/QT/6.11.1/mingw_64/include/QtCore/qexceptionhandling.h \
@@ -118,6 +120,7 @@ C:/graduat_design/client/build/Desktop_Qt_6_11_1_MinGW_64_bit-Debug/psych_client
   C:/APP/QT/6.11.1/mingw_64/include/QtCore/qtenvironmentvariables.h \
   C:/APP/QT/6.11.1/mingw_64/include/QtCore/qtextstream.h \
   C:/APP/QT/6.11.1/mingw_64/include/QtCore/qtformat_impl.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtCore/qtimezone.h \
   C:/APP/QT/6.11.1/mingw_64/include/QtCore/qtmetamacros.h \
   C:/APP/QT/6.11.1/mingw_64/include/QtCore/qtnoop.h \
   C:/APP/QT/6.11.1/mingw_64/include/QtCore/qtpreprocessorsupport.h \
@@ -170,6 +173,7 @@ C:/graduat_design/client/build/Desktop_Qt_6_11_1_MinGW_64_bit-Debug/psych_client
   C:/APP/QT/6.11.1/mingw_64/include/QtGui/qwindowdefs.h \
   C:/APP/QT/6.11.1/mingw_64/include/QtGui/qwindowdefs_win.h \
   C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QComboBox \
+  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QDateTimeEdit \
   C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QLabel \
   C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QListWidget \
   C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QPushButton \
@@ -184,6 +188,7 @@ C:/graduat_design/client/build/Desktop_Qt_6_11_1_MinGW_64_bit-Debug/psych_client
   C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qabstractslider.h \
   C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qabstractspinbox.h \
   C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qcombobox.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qdatetimeedit.h \
   C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qframe.h \
   C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qlabel.h \
   C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qlistview.h \

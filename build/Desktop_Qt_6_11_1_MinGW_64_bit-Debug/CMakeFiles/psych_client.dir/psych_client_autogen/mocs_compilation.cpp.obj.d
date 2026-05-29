@@ -385,8 +385,8 @@ CMakeFiles/psych_client.dir/psych_client_autogen/mocs_compilation.cpp.obj: \
  C:/APP/QT/6.11.1/mingw_64/include/QtCore/qtmochelpers.h \
  C:/APP/QT/6.11.1/mingw_64/include/QtCore/qtmocconstants.h \
  C:/APP/QT/6.11.1/mingw_64/include/QtCore/q20algorithm.h \
- C:\graduat_design\client\build\Desktop_Qt_6_11_1_MinGW_64_bit-Debug\psych_client_autogen\JCP2AIONHY/moc_appointment_page.cpp \
- C:/graduat_design/client/include/ui/appointment_page.h \
+ C:\graduat_design\client\build\Desktop_Qt_6_11_1_MinGW_64_bit-Debug\psych_client_autogen\JCP2AIONHY/moc_admin_page.cpp \
+ C:/graduat_design/client/include/ui/admin_page.h \
  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QWidget \
  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qwidget.h \
  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qtwidgetsglobal.h \
@@ -425,9 +425,11 @@ CMakeFiles/psych_client.dir/psych_client_autogen/mocs_compilation.cpp.obj: \
  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qsizepolicy.h \
  C:/APP/QT/6.11.1/mingw_64/include/QtGui/qcursor.h \
  C:/APP/QT/6.11.1/mingw_64/include/QtGui/qbitmap.h \
- C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QListWidget \
- C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qlistwidget.h \
- C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qlistview.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QTabWidget \
+ C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qtabwidget.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QTableWidget \
+ C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qtablewidget.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qtableview.h \
  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qabstractitemview.h \
  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qabstractscrollarea.h \
  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qframe.h \
@@ -441,11 +443,7 @@ CMakeFiles/psych_client.dir/psych_client_autogen/mocs_compilation.cpp.obj: \
  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qabstractslider.h \
  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qstyle.h \
  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qtabbar.h \
- C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qtabwidget.h \
  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qrubberband.h \
- C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QTableWidget \
- C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qtablewidget.h \
- C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qtableview.h \
  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QPushButton \
  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qpushbutton.h \
  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qabstractbutton.h \
@@ -455,16 +453,26 @@ CMakeFiles/psych_client.dir/psych_client_autogen/mocs_compilation.cpp.obj: \
  C:/APP/QT/6.11.1/mingw_64/include/QtGui/qtextdocument.h \
  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QComboBox \
  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qcombobox.h \
- C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QTextEdit \
- C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qtextedit.h \
- C:/APP/QT/6.11.1/mingw_64/include/QtGui/qtextoption.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QLineEdit \
+ C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qlineedit.h \
  C:/APP/QT/6.11.1/mingw_64/include/QtGui/qtextcursor.h \
  C:/APP/QT/6.11.1/mingw_64/include/QtGui/qtextformat.h \
  C:/APP/QT/6.11.1/mingw_64/include/QtGui/qpen.h \
- C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QStackedWidget \
- C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qstackedwidget.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtGui/qtextoption.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QTextEdit \
+ C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qtextedit.h \
  C:/APP/QT/6.11.1/mingw_64/include/QtCore/QVector \
  C:/APP/QT/6.11.1/mingw_64/include/QtCore/qvector.h \
+ C:\graduat_design\client\build\Desktop_Qt_6_11_1_MinGW_64_bit-Debug\psych_client_autogen\JCP2AIONHY/moc_appointment_page.cpp \
+ C:/graduat_design/client/include/ui/appointment_page.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QListWidget \
+ C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qlistwidget.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qlistview.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QStackedWidget \
+ C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qstackedwidget.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QDateTimeEdit \
+ C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qdatetimeedit.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtCore/qtimezone.h \
  C:\graduat_design\client\build\Desktop_Qt_6_11_1_MinGW_64_bit-Debug\psych_client_autogen\JCP2AIONHY/moc_assessment_page.cpp \
  C:/graduat_design/client/include/ui/assessment_page.h \
  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QRadioButton \
@@ -478,8 +486,7 @@ CMakeFiles/psych_client.dir/psych_client_autogen/mocs_compilation.cpp.obj: \
  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qgridlayout.h \
  C:\graduat_design\client\build\Desktop_Qt_6_11_1_MinGW_64_bit-Debug\psych_client_autogen\JCP2AIONHY/moc_chat_page.cpp \
  C:/graduat_design/client/include/ui/chat_page.h \
- C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QLineEdit \
- C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qlineedit.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtCore/QMap \
  C:\graduat_design\client\build\Desktop_Qt_6_11_1_MinGW_64_bit-Debug\psych_client_autogen\JCP2AIONHY/moc_forum_page.cpp \
  C:/graduat_design/client/include/ui/forum_page.h \
  C:\graduat_design\client\build\Desktop_Qt_6_11_1_MinGW_64_bit-Debug\psych_client_autogen\JCP2AIONHY/moc_history_page.cpp \
@@ -495,4 +502,9 @@ CMakeFiles/psych_client.dir/psych_client_autogen/mocs_compilation.cpp.obj: \
  C:/graduat_design/client/include/ui/main_window.h \
  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QMainWindow \
  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qmainwindow.h \
- C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QTabWidget
+ C:\graduat_design\client\build\Desktop_Qt_6_11_1_MinGW_64_bit-Debug\psych_client_autogen\JCP2AIONHY/moc_profile_page.cpp \
+ C:/graduat_design/client/include/ui/profile_page.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QCheckBox \
+ C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qcheckbox.h \
+ C:\graduat_design\client\build\Desktop_Qt_6_11_1_MinGW_64_bit-Debug\psych_client_autogen\JCP2AIONHY/moc_resource_page.cpp \
+ C:/graduat_design/client/include/ui/resource_page.h
