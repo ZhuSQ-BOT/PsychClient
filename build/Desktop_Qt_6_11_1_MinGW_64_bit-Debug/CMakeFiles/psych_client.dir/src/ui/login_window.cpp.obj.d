@@ -445,6 +445,10 @@ CMakeFiles/psych_client.dir/src/ui/login_window.cpp.obj: \
  C:/APP/QT/6.11.1/mingw_64/include/QtCore/QDataStream \
  C:/graduat_design/client/include/protocol.h \
  C:/APP/QT/6.11.1/mingw_64/include/QtCore/QString \
+ C:/graduat_design/client/include/utils/auth_manager.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtCore/QDateTime \
+ C:/graduat_design/client/include/utils/style_helper.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtGui/QColor \
  C:/graduat_design/client/include/app_config.h \
  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QVBoxLayout \
  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qboxlayout.h \
@@ -456,4 +460,10 @@ CMakeFiles/psych_client.dir/src/ui/login_window.cpp.obj: \
  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qformlayout.h \
  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QLayout \
  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QGroupBox \
- C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qgroupbox.h
+ C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qgroupbox.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtGui/QPalette \
+ C:/APP/QT/6.11.1/mingw_64/include/QtGui/QGradient \
+ C:/APP/QT/6.11.1/mingw_64/include/QtGui/QPainter \
+ C:/APP/QT/6.11.1/mingw_64/include/QtGui/qpainter.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtGui/QPainterPath \
+ C:/APP/QT/6.11.1/mingw_64/include/QtGui/qpainterpath.h

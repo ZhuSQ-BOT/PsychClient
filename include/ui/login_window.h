@@ -59,6 +59,9 @@ private:
     QPushButton* m_switchToLoginBtn;
 
     bool m_isConnected = false;
+
+protected:
+    void paintEvent(QPaintEvent*) override;
 };
 
 #endif // LOGIN_WINDOW_H

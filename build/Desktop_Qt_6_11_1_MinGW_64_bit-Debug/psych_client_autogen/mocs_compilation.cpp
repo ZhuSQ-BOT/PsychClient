@@ -10,3 +10,5 @@
 #include "JCP2AIONHY/moc_main_window.cpp"
 #include "JCP2AIONHY/moc_profile_page.cpp"
 #include "JCP2AIONHY/moc_resource_page.cpp"
+#include "JCP2AIONHY/moc_scale_manager_dialog.cpp"
+#include "KLZYWGTNTX/moc_auth_manager.cpp"

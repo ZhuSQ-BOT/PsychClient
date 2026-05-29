@@ -466,6 +466,78 @@ src/ui/resource_page.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\psych_client.dir\build.make CMakeFiles/psych_client.dir/src/ui/resource_page.cpp.s
 .PHONY : src/ui/resource_page.cpp.s
 
+src/ui/scale_manager_dialog.obj: src/ui/scale_manager_dialog.cpp.obj
+.PHONY : src/ui/scale_manager_dialog.obj
+
+# target to build an object file
+src/ui/scale_manager_dialog.cpp.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\psych_client.dir\build.make CMakeFiles/psych_client.dir/src/ui/scale_manager_dialog.cpp.obj
+.PHONY : src/ui/scale_manager_dialog.cpp.obj
+
+src/ui/scale_manager_dialog.i: src/ui/scale_manager_dialog.cpp.i
+.PHONY : src/ui/scale_manager_dialog.i
+
+# target to preprocess a source file
+src/ui/scale_manager_dialog.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\psych_client.dir\build.make CMakeFiles/psych_client.dir/src/ui/scale_manager_dialog.cpp.i
+.PHONY : src/ui/scale_manager_dialog.cpp.i
+
+src/ui/scale_manager_dialog.s: src/ui/scale_manager_dialog.cpp.s
+.PHONY : src/ui/scale_manager_dialog.s
+
+# target to generate assembly for a file
+src/ui/scale_manager_dialog.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\psych_client.dir\build.make CMakeFiles/psych_client.dir/src/ui/scale_manager_dialog.cpp.s
+.PHONY : src/ui/scale_manager_dialog.cpp.s
+
+src/utils/auth_manager.obj: src/utils/auth_manager.cpp.obj
+.PHONY : src/utils/auth_manager.obj
+
+# target to build an object file
+src/utils/auth_manager.cpp.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\psych_client.dir\build.make CMakeFiles/psych_client.dir/src/utils/auth_manager.cpp.obj
+.PHONY : src/utils/auth_manager.cpp.obj
+
+src/utils/auth_manager.i: src/utils/auth_manager.cpp.i
+.PHONY : src/utils/auth_manager.i
+
+# target to preprocess a source file
+src/utils/auth_manager.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\psych_client.dir\build.make CMakeFiles/psych_client.dir/src/utils/auth_manager.cpp.i
+.PHONY : src/utils/auth_manager.cpp.i
+
+src/utils/auth_manager.s: src/utils/auth_manager.cpp.s
+.PHONY : src/utils/auth_manager.s
+
+# target to generate assembly for a file
+src/utils/auth_manager.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\psych_client.dir\build.make CMakeFiles/psych_client.dir/src/utils/auth_manager.cpp.s
+.PHONY : src/utils/auth_manager.cpp.s
+
+src/utils/style_helper.obj: src/utils/style_helper.cpp.obj
+.PHONY : src/utils/style_helper.obj
+
+# target to build an object file
+src/utils/style_helper.cpp.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\psych_client.dir\build.make CMakeFiles/psych_client.dir/src/utils/style_helper.cpp.obj
+.PHONY : src/utils/style_helper.cpp.obj
+
+src/utils/style_helper.i: src/utils/style_helper.cpp.i
+.PHONY : src/utils/style_helper.i
+
+# target to preprocess a source file
+src/utils/style_helper.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\psych_client.dir\build.make CMakeFiles/psych_client.dir/src/utils/style_helper.cpp.i
+.PHONY : src/utils/style_helper.cpp.i
+
+src/utils/style_helper.s: src/utils/style_helper.cpp.s
+.PHONY : src/utils/style_helper.s
+
+# target to generate assembly for a file
+src/utils/style_helper.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\psych_client.dir\build.make CMakeFiles/psych_client.dir/src/utils/style_helper.cpp.s
+.PHONY : src/utils/style_helper.cpp.s
+
 # Help Target
 help:
 	@echo The following are some of the valid targets for this Makefile:
@@ -516,6 +588,15 @@ help:
 	@echo ... src/ui/resource_page.obj
 	@echo ... src/ui/resource_page.i
 	@echo ... src/ui/resource_page.s
+	@echo ... src/ui/scale_manager_dialog.obj
+	@echo ... src/ui/scale_manager_dialog.i
+	@echo ... src/ui/scale_manager_dialog.s
+	@echo ... src/utils/auth_manager.obj
+	@echo ... src/utils/auth_manager.i
+	@echo ... src/utils/auth_manager.s
+	@echo ... src/utils/style_helper.obj
+	@echo ... src/utils/style_helper.i
+	@echo ... src/utils/style_helper.s
 .PHONY : help
 
 

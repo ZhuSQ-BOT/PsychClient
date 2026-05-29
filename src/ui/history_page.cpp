@@ -144,14 +144,20 @@ void HistoryPage::createChart() {
 
     m_chart->createDefaultAxes();
 
-    auto* axisX = m_chart->axes(Qt::Horizontal).first();
-    axisX->setTitleText("测评次序");
+    auto axesX = m_chart->axes(Qt::Horizontal);
+    if (!axesX.isEmpty()) {
+        auto* axisX = axesX.first();
+        axisX->setTitleText("测评次序");
+    }
 
-    auto* axisY = qobject_cast<QValueAxis*>(m_chart->axes(Qt::Vertical).first());
-    if (axisY) {
-        axisY->setTitleText("得分");
-        axisY->setRange(0, 27);
-        axisY->setTickCount(10);
+    auto axesY = m_chart->axes(Qt::Vertical);
+    if (!axesY.isEmpty()) {
+        auto* axisY = qobject_cast<QValueAxis*>(axesY.first());
+        if (axisY) {
+            axisY->setTitleText("得分");
+            axisY->setRange(0, 27);
+            axisY->setTickCount(10);
+        }
     }
 }
 
@@ -185,35 +191,40 @@ void HistoryPage::updateStats() {
 void HistoryPage::loadData() {
     // Load assessment history from server
     QJsonObject payload;
+    auto* self = this;
     TcpClient::instance().send(
         Message(Protocol::MessageType::GET_ASSESSMENT_HISTORY_REQUEST, 0, payload),
-        [this](const Message& response) {
-            QJsonObject resp = response.payload();
-            if (resp["code"].toInt() == 0) {
-                m_records.clear();
-                QJsonArray records = resp["records"].toArray();
-                for (const auto& r : records) {
-                    QJsonObject rObj = r.toObject();
-                    AssessmentRecord record;
-                    record.id = rObj["id"].toInt();
-                    record.date = rObj["completedAt"].toString();
-                    record.scaleName = rObj["scaleName"].toString();
-                    record.totalScore = rObj["totalScore"].toInt();
-                    record.severity = calculateSeverity(record.scaleName, record.totalScore);
-                    record.suggestion = rObj["interpretation"].toString();
-                    m_records.append(record);
+        [self](const Message& response) {
+            QMetaObject::invokeMethod(self, [self, response]() {
+                if (!self->isVisible()) return;
+                
+                QJsonObject resp = response.payload();
+                if (resp["code"].toInt() == 0) {
+                    self->m_records.clear();
+                    QJsonArray records = resp["records"].toArray();
+                    for (const auto& r : records) {
+                        QJsonObject rObj = r.toObject();
+                        AssessmentRecord record;
+                        record.id = rObj["id"].toInt();
+                        record.date = rObj["completedAt"].toString();
+                        record.scaleName = rObj["scaleName"].toString();
+                        record.totalScore = rObj["totalScore"].toInt();
+                        record.severity = self->calculateSeverity(record.scaleName, record.totalScore);
+                        record.suggestion = rObj["interpretation"].toString();
+                        self->m_records.append(record);
+                    }
+
+                    // Sort by date descending
+                    std::sort(self->m_records.begin(), self->m_records.end(),
+                              [](const AssessmentRecord& a, const AssessmentRecord& b) {
+                                  return a.date > b.date;
+                              });
+
+                    self->populateTable();
+                    self->createChart();
+                    self->updateStats();
                 }
-
-                // Sort by date descending
-                std::sort(m_records.begin(), m_records.end(),
-                          [](const AssessmentRecord& a, const AssessmentRecord& b) {
-                              return a.date > b.date;
-                          });
-
-                populateTable();
-                createChart();
-                updateStats();
-            }
+            }, Qt::QueuedConnection);
         }
     );
 
@@ -223,14 +234,19 @@ void HistoryPage::loadData() {
 
 void HistoryPage::loadStats() {
     QJsonObject payload;
+    auto* self = this;
     TcpClient::instance().send(
         Message(Protocol::MessageType::GET_ASSESSMENT_STATS_REQUEST, 0, payload),
-        [this](const Message& response) {
-            QJsonObject resp = response.payload();
-            if (resp["code"].toInt() == 0) {
-                // Stats are already displayed in updateStats()
-                // This API can be used for more detailed statistics if required
-            }
+        [self](const Message& response) {
+            QMetaObject::invokeMethod(self, [self, response]() {
+                if (!self->isVisible()) return;
+                
+                QJsonObject resp = response.payload();
+                if (resp["code"].toInt() == 0) {
+                    // Stats are already displayed in updateStats()
+                    // This API can be used for more detailed statistics if required
+                }
+            }, Qt::QueuedConnection);
         }
     );
 }

@@ -57,7 +57,7 @@ public:
 
     void updateProfile(const QString& nickname, const QString& phone,
                        const QString& email, const QString& bio);
-    bool changePassword(const QString& oldPassword, const QString& newPassword);
+    void changePassword(const QString& oldPassword, const QString& newPassword);
     void setNotificationEnabled(bool enabled);
 
 private slots:

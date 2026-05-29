@@ -614,6 +614,24 @@
 			"MU",
 			"JCP2AIONHY/moc_resource_page.cpp",
 			null
+		],
+		[
+			"C:/graduat_design/client/include/ui/scale_manager_dialog.h",
+			"MU",
+			"JCP2AIONHY/moc_scale_manager_dialog.cpp",
+			null
+		],
+		[
+			"C:/graduat_design/client/include/utils/auth_manager.h",
+			"MU",
+			"KLZYWGTNTX/moc_auth_manager.cpp",
+			null
+		],
+		[
+			"C:/graduat_design/client/include/utils/style_helper.h",
+			"MU",
+			"KLZYWGTNTX/moc_style_helper.cpp",
+			null
 		]
 	],
 	"HEADER_EXTENSIONS" : [ "h", "hh", "h++", "hm", "hpp", "hxx", "in", "txx" ],
@@ -710,7 +728,14 @@
 		[ "C:/graduat_design/client/src/ui/login_window.cpp", "MU", null ],
 		[ "C:/graduat_design/client/src/ui/main_window.cpp", "MU", null ],
 		[ "C:/graduat_design/client/src/ui/profile_page.cpp", "MU", null ],
-		[ "C:/graduat_design/client/src/ui/resource_page.cpp", "MU", null ]
+		[ "C:/graduat_design/client/src/ui/resource_page.cpp", "MU", null ],
+		[
+			"C:/graduat_design/client/src/ui/scale_manager_dialog.cpp",
+			"MU",
+			null
+		],
+		[ "C:/graduat_design/client/src/utils/auth_manager.cpp", "MU", null ],
+		[ "C:/graduat_design/client/src/utils/style_helper.cpp", "MU", null ]
 	],
 	"UIC_OPTIONS" : [],
 	"UIC_SEARCH_PATHS" : [],

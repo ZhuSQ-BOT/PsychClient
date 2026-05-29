@@ -484,6 +484,11 @@ CMakeFiles/psych_client.dir/psych_client_autogen/mocs_compilation.cpp.obj: \
  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qlayout.h \
  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qlayoutitem.h \
  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qgridlayout.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtCore/QJsonArray \
+ C:/APP/QT/6.11.1/mingw_64/include/QtCore/qjsonarray.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QHBoxLayout \
+ C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QProgressBar \
+ C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qprogressbar.h \
  C:\graduat_design\client\build\Desktop_Qt_6_11_1_MinGW_64_bit-Debug\psych_client_autogen\JCP2AIONHY/moc_chat_page.cpp \
  C:/graduat_design/client/include/ui/chat_page.h \
  C:/APP/QT/6.11.1/mingw_64/include/QtCore/QMap \
@@ -507,4 +512,12 @@ CMakeFiles/psych_client.dir/psych_client_autogen/mocs_compilation.cpp.obj: \
  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QCheckBox \
  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qcheckbox.h \
  C:\graduat_design\client\build\Desktop_Qt_6_11_1_MinGW_64_bit-Debug\psych_client_autogen\JCP2AIONHY/moc_resource_page.cpp \
- C:/graduat_design/client/include/ui/resource_page.h
+ C:/graduat_design/client/include/ui/resource_page.h \
+ C:\graduat_design\client\build\Desktop_Qt_6_11_1_MinGW_64_bit-Debug\psych_client_autogen\JCP2AIONHY/moc_scale_manager_dialog.cpp \
+ C:/graduat_design/client/include/ui/scale_manager_dialog.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QDialog \
+ C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QSpinBox \
+ C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qspinbox.h \
+ C:\graduat_design\client\build\Desktop_Qt_6_11_1_MinGW_64_bit-Debug\psych_client_autogen\KLZYWGTNTX/moc_auth_manager.cpp \
+ C:/graduat_design/client/include/utils/auth_manager.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtCore/QDateTime

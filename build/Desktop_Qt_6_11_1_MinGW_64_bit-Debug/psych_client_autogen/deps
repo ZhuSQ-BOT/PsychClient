@@ -1,7 +1,9 @@
 psych_client_autogen/timestamp: \
 	C:/APP/QT/6.11.1/mingw_64/include/QtCore/QByteArray \
 	C:/APP/QT/6.11.1/mingw_64/include/QtCore/QDataStream \
+	C:/APP/QT/6.11.1/mingw_64/include/QtCore/QDateTime \
 	C:/APP/QT/6.11.1/mingw_64/include/QtCore/QHash \
+	C:/APP/QT/6.11.1/mingw_64/include/QtCore/QJsonArray \
 	C:/APP/QT/6.11.1/mingw_64/include/QtCore/QJsonDocument \
 	C:/APP/QT/6.11.1/mingw_64/include/QtCore/QJsonObject \
 	C:/APP/QT/6.11.1/mingw_64/include/QtCore/QMap \
@@ -74,6 +76,7 @@ psych_client_autogen/timestamp: \
 	C:/APP/QT/6.11.1/mingw_64/include/QtCore/qitemselectionmodel.h \
 	C:/APP/QT/6.11.1/mingw_64/include/QtCore/qiterable.h \
 	C:/APP/QT/6.11.1/mingw_64/include/QtCore/qiterator.h \
+	C:/APP/QT/6.11.1/mingw_64/include/QtCore/qjsonarray.h \
 	C:/APP/QT/6.11.1/mingw_64/include/QtCore/qjsondocument.h \
 	C:/APP/QT/6.11.1/mingw_64/include/QtCore/qjsonobject.h \
 	C:/APP/QT/6.11.1/mingw_64/include/QtCore/qjsonparseerror.h \
@@ -204,13 +207,17 @@ psych_client_autogen/timestamp: \
 	C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QCheckBox \
 	C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QComboBox \
 	C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QDateTimeEdit \
+	C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QDialog \
+	C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QHBoxLayout \
 	C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QLabel \
 	C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QLineEdit \
 	C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QListWidget \
 	C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QMainWindow \
 	C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QMessageBox \
+	C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QProgressBar \
 	C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QPushButton \
 	C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QRadioButton \
+	C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QSpinBox \
 	C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QStackedWidget \
 	C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QTabWidget \
 	C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QTableWidget \
@@ -240,11 +247,13 @@ psych_client_autogen/timestamp: \
 	C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qlistwidget.h \
 	C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qmainwindow.h \
 	C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qmessagebox.h \
+	C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qprogressbar.h \
 	C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qpushbutton.h \
 	C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qradiobutton.h \
 	C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qrubberband.h \
 	C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qsizepolicy.h \
 	C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qslider.h \
+	C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qspinbox.h \
 	C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qstackedwidget.h \
 	C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qstyle.h \
 	C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qstyleoption.h \
@@ -850,6 +859,9 @@ psych_client_autogen/timestamp: \
 	C:/graduat_design/client/include/ui/main_window.h \
 	C:/graduat_design/client/include/ui/profile_page.h \
 	C:/graduat_design/client/include/ui/resource_page.h \
+	C:/graduat_design/client/include/ui/scale_manager_dialog.h \
+	C:/graduat_design/client/include/utils/auth_manager.h \
+	C:/graduat_design/client/include/utils/style_helper.h \
 	C:/graduat_design/client/src/main.cpp \
 	C:/graduat_design/client/src/network/tcp_client.cpp \
 	C:/graduat_design/client/src/ui/admin_page.cpp \
@@ -862,4 +874,7 @@ psych_client_autogen/timestamp: \
 	C:/graduat_design/client/src/ui/main_window.cpp \
 	C:/graduat_design/client/src/ui/profile_page.cpp \
 	C:/graduat_design/client/src/ui/resource_page.cpp \
+	C:/graduat_design/client/src/ui/scale_manager_dialog.cpp \
+	C:/graduat_design/client/src/utils/auth_manager.cpp \
+	C:/graduat_design/client/src/utils/style_helper.cpp \
 	C:/APP/QT/Tools/CMake_64/bin/cmake.exe

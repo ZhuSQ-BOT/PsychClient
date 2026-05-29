@@ -206,49 +206,47 @@ void ProfilePage::setupEditView() {
 }
 
 void ProfilePage::loadData() {
-    // Load profile from server
-    // After login, TcpClient already has userId. We need an API to get current user profile.
-    // The API doc doesn't have a dedicated "get profile" endpoint,
-    // but we can use the login response data stored in TcpClient.
-    // For now, build a GET_PROFILE_REQUEST (not in api-reference.md yet).
-    // Workaround: use the data we already have from login.
     auto& client = TcpClient::instance();
-    m_profile.userId = static_cast<int>(client.currentUserId());
-    m_profile.username = client.currentUsername();
-    m_profile.nickname = client.nickname();
-    m_profile.role = client.currentRole();
 
-    // Load stats from assessment history + appointments + posts
+    QJsonObject payload;
+    auto* self = this;
+    client.send(
+        Message(Protocol::MessageType::GET_PROFILE_REQUEST, 0, payload),
+        [self](const Message& response) {
+            QJsonObject resp = response.payload();
+            if (resp["code"].toInt() == 0) {
+                QJsonObject profile = resp["data"].toObject()["profile"].toObject();
+                self->m_profile.userId = profile["userId"].toInt();
+                self->m_profile.username = profile["username"].toString();
+                self->m_profile.nickname = profile["nickname"].toString();
+                self->m_profile.email = profile["email"].toString();
+                self->m_profile.phone = profile["phone"].toString();
+                self->m_profile.role = profile["role"].toString();
+            }
+            QMetaObject::invokeMethod(self, &ProfilePage::refreshProfileView, Qt::QueuedConnection);
+        }
+    );
+
     loadStats();
-
-    refreshProfileView();
 }
 
 void ProfilePage::loadStats() {
-    // Get assessment history for stats
     QJsonObject payload;
-    payload["scaleId"] = 0; // all scales
-    payload["page"] = 1;
-    payload["pageSize"] = 100;
-
+    auto* self = this;
     TcpClient::instance().send(
-        Message(Protocol::MessageType::GET_ASSESSMENT_HISTORY_REQUEST, 0, payload),
-        [this](const Message& response) {
+        Message(Protocol::MessageType::GET_USER_STATS_REQUEST, 0, payload),
+        [this, self](const Message& response) {
             QJsonObject resp = response.payload();
             if (resp["code"].toInt() == 0) {
-                QJsonArray records = resp["records"].toArray();
-                m_profile.assessmentCount = records.size();
-                // Recalculate stats label
+                QJsonObject data = resp["data"].toObject();
+                m_profile.assessmentCount = data["assessmentCount"].toInt();
+                m_profile.appointmentCount = data["appointmentCount"].toInt();
+                m_profile.postCount = data["postCount"].toInt();
+                m_profile.bookmarkCount = data["replyCount"].toInt();
                 QMetaObject::invokeMethod(this, &ProfilePage::refreshProfileView, Qt::QueuedConnection);
             }
         }
     );
-
-    // TODO: also load appointment count and post count from their respective APIs
-    // For now, use placeholder values
-    m_profile.appointmentCount = 0;
-    m_profile.postCount = 0;
-    m_profile.bookmarkCount = 0;
 }
 
 void ProfilePage::refreshProfileView() {
@@ -275,31 +273,65 @@ void ProfilePage::refreshProfileView() {
 void ProfilePage::updateProfile(const QString& nickname, const QString& phone,
                                const QString& email, const QString& bio) {
     QString trimmedNickname = nickname.trimmed();
-    if (trimmedNickname.isEmpty()) return;
+    if (trimmedNickname.isEmpty()) {
+        QMessageBox::warning(this, "错误", "昵称不能为空");
+        return;
+    }
 
-    // Call API to update profile
-    // Note: api-reference.md doesn't have an "update profile" endpoint yet.
-    // This is a placeholder for when the API is added.
-    // For now, just update locally.
-    m_profile.nickname = trimmedNickname;
-    m_profile.phone = phone.trimmed();
-    m_profile.email = email.trimmed();
-    m_profile.bio = bio.trimmed();
+    QJsonObject payload;
+    payload["nickname"] = trimmedNickname;
+    payload["phone"] = phone.trimmed();
+    payload["email"] = email.trimmed();
+    payload["bio"] = bio.trimmed();
 
-    refreshProfileView();
+    auto* self = this;
+    TcpClient::instance().send(
+        Message(Protocol::MessageType::UPDATE_PROFILE_REQUEST, 0, payload),
+        [self](const Message& response) {
+            QJsonObject resp = response.payload();
+            if (resp["code"].toInt() == 0) {
+                self->m_profile.nickname = self->m_nicknameEdit->text().trimmed();
+                self->m_profile.phone = self->m_phoneEdit->text().trimmed();
+                self->m_profile.email = self->m_emailEdit->text().trimmed();
+                self->m_profile.bio = self->m_bioEdit->toPlainText().trimmed();
+                QMetaObject::invokeMethod(self, &ProfilePage::refreshProfileView, Qt::QueuedConnection);
+                QMessageBox::information(self, "成功", "资料更新成功");
+            } else {
+                QMessageBox::warning(self, "失败", resp["message"].toString());
+            }
+        }
+    );
 }
 
-bool ProfilePage::changePassword(const QString& oldPassword, const QString& newPassword) {
-    if (oldPassword.trimmed().isEmpty() || newPassword.trimmed().isEmpty()) return false;
-    if (newPassword.length() < 6) return false;
+void ProfilePage::changePassword(const QString& oldPassword, const QString& newPassword) {
+    if (oldPassword.trimmed().isEmpty() || newPassword.trimmed().isEmpty()) {
+        QMessageBox::warning(this, "错误", "密码不能为空");
+        return;
+    }
 
-    // Call API to change password
-    // Note: api-reference.md doesn't have a "change password" endpoint yet.
-    // This is a placeholder.
-    // For now, just pretend it worked.
-    Q_UNUSED(oldPassword);
-    Q_UNUSED(newPassword);
-    return true;
+    if (newPassword.length() < 6) {
+        QMessageBox::warning(this, "错误", "新密码长度至少为6个字符");
+        return;
+    }
+
+    QJsonObject payload;
+    payload["oldPassword"] = oldPassword;
+    payload["newPassword"] = newPassword;
+
+    auto* self = this;
+    TcpClient::instance().send(
+        Message(Protocol::MessageType::CHANGE_PASSWORD_REQUEST, 0, payload),
+        [self](const Message& response) {
+            QJsonObject resp = response.payload();
+            if (resp["code"].toInt() == 0) {
+                QMessageBox::information(self, "成功", "密码修改成功");
+                self->m_oldPasswordEdit->clear();
+                self->m_newPasswordEdit->clear();
+            } else {
+                QMessageBox::warning(self, "失败", resp["message"].toString());
+            }
+        }
+    );
 }
 
 void ProfilePage::setNotificationEnabled(bool enabled) {
@@ -326,12 +358,5 @@ void ProfilePage::onCancelClicked() {
 }
 
 void ProfilePage::onChangePasswordClicked() {
-    bool ok = changePassword(m_oldPasswordEdit->text(), m_newPasswordEdit->text());
-    if (ok) {
-        QMessageBox::information(this, "成功", "密码修改成功");
-        m_oldPasswordEdit->clear();
-        m_newPasswordEdit->clear();
-    } else {
-        QMessageBox::warning(this, "失败", "密码修改失败，请检查输入");
-    }
+    changePassword(m_oldPasswordEdit->text(), m_newPasswordEdit->text());
 }

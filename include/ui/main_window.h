@@ -32,6 +32,7 @@ private:
     // Sidebar
     QWidget* m_sidebar;
     QLabel* m_userInfoLabel;
+    QLabel* m_roleLabel;
     QList<QPushButton*> m_navButtons;
 
     // Content

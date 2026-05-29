@@ -20,32 +20,38 @@ ChatPage::ChatPage(QWidget* parent) : QWidget(parent) {
 void ChatPage::loadData() {
     // Request contact list from server
     QJsonObject payload;
+    auto* self = this; // 避免lambda直接捕获this
     TcpClient::instance().send(
         Message(Protocol::MessageType::GET_CONTACTS_REQUEST, 0, payload),
-        [this](const Message& response) {
-            QJsonObject resp = response.payload();
-            if (resp["code"].toInt() == 0) {
-                m_contacts.clear();
-                QJsonArray contacts = resp["contacts"].toArray();
-                for (const auto& c : contacts) {
-                    QJsonObject cObj = c.toObject();
-                    ChatContact contact;
-                    contact.userId = cObj["userId"].toInt();
-                    contact.username = cObj["username"].toString();
-                    contact.nickname = cObj["nickname"].toString();
-                    contact.role = cObj["role"].toString();
-                    contact.online = cObj["isOnline"].toBool();
-                    contact.unreadCount = 0;
-                    m_contacts.append(contact);
-                }
-                populateContacts();
+        [self](const Message& response) {
+            // 确保在UI线程处理
+            QMetaObject::invokeMethod(self, [self, response]() {
+                if (!self->isVisible()) return; // 页面已销毁
+                
+                QJsonObject resp = response.payload();
+                if (resp["code"].toInt() == 0) {
+                    self->m_contacts.clear();
+                    QJsonArray contacts = resp["contacts"].toArray();
+                    for (const auto& c : contacts) {
+                        QJsonObject cObj = c.toObject();
+                        ChatContact contact;
+                        contact.userId = cObj["userId"].toInt();
+                        contact.username = cObj["username"].toString();
+                        contact.nickname = cObj["nickname"].toString();
+                        contact.role = cObj["role"].toString();
+                        contact.online = cObj["isOnline"].toBool();
+                        contact.unreadCount = 0;
+                        self->m_contacts.append(contact);
+                    }
+                    self->populateContacts();
 
-                // Auto-select first contact and load their messages
-                if (!m_contacts.isEmpty()) {
-                    m_contactList->setCurrentRow(0);
-                    onContactSelected(0);
+                    // Auto-select first contact and load their messages
+                    if (!self->m_contacts.isEmpty()) {
+                        self->m_contactList->setCurrentRow(0);
+                        self->onContactSelected(0);
+                    }
                 }
-            }
+            }, Qt::QueuedConnection);
         }
     );
 }
@@ -54,27 +60,32 @@ void ChatPage::loadMessageHistory(int contactId) {
     QJsonObject payload;
     payload["contactId"] = contactId;
 
+    auto* self = this;
     TcpClient::instance().send(
         Message(Protocol::MessageType::GET_MESSAGE_HISTORY_REQUEST, 0, payload),
-        [this, contactId](const Message& response) {
-            QJsonObject resp = response.payload();
-            if (resp["code"].toInt() == 0) {
-                QVector<ChatMessage> messages;
-                QJsonArray msgs = resp["messages"].toArray();
-                for (const auto& m : msgs) {
-                    QJsonObject mObj = m.toObject();
-                    ChatMessage msg;
-                    msg.messageId = mObj["id"].toInt();
-                    msg.senderId = mObj["senderId"].toInt();
-                    msg.senderName = mObj["senderName"].toString();
-                    msg.content = mObj["content"].toString();
-                    msg.timestamp = mObj["createdAt"].toString();
-                    msg.isRead = mObj["isRead"].toBool();
-                    messages.append(msg);
+        [self, contactId](const Message& response) {
+            QMetaObject::invokeMethod(self, [self, contactId, response]() {
+                if (!self->isVisible()) return;
+                
+                QJsonObject resp = response.payload();
+                if (resp["code"].toInt() == 0) {
+                    QVector<ChatMessage> messages;
+                    QJsonArray msgs = resp["messages"].toArray();
+                    for (const auto& m : msgs) {
+                        QJsonObject mObj = m.toObject();
+                        ChatMessage msg;
+                        msg.messageId = mObj["id"].toInt();
+                        msg.senderId = mObj["senderId"].toInt();
+                        msg.senderName = mObj["senderName"].toString();
+                        msg.content = mObj["content"].toString();
+                        msg.timestamp = mObj["createdAt"].toString();
+                        msg.isRead = mObj["isRead"].toBool();
+                        messages.append(msg);
+                    }
+                    self->m_conversations[contactId] = messages;
+                    self->displayMessages();
                 }
-                m_conversations[contactId] = messages;
-                displayMessages();
-            }
+            }, Qt::QueuedConnection);
         }
     );
 }
@@ -251,24 +262,29 @@ void ChatPage::onSendMessage() {
     payload["content"] = text;
     payload["timestamp"] = QDateTime::currentDateTime().toString(Qt::ISODate);
 
+    auto* self = this;
     TcpClient::instance().send(
         Message(Protocol::MessageType::SEND_MESSAGE, 0, payload),
-        [this, text](const Message& response) {
-            QJsonObject resp = response.payload();
-            if (resp["code"].toInt() == 0) {
-                // Message sent successfully, add to local conversation
-                ChatMessage msg;
-                msg.messageId = resp["messageId"].toInt();
-                msg.senderId = TcpClient::instance().currentUserId();
-                msg.senderName = TcpClient::instance().currentUsername();
-                msg.content = text;
-                msg.timestamp = QDateTime::currentDateTime().toString("hh:mm");
-                msg.isRead = true;
+        [self, text](const Message& response) {
+            QMetaObject::invokeMethod(self, [self, text, response]() {
+                if (!self->isVisible()) return;
+                
+                QJsonObject resp = response.payload();
+                if (resp["code"].toInt() == 0) {
+                    // Message sent successfully, add to local conversation
+                    ChatMessage msg;
+                    msg.messageId = resp["messageId"].toInt();
+                    msg.senderId = TcpClient::instance().currentUserId();
+                    msg.senderName = TcpClient::instance().currentUsername();
+                    msg.content = text;
+                    msg.timestamp = QDateTime::currentDateTime().toString("hh:mm");
+                    msg.isRead = true;
 
-                m_conversations[m_currentContactId].append(msg);
-                appendMessage(msg);
-                m_inputEdit->clear();
-            }
+                    self->m_conversations[self->m_currentContactId].append(msg);
+                    self->appendMessage(msg);
+                    self->m_inputEdit->clear();
+                }
+            }, Qt::QueuedConnection);
         }
     );
 }
@@ -293,45 +309,55 @@ int ChatPage::getUnreadCount(int contactId) const {
 }
 
 void ChatPage::handleIncomingMessage(const QJsonObject& data) {
-    // 服务器推送过来的新消息（RECEIVE_MESSAGE）
-    ChatMessage msg;
-    msg.messageId = data["messageId"].toInt();
-    msg.senderId = data["senderId"].toInt();
-    msg.senderName = data["senderName"].toString();
-    msg.content = data["content"].toString();
-    msg.timestamp = data["createdAt"].toString();
-    msg.isRead = false;
+    // 确保在UI线程处理
+    QMetaObject::invokeMethod(this, [this, data]() {
+        if (!isVisible()) return;
+        
+        // 服务器推送过来的新消息（RECEIVE_MESSAGE）
+        ChatMessage msg;
+        msg.messageId = data["messageId"].toInt();
+        msg.senderId = data["senderId"].toInt();
+        msg.senderName = data["senderName"].toString();
+        msg.content = data["content"].toString();
+        msg.timestamp = data["createdAt"].toString();
+        msg.isRead = false;
 
-    int senderId = msg.senderId;
+        int senderId = msg.senderId;
 
-    // 存入会话记录
-    m_conversations[senderId].append(msg);
+        // 存入会话记录
+        m_conversations[senderId].append(msg);
 
-    // 更新未读计数
-    for (auto& c : m_contacts) {
-        if (c.userId == senderId) {
-            c.unreadCount++;
-            break;
+        // 更新未读计数
+        for (auto& c : m_contacts) {
+            if (c.userId == senderId) {
+                c.unreadCount++;
+                break;
+            }
         }
-    }
-    populateContacts();
+        populateContacts();
 
-    // 如果当前正在查看该联系人的消息，立即显示
-    if (m_currentContactId == senderId) {
-        appendMessage(msg);
-    }
+        // 如果当前正在查看该联系人的消息，立即显示
+        if (m_currentContactId == senderId) {
+            appendMessage(msg);
+        }
+    }, Qt::QueuedConnection);
 }
 
 void ChatPage::handleOnlineStatusUpdate(const QJsonObject& data) {
-    // 服务器推送联系人在线状态变化（ONLINE_STATUS_UPDATE）
-    int userId = data["userId"].toInt();
-    bool online = data["isOnline"].toBool();
+    // 确保在UI线程处理
+    QMetaObject::invokeMethod(this, [this, data]() {
+        if (!isVisible()) return;
+        
+        // 服务器推送联系人在线状态变化（ONLINE_STATUS_UPDATE）
+        int userId = data["userId"].toInt();
+        bool online = data["isOnline"].toBool();
 
-    for (auto& c : m_contacts) {
-        if (c.userId == userId) {
-            c.online = online;
-            break;
+        for (auto& c : m_contacts) {
+            if (c.userId == userId) {
+                c.online = online;
+                break;
+            }
         }
-    }
-    populateContacts();
+        populateContacts();
+    }, Qt::QueuedConnection);
 }

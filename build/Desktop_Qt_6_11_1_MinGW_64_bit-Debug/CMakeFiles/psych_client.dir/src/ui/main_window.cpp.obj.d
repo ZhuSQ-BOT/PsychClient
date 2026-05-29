@@ -423,6 +423,21 @@ CMakeFiles/psych_client.dir/src/ui/main_window.cpp.obj: \
  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qgridlayout.h \
  C:/APP/QT/6.11.1/mingw_64/include/QtCore/QVector \
  C:/APP/QT/6.11.1/mingw_64/include/QtCore/qvector.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtCore/QJsonArray \
+ C:/APP/QT/6.11.1/mingw_64/include/QtCore/qjsonarray.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtCore/qjsonvalue.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtCore/qcborvalue.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtCore/qcborcommon.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtCore/qdatetime.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtCore/qcalendar.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtCore/qlocale.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtCore/qregularexpression.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtCore/quuid.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtCore/qjsondocument.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtCore/qjsonparseerror.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QHBoxLayout \
+ C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QProgressBar \
+ C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qprogressbar.h \
  C:/graduat_design/client/include/ui/history_page.h \
  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QTableWidget \
  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qtablewidget.h \
@@ -433,10 +448,8 @@ CMakeFiles/psych_client.dir/src/ui/main_window.cpp.obj: \
  C:/APP/QT/6.11.1/mingw_64/include/QtCore/qitemselectionmodel.h \
  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qabstractitemdelegate.h \
  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qstyleoption.h \
- C:/APP/QT/6.11.1/mingw_64/include/QtCore/qlocale.h \
  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qabstractspinbox.h \
  C:/APP/QT/6.11.1/mingw_64/include/QtGui/qvalidator.h \
- C:/APP/QT/6.11.1/mingw_64/include/QtCore/qregularexpression.h \
  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qslider.h \
  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qabstractslider.h \
  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qstyle.h \
@@ -457,8 +470,6 @@ CMakeFiles/psych_client.dir/src/ui/main_window.cpp.obj: \
  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QDateTimeEdit \
  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qdatetimeedit.h \
  C:/APP/QT/6.11.1/mingw_64/include/QtCore/qtimezone.h \
- C:/APP/QT/6.11.1/mingw_64/include/QtCore/qdatetime.h \
- C:/APP/QT/6.11.1/mingw_64/include/QtCore/qcalendar.h \
  C:/graduat_design/client/include/ui/resource_page.h \
  C:/graduat_design/client/include/ui/profile_page.h \
  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QCheckBox \
@@ -483,16 +494,10 @@ CMakeFiles/psych_client.dir/src/ui/main_window.cpp.obj: \
  C:/graduat_design/client/include/message.h \
  C:/APP/QT/6.11.1/mingw_64/include/QtCore/QJsonObject \
  C:/APP/QT/6.11.1/mingw_64/include/QtCore/qjsonobject.h \
- C:/APP/QT/6.11.1/mingw_64/include/QtCore/qjsonvalue.h \
- C:/APP/QT/6.11.1/mingw_64/include/QtCore/qcborvalue.h \
- C:/APP/QT/6.11.1/mingw_64/include/QtCore/qcborcommon.h \
- C:/APP/QT/6.11.1/mingw_64/include/QtCore/quuid.h \
- C:/APP/QT/6.11.1/mingw_64/include/QtCore/qjsondocument.h \
- C:/APP/QT/6.11.1/mingw_64/include/QtCore/qjsonparseerror.h \
  C:/APP/QT/6.11.1/mingw_64/include/QtCore/QJsonDocument \
  C:/APP/QT/6.11.1/mingw_64/include/QtCore/QByteArray \
  C:/APP/QT/6.11.1/mingw_64/include/QtCore/QDataStream \
  C:/graduat_design/client/include/protocol.h \
  C:/APP/QT/6.11.1/mingw_64/include/QtCore/QString \
- C:/graduat_design/client/include/protocol.h \
- C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QHBoxLayout
+ C:/graduat_design/client/include/utils/style_helper.h \
+ C:/graduat_design/client/include/protocol.h
