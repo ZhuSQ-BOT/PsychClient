@@ -78,6 +78,7 @@ private:
     void populateDetail();
     void handleResourcesResponse(const QJsonObject& data);
     void handleResourceDetailResponse(const QJsonObject& data);
+    void loadFavorites();
 
     QVector<Resource> m_resources;
     QVector<Resource*> m_filteredResources;

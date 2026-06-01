@@ -467,8 +467,6 @@ CMakeFiles/psych_client.dir/src/ui/chat_page.cpp.obj: \
  C:/APP/QT/6.11.1/mingw_64/include/QtGui/qpicture.h \
  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QGroupBox \
  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qgroupbox.h \
- C:/APP/QT/6.11.1/mingw_64/include/QtGui/QFont \
- C:/APP/QT/6.11.1/mingw_64/include/QtCore/QTime \
  C:/APP/QT/6.11.1/mingw_64/include/QtCore/QDateTime \
  C:/APP/QT/6.11.1/mingw_64/include/QtCore/QJsonArray \
  C:/APP/QT/6.11.1/mingw_64/include/QtCore/qjsonarray.h

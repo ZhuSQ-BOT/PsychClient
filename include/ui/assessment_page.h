@@ -6,6 +6,7 @@
 #include <QPushButton>
 #include <QRadioButton>
 #include <QButtonGroup>
+#include <QEvent>
 #include <QVBoxLayout>
 #include <QVector>
 #include <QJsonArray>
@@ -44,9 +45,11 @@ public:
     QPushButton* nextButton() const { return m_nextButton; }
     QList<QRadioButton*> optionButtons() const { return m_optionRadioButtons; }
 
+protected:
+    bool eventFilter(QObject* obj, QEvent* event) override;
+
 private slots:
     void onNextClicked();
-    void onScaleSelected(int scaleId);
     void onCancelClicked();
     void onOpenScaleManager();
 
@@ -88,7 +91,6 @@ private:
     // Scale selection
     QWidget* m_scaleSelectionWidget;
     QVBoxLayout* m_scaleSelectionLayout;
-    QButtonGroup* m_scaleButtonGroup;
     QJsonArray m_availableScales;
 };
 

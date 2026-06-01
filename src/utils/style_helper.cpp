@@ -105,7 +105,7 @@ QString StyleHelper::elevatedCardStyle() {
 
 QString StyleHelper::lineEditStyle() {
     return QString(
-        "QLineEdit {"
+        "QLineEdit, QTextEdit, QComboBox, QDateTimeEdit {"
         "    background-color: #FFFAFA;"
         "    border: 2px solid #E8D5E8;"
         "    border-radius: %1px;"
@@ -113,12 +113,22 @@ QString StyleHelper::lineEditStyle() {
         "    color: #5D4E6D;"
         "    font-size: 14px;"
         "}"
-        "QLineEdit:focus {"
+        "QLineEdit:focus, QTextEdit:focus, QComboBox:focus, QDateTimeEdit:focus {"
         "    border-color: #FFB6C1;"
         "    outline: none;"
         "}"
-        "QLineEdit::placeholder {"
+        "QLineEdit::placeholder, QTextEdit::placeholder {"
         "    color: #8B7B9A;"
+        "}"
+        "QComboBox::drop-down {"
+        "    border: none;"
+        "    width: 24px;"
+        "}"
+        "QComboBox::down-arrow {"
+        "    image: none;"
+        "    border-left: 5px solid transparent;"
+        "    border-right: 5px solid transparent;"
+        "    border-top: 5px solid #8B7B9A;"
         "}"
     ).arg(ROUNDED_RADIUS_SMALL);
 }
@@ -162,6 +172,36 @@ QString StyleHelper::progressBarStyle() {
         "    border-radius: %1px;"
         "}"
     ).arg(ROUNDED_RADIUS_SMALL);
+}
+
+QString StyleHelper::tableStyle() {
+    return QString(
+        "QTableWidget {"
+        "    gridline-color: #E8D5E8;"
+        "    border: 1px solid #E8D5E8;"
+        "    border-radius: %1px;"
+        "    selection-background-color: #F3E8F7;"
+        "    selection-color: #5D4E6D;"
+        "    background-color: #FFFAFA;"
+        "    alternate-background-color: #FFF5F5;"
+        "}"
+        "QHeaderView::section {"
+        "    background-color: #FFE8F0;"
+        "    color: #5D4E6D;"
+        "    padding: 12px 8px;"
+        "    border: none;"
+        "    border-bottom: 2px solid #E8D5E8;"
+        "    font-weight: 600;"
+        "    font-size: 13px;"
+        "}"
+        "QTableWidget::item {"
+        "    padding: 8px;"
+        "    color: #5D4E6D;"
+        "}"
+        "QTableWidget::item:selected {"
+        "    background-color: #F3E8F7;"
+        "}"
+    ).arg(ROUNDED_RADIUS_MEDIUM);
 }
 
 QString StyleHelper::colorToCss(const QColor& color) {

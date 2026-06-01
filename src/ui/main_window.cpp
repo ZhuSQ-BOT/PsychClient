@@ -264,51 +264,11 @@ void MainWindow::switchPage(int index) {
     m_contentStack->setCurrentIndex(index);
 
     switch (index) {
-        case 0:
-            if (m_assessmentPage) {
-                try {
-                    static_cast<AssessmentPage*>(m_assessmentPage)->loadData();
-                } catch (...) {
-                    qWarning() << "[MainWindow] AssessmentPage::loadData() failed";
-                }
-            }
-            break;
-        case 1:
-            if (m_historyPage) {
-                try {
-                    static_cast<HistoryPage*>(m_historyPage)->loadData();
-                } catch (...) {
-                    qWarning() << "[MainWindow] HistoryPage::loadData() failed";
-                }
-            }
-            break;
-        case 2:
-            if (m_chatPage) {
-                try {
-                    static_cast<ChatPage*>(m_chatPage)->loadData();
-                } catch (...) {
-                    qWarning() << "[MainWindow] ChatPage::loadData() failed";
-                }
-            }
-            break;
-        case 3:
-            if (m_forumPage) {
-                try {
-                    static_cast<ForumPage*>(m_forumPage)->loadData();
-                } catch (...) {
-                    qWarning() << "[MainWindow] ForumPage::loadData() failed";
-                }
-            }
-            break;
-        case 4:
-            if (m_appointmentPage) {
-                try {
-                    static_cast<AppointmentPage*>(m_appointmentPage)->loadData();
-                } catch (...) {
-                    qWarning() << "[MainWindow] AppointmentPage::loadData() failed";
-                }
-            }
-            break;
+        case 0: if (m_assessmentPage) static_cast<AssessmentPage*>(m_assessmentPage)->loadData(); break;
+        case 1: if (m_historyPage) static_cast<HistoryPage*>(m_historyPage)->loadData(); break;
+        case 2: if (m_chatPage) static_cast<ChatPage*>(m_chatPage)->loadData(); break;
+        case 3: if (m_forumPage) static_cast<ForumPage*>(m_forumPage)->loadData(); break;
+        case 4: if (m_appointmentPage) static_cast<AppointmentPage*>(m_appointmentPage)->loadData(); break;
         case 5:
             if (m_resourcePage) {
                 try {

@@ -15,6 +15,8 @@
 #include <QJsonObject>
 #include <QJsonArray>
 #include <QDateTime>
+#include <QDateTimeEdit>
+#include <QLineEdit>
 
 #include "network/tcp_client.h"
 
@@ -24,8 +26,8 @@
  * 仅 counselor 和 admin 角色可见。
  * 功能 Tab：
  *   - 预约管理：查看今日/未来预约，确认/取消
- *   - 报表发布：选择量表，填写标题描述，发布给指定用户组
- *   - 历史报表：查看已发布的报表列表
+ *   - 发布任务：选择量表，填写标题说明，发布给指定用户组
+ *   - 我的任务：查看发布的任务列表和状态
  */
 class CounselorPage : public QWidget {
     Q_OBJECT
@@ -44,40 +46,45 @@ private slots:
     void onConfirmAppointment(qint64 appointmentId);
     void onCancelAppointment(qint64 appointmentId);
 
-    void onPublishReport();
-    void onRefreshReports();
+    void onPublishTask();
+    void onRefreshTasks();
+    void onViewTaskDetail(qint64 taskId);
+    void onTargetChanged(int index);
+    void showUserPicker();
 
     void onAppointmentResponse(const Message& msg);
-    void onPublishReportResponse(const Message& msg);
-    void onMyReportsResponse(const Message& msg);
+    void onPublishTaskResponse(const Message& msg);
+    void onMyTasksResponse(const Message& msg);
 
 private:
     void setupUi();
     void loadAppointments();
-    void loadMyReports();
+    void loadMyTasks();
 
     // UI
-    QVBoxLayout* m_mainLayout{ nullptr };
-    QLabel*       m_titleLabel{ nullptr };
-    QTabWidget*   m_tabWidget{ nullptr };
+    QVBoxLayout* m_mainLayout;
+    QLabel* m_titleLabel;
+    QTabWidget* m_tabWidget;
 
     // Tab 1: 预约管理
-    QWidget*      m_appointmentTab{ nullptr };
-    QTableWidget* m_appointmentTable{ nullptr };
-    QPushButton*  m_refreshApptBtn{ nullptr };
+    QWidget* m_appointmentTab;
+    QTableWidget* m_appointmentTable;
+    QPushButton* m_refreshApptBtn;
 
-    // Tab 2: 报表发布
-    QWidget*     m_publishTab{ nullptr };
-    QComboBox*   m_scaleCombo{ nullptr };
-    QLineEdit*   m_reportTitleEdit{ nullptr };
-    QTextEdit*   m_reportDescEdit{ nullptr };
-    QComboBox*   m_targetCombo{ nullptr };  // 发布对象：全部用户 / 指定用户
-    QPushButton*  m_publishBtn{ nullptr };
+    // Tab 2: 发布任务
+    QWidget* m_publishTab;
+    QComboBox* m_scaleCombo;
+    QLineEdit* m_taskTitleEdit;
+    QTextEdit* m_taskDescEdit;
+    QComboBox* m_targetCombo;
+    QDateTimeEdit* m_dueDateEdit;
+    QPushButton* m_publishBtn;
+    QList<qint64> m_selectedUserIds;
 
-    // Tab 3: 历史报表
-    QWidget*      m_historyTab{ nullptr };
-    QTableWidget* m_reportTable{ nullptr };
-    QPushButton*   m_refreshReportsBtn{ nullptr };
+    // Tab 3: 我的任务
+    QWidget* m_myTasksTab;
+    QTableWidget* m_taskTable;
+    QPushButton* m_refreshTasksBtn;
 };
 
 #endif // COUNSELOR_PAGE_H

@@ -1,5 +1,6 @@
 C:/graduat_design/client/build/Desktop_Qt_6_11_1_MinGW_64_bit-Debug/psych_client_autogen/JCP2AIONHY/moc_assessment_page.cpp: C:/graduat_design/client/include/ui/assessment_page.h \
   C:/graduat_design/client/build/Desktop_Qt_6_11_1_MinGW_64_bit-Debug/psych_client_autogen/moc_predefs.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtCore/QEvent \
   C:/APP/QT/6.11.1/mingw_64/include/QtCore/QJsonArray \
   C:/APP/QT/6.11.1/mingw_64/include/QtCore/QVector \
   C:/APP/QT/6.11.1/mingw_64/include/QtCore/q17memory.h \
@@ -11,6 +12,7 @@ C:/graduat_design/client/build/Desktop_Qt_6_11_1_MinGW_64_bit-Debug/psych_client
   C:/APP/QT/6.11.1/mingw_64/include/QtCore/q20utility.h \
   C:/APP/QT/6.11.1/mingw_64/include/QtCore/q23type_traits.h \
   C:/APP/QT/6.11.1/mingw_64/include/QtCore/q23utility.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtCore/qabstracteventdispatcher.h \
   C:/APP/QT/6.11.1/mingw_64/include/QtCore/qalgorithms.h \
   C:/APP/QT/6.11.1/mingw_64/include/QtCore/qalloc.h \
   C:/APP/QT/6.11.1/mingw_64/include/QtCore/qanystringview.h \
@@ -21,6 +23,7 @@ C:/graduat_design/client/build/Desktop_Qt_6_11_1_MinGW_64_bit-Debug/psych_client
   C:/APP/QT/6.11.1/mingw_64/include/QtCore/qatomic.h \
   C:/APP/QT/6.11.1/mingw_64/include/QtCore/qatomic_cxx11.h \
   C:/APP/QT/6.11.1/mingw_64/include/QtCore/qbasicatomic.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtCore/qbasictimer.h \
   C:/APP/QT/6.11.1/mingw_64/include/QtCore/qbindingstorage.h \
   C:/APP/QT/6.11.1/mingw_64/include/QtCore/qbytearray.h \
   C:/APP/QT/6.11.1/mingw_64/include/QtCore/qbytearrayalgorithms.h \
@@ -41,11 +44,14 @@ C:/graduat_design/client/build/Desktop_Qt_6_11_1_MinGW_64_bit-Debug/psych_client
   C:/APP/QT/6.11.1/mingw_64/include/QtCore/qcontainerinfo.h \
   C:/APP/QT/6.11.1/mingw_64/include/QtCore/qcontainertools_impl.h \
   C:/APP/QT/6.11.1/mingw_64/include/QtCore/qcontiguouscache.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtCore/qcoreevent.h \
   C:/APP/QT/6.11.1/mingw_64/include/QtCore/qdarwinhelpers.h \
   C:/APP/QT/6.11.1/mingw_64/include/QtCore/qdatastream.h \
   C:/APP/QT/6.11.1/mingw_64/include/QtCore/qdatetime.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtCore/qdeadlinetimer.h \
   C:/APP/QT/6.11.1/mingw_64/include/QtCore/qdebug.h \
   C:/APP/QT/6.11.1/mingw_64/include/QtCore/qendian.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtCore/qeventloop.h \
   C:/APP/QT/6.11.1/mingw_64/include/QtCore/qexceptionhandling.h \
   C:/APP/QT/6.11.1/mingw_64/include/QtCore/qflags.h \
   C:/APP/QT/6.11.1/mingw_64/include/QtCore/qfloat16.h \

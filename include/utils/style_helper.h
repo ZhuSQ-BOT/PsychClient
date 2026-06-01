@@ -45,6 +45,9 @@ public:
     // 进度条样式
     static QString progressBarStyle();
     
+    // 表格样式
+    static QString tableStyle();
+    
     // 获取颜色的CSS字符串
     static QString colorToCss(const QColor& color);
 };

@@ -66,6 +66,8 @@ public:
     void requestUserAction(const QString& action, int userId);
     void requestLogs(const QString& levelFilter = "全部");
     void handleLogsResponse(const QJsonObject& data);
+    void requestReports();
+    void handleReportsResponse(const QJsonObject& data);
 
     // Widget accessors for testing
     QTabWidget* tabWidget() const { return m_tabWidget; }

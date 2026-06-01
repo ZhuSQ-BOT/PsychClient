@@ -285,11 +285,26 @@ CMakeFiles/psych_client.dir/src/ui/resource_page.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/psych_client.dir/src/ui/resource_page.cpp.s"
 	C:\APP\QT\Tools\mingw1310_64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S C:\graduat_design\client\src\ui\resource_page.cpp -o CMakeFiles\psych_client.dir\src\ui\resource_page.cpp.s
 
+CMakeFiles/psych_client.dir/src/ui/scale_editor_dialog.cpp.obj: CMakeFiles/psych_client.dir/flags.make
+CMakeFiles/psych_client.dir/src/ui/scale_editor_dialog.cpp.obj: CMakeFiles/psych_client.dir/includes_CXX.rsp
+CMakeFiles/psych_client.dir/src/ui/scale_editor_dialog.cpp.obj: C:/graduat_design/client/src/ui/scale_editor_dialog.cpp
+CMakeFiles/psych_client.dir/src/ui/scale_editor_dialog.cpp.obj: CMakeFiles/psych_client.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=C:\graduat_design\client\build\Desktop_Qt_6_11_1_MinGW_64_bit-Debug\CMakeFiles --progress-num=$(CMAKE_PROGRESS_16) "Building CXX object CMakeFiles/psych_client.dir/src/ui/scale_editor_dialog.cpp.obj"
+	C:\APP\QT\Tools\mingw1310_64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/psych_client.dir/src/ui/scale_editor_dialog.cpp.obj -MF CMakeFiles\psych_client.dir\src\ui\scale_editor_dialog.cpp.obj.d -o CMakeFiles\psych_client.dir\src\ui\scale_editor_dialog.cpp.obj -c C:\graduat_design\client\src\ui\scale_editor_dialog.cpp
+
+CMakeFiles/psych_client.dir/src/ui/scale_editor_dialog.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/psych_client.dir/src/ui/scale_editor_dialog.cpp.i"
+	C:\APP\QT\Tools\mingw1310_64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E C:\graduat_design\client\src\ui\scale_editor_dialog.cpp > CMakeFiles\psych_client.dir\src\ui\scale_editor_dialog.cpp.i
+
+CMakeFiles/psych_client.dir/src/ui/scale_editor_dialog.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/psych_client.dir/src/ui/scale_editor_dialog.cpp.s"
+	C:\APP\QT\Tools\mingw1310_64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S C:\graduat_design\client\src\ui\scale_editor_dialog.cpp -o CMakeFiles\psych_client.dir\src\ui\scale_editor_dialog.cpp.s
+
 CMakeFiles/psych_client.dir/src/ui/scale_manager_dialog.cpp.obj: CMakeFiles/psych_client.dir/flags.make
 CMakeFiles/psych_client.dir/src/ui/scale_manager_dialog.cpp.obj: CMakeFiles/psych_client.dir/includes_CXX.rsp
 CMakeFiles/psych_client.dir/src/ui/scale_manager_dialog.cpp.obj: C:/graduat_design/client/src/ui/scale_manager_dialog.cpp
 CMakeFiles/psych_client.dir/src/ui/scale_manager_dialog.cpp.obj: CMakeFiles/psych_client.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=C:\graduat_design\client\build\Desktop_Qt_6_11_1_MinGW_64_bit-Debug\CMakeFiles --progress-num=$(CMAKE_PROGRESS_16) "Building CXX object CMakeFiles/psych_client.dir/src/ui/scale_manager_dialog.cpp.obj"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=C:\graduat_design\client\build\Desktop_Qt_6_11_1_MinGW_64_bit-Debug\CMakeFiles --progress-num=$(CMAKE_PROGRESS_17) "Building CXX object CMakeFiles/psych_client.dir/src/ui/scale_manager_dialog.cpp.obj"
 	C:\APP\QT\Tools\mingw1310_64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/psych_client.dir/src/ui/scale_manager_dialog.cpp.obj -MF CMakeFiles\psych_client.dir\src\ui\scale_manager_dialog.cpp.obj.d -o CMakeFiles\psych_client.dir\src\ui\scale_manager_dialog.cpp.obj -c C:\graduat_design\client\src\ui\scale_manager_dialog.cpp
 
 CMakeFiles/psych_client.dir/src/ui/scale_manager_dialog.cpp.i: cmake_force
@@ -300,11 +315,26 @@ CMakeFiles/psych_client.dir/src/ui/scale_manager_dialog.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/psych_client.dir/src/ui/scale_manager_dialog.cpp.s"
 	C:\APP\QT\Tools\mingw1310_64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S C:\graduat_design\client\src\ui\scale_manager_dialog.cpp -o CMakeFiles\psych_client.dir\src\ui\scale_manager_dialog.cpp.s
 
+CMakeFiles/psych_client.dir/src/ui/task_detail_dialog.cpp.obj: CMakeFiles/psych_client.dir/flags.make
+CMakeFiles/psych_client.dir/src/ui/task_detail_dialog.cpp.obj: CMakeFiles/psych_client.dir/includes_CXX.rsp
+CMakeFiles/psych_client.dir/src/ui/task_detail_dialog.cpp.obj: C:/graduat_design/client/src/ui/task_detail_dialog.cpp
+CMakeFiles/psych_client.dir/src/ui/task_detail_dialog.cpp.obj: CMakeFiles/psych_client.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=C:\graduat_design\client\build\Desktop_Qt_6_11_1_MinGW_64_bit-Debug\CMakeFiles --progress-num=$(CMAKE_PROGRESS_18) "Building CXX object CMakeFiles/psych_client.dir/src/ui/task_detail_dialog.cpp.obj"
+	C:\APP\QT\Tools\mingw1310_64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/psych_client.dir/src/ui/task_detail_dialog.cpp.obj -MF CMakeFiles\psych_client.dir\src\ui\task_detail_dialog.cpp.obj.d -o CMakeFiles\psych_client.dir\src\ui\task_detail_dialog.cpp.obj -c C:\graduat_design\client\src\ui\task_detail_dialog.cpp
+
+CMakeFiles/psych_client.dir/src/ui/task_detail_dialog.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/psych_client.dir/src/ui/task_detail_dialog.cpp.i"
+	C:\APP\QT\Tools\mingw1310_64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E C:\graduat_design\client\src\ui\task_detail_dialog.cpp > CMakeFiles\psych_client.dir\src\ui\task_detail_dialog.cpp.i
+
+CMakeFiles/psych_client.dir/src/ui/task_detail_dialog.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/psych_client.dir/src/ui/task_detail_dialog.cpp.s"
+	C:\APP\QT\Tools\mingw1310_64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S C:\graduat_design\client\src\ui\task_detail_dialog.cpp -o CMakeFiles\psych_client.dir\src\ui\task_detail_dialog.cpp.s
+
 CMakeFiles/psych_client.dir/src/utils/auth_manager.cpp.obj: CMakeFiles/psych_client.dir/flags.make
 CMakeFiles/psych_client.dir/src/utils/auth_manager.cpp.obj: CMakeFiles/psych_client.dir/includes_CXX.rsp
 CMakeFiles/psych_client.dir/src/utils/auth_manager.cpp.obj: C:/graduat_design/client/src/utils/auth_manager.cpp
 CMakeFiles/psych_client.dir/src/utils/auth_manager.cpp.obj: CMakeFiles/psych_client.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=C:\graduat_design\client\build\Desktop_Qt_6_11_1_MinGW_64_bit-Debug\CMakeFiles --progress-num=$(CMAKE_PROGRESS_17) "Building CXX object CMakeFiles/psych_client.dir/src/utils/auth_manager.cpp.obj"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=C:\graduat_design\client\build\Desktop_Qt_6_11_1_MinGW_64_bit-Debug\CMakeFiles --progress-num=$(CMAKE_PROGRESS_19) "Building CXX object CMakeFiles/psych_client.dir/src/utils/auth_manager.cpp.obj"
 	C:\APP\QT\Tools\mingw1310_64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/psych_client.dir/src/utils/auth_manager.cpp.obj -MF CMakeFiles\psych_client.dir\src\utils\auth_manager.cpp.obj.d -o CMakeFiles\psych_client.dir\src\utils\auth_manager.cpp.obj -c C:\graduat_design\client\src\utils\auth_manager.cpp
 
 CMakeFiles/psych_client.dir/src/utils/auth_manager.cpp.i: cmake_force
@@ -319,7 +349,7 @@ CMakeFiles/psych_client.dir/src/utils/style_helper.cpp.obj: CMakeFiles/psych_cli
 CMakeFiles/psych_client.dir/src/utils/style_helper.cpp.obj: CMakeFiles/psych_client.dir/includes_CXX.rsp
 CMakeFiles/psych_client.dir/src/utils/style_helper.cpp.obj: C:/graduat_design/client/src/utils/style_helper.cpp
 CMakeFiles/psych_client.dir/src/utils/style_helper.cpp.obj: CMakeFiles/psych_client.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=C:\graduat_design\client\build\Desktop_Qt_6_11_1_MinGW_64_bit-Debug\CMakeFiles --progress-num=$(CMAKE_PROGRESS_18) "Building CXX object CMakeFiles/psych_client.dir/src/utils/style_helper.cpp.obj"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=C:\graduat_design\client\build\Desktop_Qt_6_11_1_MinGW_64_bit-Debug\CMakeFiles --progress-num=$(CMAKE_PROGRESS_20) "Building CXX object CMakeFiles/psych_client.dir/src/utils/style_helper.cpp.obj"
 	C:\APP\QT\Tools\mingw1310_64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/psych_client.dir/src/utils/style_helper.cpp.obj -MF CMakeFiles\psych_client.dir\src\utils\style_helper.cpp.obj.d -o CMakeFiles\psych_client.dir\src\utils\style_helper.cpp.obj -c C:\graduat_design\client\src\utils\style_helper.cpp
 
 CMakeFiles/psych_client.dir/src/utils/style_helper.cpp.i: cmake_force
@@ -346,7 +376,9 @@ psych_client_OBJECTS = \
 "CMakeFiles/psych_client.dir/src/ui/main_window.cpp.obj" \
 "CMakeFiles/psych_client.dir/src/ui/profile_page.cpp.obj" \
 "CMakeFiles/psych_client.dir/src/ui/resource_page.cpp.obj" \
+"CMakeFiles/psych_client.dir/src/ui/scale_editor_dialog.cpp.obj" \
 "CMakeFiles/psych_client.dir/src/ui/scale_manager_dialog.cpp.obj" \
+"CMakeFiles/psych_client.dir/src/ui/task_detail_dialog.cpp.obj" \
 "CMakeFiles/psych_client.dir/src/utils/auth_manager.cpp.obj" \
 "CMakeFiles/psych_client.dir/src/utils/style_helper.cpp.obj"
 
@@ -367,7 +399,9 @@ psych_client.exe: CMakeFiles/psych_client.dir/src/ui/login_window.cpp.obj
 psych_client.exe: CMakeFiles/psych_client.dir/src/ui/main_window.cpp.obj
 psych_client.exe: CMakeFiles/psych_client.dir/src/ui/profile_page.cpp.obj
 psych_client.exe: CMakeFiles/psych_client.dir/src/ui/resource_page.cpp.obj
+psych_client.exe: CMakeFiles/psych_client.dir/src/ui/scale_editor_dialog.cpp.obj
 psych_client.exe: CMakeFiles/psych_client.dir/src/ui/scale_manager_dialog.cpp.obj
+psych_client.exe: CMakeFiles/psych_client.dir/src/ui/task_detail_dialog.cpp.obj
 psych_client.exe: CMakeFiles/psych_client.dir/src/utils/auth_manager.cpp.obj
 psych_client.exe: CMakeFiles/psych_client.dir/src/utils/style_helper.cpp.obj
 psych_client.exe: CMakeFiles/psych_client.dir/build.make
@@ -382,7 +416,7 @@ psych_client.exe: C:/APP/QT/6.11.1/mingw_64/lib/libQt6Core.a
 psych_client.exe: CMakeFiles/psych_client.dir/linkLibs.rsp
 psych_client.exe: CMakeFiles/psych_client.dir/objects1.rsp
 psych_client.exe: CMakeFiles/psych_client.dir/link.txt
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=C:\graduat_design\client\build\Desktop_Qt_6_11_1_MinGW_64_bit-Debug\CMakeFiles --progress-num=$(CMAKE_PROGRESS_19) "Linking CXX executable psych_client.exe"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=C:\graduat_design\client\build\Desktop_Qt_6_11_1_MinGW_64_bit-Debug\CMakeFiles --progress-num=$(CMAKE_PROGRESS_21) "Linking CXX executable psych_client.exe"
 	$(CMAKE_COMMAND) -E cmake_link_script CMakeFiles\psych_client.dir\link.txt --verbose=$(VERBOSE)
 
 # Rule to build all files generated by this target.

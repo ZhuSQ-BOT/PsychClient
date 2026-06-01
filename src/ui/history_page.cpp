@@ -201,7 +201,8 @@ void HistoryPage::loadData() {
                 QJsonObject resp = response.payload();
                 if (resp["code"].toInt() == 0) {
                     self->m_records.clear();
-                    QJsonArray records = resp["records"].toArray();
+                    QJsonObject data = resp["data"].toObject();
+                    QJsonArray records = data["records"].toArray();
                     for (const auto& r : records) {
                         QJsonObject rObj = r.toObject();
                         AssessmentRecord record;
@@ -252,20 +253,42 @@ void HistoryPage::loadStats() {
 }
 
 QString HistoryPage::calculateSeverity(const QString& scaleName, int score) const {
-    if (scaleName == "PHQ-9") {
-        if (score <= 4) return "无抑郁症状";
+    if (scaleName.contains("PHQ-9") || scaleName == "PHQ-9") {
+        if (score <= 4) return "正常";
         if (score <= 9) return "轻度抑郁";
         if (score <= 14) return "中度抑郁";
         if (score <= 19) return "中重度抑郁";
         return "重度抑郁";
     }
-    if (scaleName == "GAD-7") {
-        if (score <= 4) return "无焦虑症状";
+    if (scaleName.contains("GAD-7") || scaleName == "GAD-7") {
+        if (score <= 4) return "正常";
         if (score <= 9) return "轻度焦虑";
         if (score <= 14) return "中度焦虑";
         return "重度焦虑";
     }
-    return "未知";
+    if (scaleName.contains("SAS")) {
+        if (score < 50) return "正常";
+        if (score <= 59) return "轻度焦虑";
+        if (score <= 69) return "中度焦虑";
+        return "重度焦虑";
+    }
+    if (scaleName.contains("PSS")) {
+        if (score <= 13) return "低压力";
+        if (score <= 26) return "中等压力";
+        return "高压力";
+    }
+    if (scaleName.contains("RSES") || scaleName.contains("自尊")) {
+        if (score >= 35) return "高自尊";
+        if (score >= 25) return "中等自尊";
+        return "低自尊";
+    }
+    if (scaleName.contains("PSQI") || scaleName.contains("睡眠")) {
+        if (score <= 5) return "睡眠良好";
+        if (score <= 10) return "轻度障碍";
+        return "明显障碍";
+    }
+    // Generic fallback using server result level
+    return "已完成";
 }
 
 QColor HistoryPage::getSeverityColor(const QString& severity) const {

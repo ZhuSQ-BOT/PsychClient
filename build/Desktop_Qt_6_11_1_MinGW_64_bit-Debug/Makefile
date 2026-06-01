@@ -490,6 +490,30 @@ src/ui/resource_page.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\psych_client.dir\build.make CMakeFiles/psych_client.dir/src/ui/resource_page.cpp.s
 .PHONY : src/ui/resource_page.cpp.s
 
+src/ui/scale_editor_dialog.obj: src/ui/scale_editor_dialog.cpp.obj
+.PHONY : src/ui/scale_editor_dialog.obj
+
+# target to build an object file
+src/ui/scale_editor_dialog.cpp.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\psych_client.dir\build.make CMakeFiles/psych_client.dir/src/ui/scale_editor_dialog.cpp.obj
+.PHONY : src/ui/scale_editor_dialog.cpp.obj
+
+src/ui/scale_editor_dialog.i: src/ui/scale_editor_dialog.cpp.i
+.PHONY : src/ui/scale_editor_dialog.i
+
+# target to preprocess a source file
+src/ui/scale_editor_dialog.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\psych_client.dir\build.make CMakeFiles/psych_client.dir/src/ui/scale_editor_dialog.cpp.i
+.PHONY : src/ui/scale_editor_dialog.cpp.i
+
+src/ui/scale_editor_dialog.s: src/ui/scale_editor_dialog.cpp.s
+.PHONY : src/ui/scale_editor_dialog.s
+
+# target to generate assembly for a file
+src/ui/scale_editor_dialog.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\psych_client.dir\build.make CMakeFiles/psych_client.dir/src/ui/scale_editor_dialog.cpp.s
+.PHONY : src/ui/scale_editor_dialog.cpp.s
+
 src/ui/scale_manager_dialog.obj: src/ui/scale_manager_dialog.cpp.obj
 .PHONY : src/ui/scale_manager_dialog.obj
 
@@ -513,6 +537,30 @@ src/ui/scale_manager_dialog.s: src/ui/scale_manager_dialog.cpp.s
 src/ui/scale_manager_dialog.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\psych_client.dir\build.make CMakeFiles/psych_client.dir/src/ui/scale_manager_dialog.cpp.s
 .PHONY : src/ui/scale_manager_dialog.cpp.s
+
+src/ui/task_detail_dialog.obj: src/ui/task_detail_dialog.cpp.obj
+.PHONY : src/ui/task_detail_dialog.obj
+
+# target to build an object file
+src/ui/task_detail_dialog.cpp.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\psych_client.dir\build.make CMakeFiles/psych_client.dir/src/ui/task_detail_dialog.cpp.obj
+.PHONY : src/ui/task_detail_dialog.cpp.obj
+
+src/ui/task_detail_dialog.i: src/ui/task_detail_dialog.cpp.i
+.PHONY : src/ui/task_detail_dialog.i
+
+# target to preprocess a source file
+src/ui/task_detail_dialog.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\psych_client.dir\build.make CMakeFiles/psych_client.dir/src/ui/task_detail_dialog.cpp.i
+.PHONY : src/ui/task_detail_dialog.cpp.i
+
+src/ui/task_detail_dialog.s: src/ui/task_detail_dialog.cpp.s
+.PHONY : src/ui/task_detail_dialog.s
+
+# target to generate assembly for a file
+src/ui/task_detail_dialog.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\psych_client.dir\build.make CMakeFiles/psych_client.dir/src/ui/task_detail_dialog.cpp.s
+.PHONY : src/ui/task_detail_dialog.cpp.s
 
 src/utils/auth_manager.obj: src/utils/auth_manager.cpp.obj
 .PHONY : src/utils/auth_manager.obj
@@ -615,9 +663,15 @@ help:
 	@echo ... src/ui/resource_page.obj
 	@echo ... src/ui/resource_page.i
 	@echo ... src/ui/resource_page.s
+	@echo ... src/ui/scale_editor_dialog.obj
+	@echo ... src/ui/scale_editor_dialog.i
+	@echo ... src/ui/scale_editor_dialog.s
 	@echo ... src/ui/scale_manager_dialog.obj
 	@echo ... src/ui/scale_manager_dialog.i
 	@echo ... src/ui/scale_manager_dialog.s
+	@echo ... src/ui/task_detail_dialog.obj
+	@echo ... src/ui/task_detail_dialog.i
+	@echo ... src/ui/task_detail_dialog.s
 	@echo ... src/utils/auth_manager.obj
 	@echo ... src/utils/auth_manager.i
 	@echo ... src/utils/auth_manager.s

@@ -23,7 +23,9 @@ set(CMAKE_DEPENDS_DEPENDENCY_FILES
   "C:/graduat_design/client/src/ui/main_window.cpp" "CMakeFiles/psych_client.dir/src/ui/main_window.cpp.obj" "gcc" "CMakeFiles/psych_client.dir/src/ui/main_window.cpp.obj.d"
   "C:/graduat_design/client/src/ui/profile_page.cpp" "CMakeFiles/psych_client.dir/src/ui/profile_page.cpp.obj" "gcc" "CMakeFiles/psych_client.dir/src/ui/profile_page.cpp.obj.d"
   "C:/graduat_design/client/src/ui/resource_page.cpp" "CMakeFiles/psych_client.dir/src/ui/resource_page.cpp.obj" "gcc" "CMakeFiles/psych_client.dir/src/ui/resource_page.cpp.obj.d"
+  "C:/graduat_design/client/src/ui/scale_editor_dialog.cpp" "CMakeFiles/psych_client.dir/src/ui/scale_editor_dialog.cpp.obj" "gcc" "CMakeFiles/psych_client.dir/src/ui/scale_editor_dialog.cpp.obj.d"
   "C:/graduat_design/client/src/ui/scale_manager_dialog.cpp" "CMakeFiles/psych_client.dir/src/ui/scale_manager_dialog.cpp.obj" "gcc" "CMakeFiles/psych_client.dir/src/ui/scale_manager_dialog.cpp.obj.d"
+  "C:/graduat_design/client/src/ui/task_detail_dialog.cpp" "CMakeFiles/psych_client.dir/src/ui/task_detail_dialog.cpp.obj" "gcc" "CMakeFiles/psych_client.dir/src/ui/task_detail_dialog.cpp.obj.d"
   "C:/graduat_design/client/src/utils/auth_manager.cpp" "CMakeFiles/psych_client.dir/src/utils/auth_manager.cpp.obj" "gcc" "CMakeFiles/psych_client.dir/src/utils/auth_manager.cpp.obj.d"
   "C:/graduat_design/client/src/utils/style_helper.cpp" "CMakeFiles/psych_client.dir/src/utils/style_helper.cpp.obj" "gcc" "CMakeFiles/psych_client.dir/src/utils/style_helper.cpp.obj.d"
   )

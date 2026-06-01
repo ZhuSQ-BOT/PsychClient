@@ -4,6 +4,7 @@
 #include "message.h"
 #include <QJsonArray>
 #include <QJsonObject>
+#include <QSet>
 #include <QVBoxLayout>
 #include <QHBoxLayout>
 #include <QLabel>
@@ -196,10 +197,11 @@ void ResourcePage::handleResourcesResponse(const QJsonObject& data) {
         res.likeCount = r["likeCount"].toInt();
         res.durationSeconds = r["durationSeconds"].toInt(-1);
         res.createdAt = r["createdAt"].toString();
-        res.isBookmarked = false; // TODO: check from favorites API
+        res.isBookmarked = false;
         m_resources.append(res);
     }
     populateResources();
+    loadFavorites();
 }
 
 void ResourcePage::loadResourceDetail(int resourceId) {
@@ -325,15 +327,60 @@ void ResourcePage::selectResource(int index) {
 void ResourcePage::toggleBookmark(int index) {
     if (index < 0 || index >= m_resources.size()) return;
 
-    m_resources[index].isBookmarked = !m_resources[index].isBookmarked;
+    bool newState = !m_resources[index].isBookmarked;
+    int resourceId = m_resources[index].id;
 
-    // TODO: sync with server favorites API (POST/DELETE /api/favorites)
+    // Sync with server
+    if (newState) {
+        QJsonObject payload;
+        payload["resourceId"] = resourceId;
+        TcpClient::instance().send(
+            Message(Protocol::MessageType::ADD_FAVORITE_REQUEST, 0, payload),
+            [](const Message&) {});
+    } else {
+        QJsonObject payload;
+        payload["resourceId"] = resourceId;
+        TcpClient::instance().send(
+            Message(Protocol::MessageType::REMOVE_FAVORITE_REQUEST, 0, payload),
+            [](const Message&) {});
+    }
+
+    m_resources[index].isBookmarked = newState;
 
     if (m_currentResourceIndex >= 0 && m_currentResourceIndex < m_filteredResources.size()) {
         if (m_filteredResources[m_currentResourceIndex] == &m_resources[index]) {
-            m_bookmarkButton->setText(m_resources[index].isBookmarked ? "取消收藏" : "收藏");
+            m_bookmarkButton->setText(newState ? "取消收藏" : "收藏");
         }
     }
+}
+
+void ResourcePage::loadFavorites() {
+    TcpClient::instance().send(
+        Message(Protocol::MessageType::GET_FAVORITES_REQUEST, 0, QJsonObject{}),
+        [this](const Message& response) {
+            QJsonObject resp = response.payload();
+            if (resp["code"].toInt() != 0) return;
+
+            QJsonArray favIds = resp["data"].toObject()["favoriteIds"].toArray();
+            QSet<qint64> favSet;
+            for (const auto& v : favIds) {
+                favSet.insert(v.toInteger());
+            }
+
+            for (auto& r : m_resources) {
+                r.isBookmarked = favSet.contains(r.id);
+            }
+
+            // Update detail bookmark button if viewing
+            if (m_currentResourceIndex >= 0 && m_currentResourceIndex < m_filteredResources.size()) {
+                m_bookmarkButton->setText(
+                    m_filteredResources[m_currentResourceIndex]->isBookmarked
+                        ? "取消收藏" : "收藏");
+            }
+
+            populateResources();
+        }
+    );
 }
 
 void ResourcePage::filterByCategory(const QString& category) {

@@ -416,6 +416,12 @@ CMakeFiles/psych_client.dir/src/ui/main_window.cpp.obj: \
  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qradiobutton.h \
  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QButtonGroup \
  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qbuttongroup.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtCore/QEvent \
+ C:/APP/QT/6.11.1/mingw_64/include/QtCore/qcoreevent.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtCore/qbasictimer.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtCore/qabstracteventdispatcher.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtCore/qeventloop.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtCore/qdeadlinetimer.h \
  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QVBoxLayout \
  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qboxlayout.h \
  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qlayout.h \
@@ -491,10 +497,6 @@ CMakeFiles/psych_client.dir/src/ui/main_window.cpp.obj: \
  C:/APP/QT/6.11.1/mingw_64/include/QtNetwork/qhostaddress.h \
  C:/APP/QT/6.11.1/mingw_64/include/QtCore/QTimer \
  C:/APP/QT/6.11.1/mingw_64/include/QtCore/qtimer.h \
- C:/APP/QT/6.11.1/mingw_64/include/QtCore/qbasictimer.h \
- C:/APP/QT/6.11.1/mingw_64/include/QtCore/qabstracteventdispatcher.h \
- C:/APP/QT/6.11.1/mingw_64/include/QtCore/qeventloop.h \
- C:/APP/QT/6.11.1/mingw_64/include/QtCore/qdeadlinetimer.h \
  C:/APP/QT/6.11.1/mingw_64/include/QtCore/QHash \
  C:/graduat_design/client/include/message.h \
  C:/APP/QT/6.11.1/mingw_64/include/QtCore/QJsonDocument \

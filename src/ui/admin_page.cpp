@@ -45,6 +45,7 @@ void AdminPage::setupUi() {
 void AdminPage::onTabChanged(int index) {
     if (index == 0) requestDashboardStats();
     else if (index == 1) requestUsers();
+    else if (index == 2) requestReports();
     else if (index == 3) requestLogs();
 }
 
@@ -301,7 +302,7 @@ void AdminPage::requestUserAction(const QString& action, int userId) {
     );
 }
 
-// ---------------- Content Moderation (placeholder) ----------------
+// ---------------- Content Moderation ----------------
 
 void AdminPage::setupContentModerationTab() {
     auto* reportWidget = new QWidget();
@@ -309,26 +310,49 @@ void AdminPage::setupContentModerationTab() {
     layout->setContentsMargins(10, 10, 10, 10);
     layout->setSpacing(8);
 
-    auto* placeholder = new QLabel("内容审核功能（待后端 API 对接）");
-    placeholder->setStyleSheet("color: #999; font-size: 14px; padding: 40px;");
-    placeholder->setAlignment(Qt::AlignCenter);
-    layout->addWidget(placeholder);
-
     m_reportTable = new QTableWidget();
     m_reportTable->setColumnCount(7);
     m_reportTable->setHorizontalHeaderLabels({"ID", "类型", "目标ID", "举报人", "原因", "状态", "日期"});
     m_reportTable->horizontalHeader()->setStretchLastSection(true);
+    m_reportTable->setSelectionBehavior(QAbstractItemView::SelectRows);
+    m_reportTable->setSelectionMode(QAbstractItemView::SingleSelection);
+    m_reportTable->setEditTriggers(QAbstractItemView::NoEditTriggers);
+    m_reportTable->setStyleSheet(
+        "QTableWidget { border: 1px solid #ddd; border-radius: 4px; }"
+        "QTableWidget::item:selected { background-color: #e3f2fd; }"
+    );
     layout->addWidget(m_reportTable, 1);
 
     auto* buttonLayout = new QHBoxLayout();
     m_resolveButton = new QPushButton("处理举报");
+    m_resolveButton->setStyleSheet(
+        "QPushButton { background-color: #1a237e; color: white; padding: 8px 16px; "
+        "border-radius: 4px; font-weight: bold; }"
+        "QPushButton:hover { background-color: #283593; }"
+        "QPushButton:disabled { background-color: #ccc; }"
+    );
     m_resolveButton->setEnabled(false);
     buttonLayout->addWidget(m_resolveButton);
+
     m_dismissButton = new QPushButton("驳回举报");
+    m_dismissButton->setStyleSheet(
+        "QPushButton { background-color: #757575; color: white; padding: 8px 16px; "
+        "border-radius: 4px; font-weight: bold; }"
+        "QPushButton:hover { background-color: #616161; }"
+        "QPushButton:disabled { background-color: #ccc; }"
+    );
     m_dismissButton->setEnabled(false);
     buttonLayout->addWidget(m_dismissButton);
     buttonLayout->addStretch();
     layout->addLayout(buttonLayout);
+
+    connect(m_reportTable, &QTableWidget::currentCellChanged,
+            this, [this](int row, int, int, int) {
+        m_resolveButton->setEnabled(row >= 0);
+        m_dismissButton->setEnabled(row >= 0);
+    });
+    connect(m_resolveButton, &QPushButton::clicked, this, &AdminPage::onResolveClicked);
+    connect(m_dismissButton, &QPushButton::clicked, this, &AdminPage::onDismissClicked);
 
     m_tabWidget->addTab(reportWidget, "内容审核");
 }
@@ -476,8 +500,107 @@ void AdminPage::onUnbanClicked() {
     }
 }
 
-void AdminPage::onResolveClicked() {}
-void AdminPage::onDismissClicked() {}
+void AdminPage::onResolveClicked() {
+    int row = m_reportTable->currentRow();
+    if (row >= 0 && row < m_filteredReports.size()) {
+        qint64 reportId = m_filteredReports[row]->reportId;
+        QJsonObject payload;
+        payload["reportId"] = reportId;
+        TcpClient::instance().send(
+            Message(Protocol::MessageType::RESOLVE_REPORT_REQUEST, 0, payload),
+            [this](const Message& response) {
+                QJsonObject resp = response.payload();
+                if (resp["code"].toInt() == 0) {
+                    requestReports();
+                }
+            }
+        );
+    }
+}
+
+void AdminPage::onDismissClicked() {
+    int row = m_reportTable->currentRow();
+    if (row >= 0 && row < m_filteredReports.size()) {
+        qint64 reportId = m_filteredReports[row]->reportId;
+        QJsonObject payload;
+        payload["reportId"] = reportId;
+        TcpClient::instance().send(
+            Message(Protocol::MessageType::DISMISS_REPORT_REQUEST, 0, payload),
+            [this](const Message& response) {
+                QJsonObject resp = response.payload();
+                if (resp["code"].toInt() == 0) {
+                    requestReports();
+                }
+            }
+        );
+    }
+}
+
+void AdminPage::requestReports() {
+    TcpClient::instance().send(
+        Message(Protocol::MessageType::GET_REPORTS_REQUEST, 0, QJsonObject{}),
+        [this](const Message& response) {
+            QJsonObject resp = response.payload();
+            if (resp["code"].toInt() == 0) {
+                handleReportsResponse(resp["data"].toObject());
+            }
+        }
+    );
+}
+
+void AdminPage::handleReportsResponse(const QJsonObject& data) {
+    m_reports.clear();
+    m_filteredReports.clear();
+
+    QJsonArray reportsArray = data["reports"].toArray();
+    for (const auto& val : reportsArray) {
+        QJsonObject obj = val.toObject();
+        ContentReport report;
+        report.reportId = obj["reportId"].toInt();
+        report.targetId = obj["targetId"].toInt();
+        report.type = obj["targetType"].toString();
+        report.reporterName = obj["reporterName"].toString();
+        report.reason = obj["reason"].toString();
+        report.status = obj["status"].toString();
+        report.reportDate = obj["createdAt"].toString();
+        m_reports.append(report);
+    }
+
+    int pendingCount = data["pendingCount"].toInt();
+    if (m_stats.pendingReports != pendingCount) {
+        m_stats.pendingReports = pendingCount;
+        populateDashboard();
+    }
+
+    populateReports();
+}
+
+void AdminPage::populateReports() {
+    m_reportTable->blockSignals(true);
+    m_reportTable->setRowCount(0);
+    m_filteredReports.clear();
+
+    for (auto& r : m_reports) {
+        m_filteredReports.append(&r);
+        int row = m_reportTable->rowCount();
+        m_reportTable->insertRow(row);
+        m_reportTable->setItem(row, 0, new QTableWidgetItem(QString::number(r.reportId)));
+        m_reportTable->setItem(row, 1, new QTableWidgetItem(r.type));
+        m_reportTable->setItem(row, 2, new QTableWidgetItem(QString::number(r.targetId)));
+        m_reportTable->setItem(row, 3, new QTableWidgetItem(r.reporterName));
+        m_reportTable->setItem(row, 4, new QTableWidgetItem(r.reason));
+
+        auto* statusItem = new QTableWidgetItem(r.status);
+        if (r.status == "pending") statusItem->setForeground(Qt::blue);
+        else if (r.status == "resolved") statusItem->setForeground(Qt::darkGreen);
+        else if (r.status == "dismissed") statusItem->setForeground(Qt::gray);
+        m_reportTable->setItem(row, 5, statusItem);
+
+        m_reportTable->setItem(row, 6, new QTableWidgetItem(r.reportDate));
+    }
+
+    m_reportTable->blockSignals(false);
+}
 
 void AdminPage::onUserRoleFilterChanged() {
     requestUsers(m_userRoleFilter->currentText(), m_userStatusFilter->currentText());
