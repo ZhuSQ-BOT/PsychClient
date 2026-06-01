@@ -22,11 +22,15 @@ struct UserProfile {
     int assessmentCount = 0;
     int appointmentCount = 0;
     int postCount = 0;
-    int bookmarkCount = 0;
+    int replyCount = 0;      // API 返回字段名：replyCount
+    int messageCount = 0;    // API 返回字段名：messageCount
 };
 
 class ProfilePage : public QWidget {
     Q_OBJECT
+
+signals:
+    void logoutRequested();
 
 public:
     explicit ProfilePage(QWidget* parent = nullptr);
@@ -49,6 +53,7 @@ public:
     QTextEdit* bioEdit() const { return m_bioEdit; }
     QCheckBox* notifyCheckBox() const { return m_notifyCheckBox; }
     QPushButton* changePasswordButton() const { return m_changePasswordButton; }
+    QPushButton* logoutButton() const { return m_logoutButton; }
     QLineEdit* oldPasswordEdit() const { return m_oldPasswordEdit; }
     QLineEdit* newPasswordEdit() const { return m_newPasswordEdit; }
 
@@ -65,6 +70,7 @@ private slots:
     void onSaveClicked();
     void onCancelClicked();
     void onChangePasswordClicked();
+    void onLogoutClicked();
 
 private:
     void setupUi();
@@ -80,10 +86,12 @@ private:
     // Profile view (index 0)
     QLabel* m_usernameLabel;
     QLabel* m_roleLabel;
+    QLabel* m_joinDateLabel;
     QLabel* m_statsLabel;
     QLabel* m_bioDisplay;
     QPushButton* m_editButton;
     QPushButton* m_changePasswordButton;
+    QPushButton* m_logoutButton;
     QCheckBox* m_notifyCheckBox;
     QLineEdit* m_oldPasswordEdit;
     QLineEdit* m_newPasswordEdit;

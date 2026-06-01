@@ -158,8 +158,12 @@ void AuthManager::clearCredentials() {
     
     // 删除配置文件
     QString configPath = getConfigPath();
+    qDebug() << "[AuthManager] clearCredentials: path =" << configPath;
     if (QFile::exists(configPath)) {
-        QFile::remove(configPath);
+        bool ok = QFile::remove(configPath);
+        qDebug() << "[AuthManager] clearCredentials: QFile::remove returned" << ok << "exists after?" << QFile::exists(configPath);
+    } else {
+        qDebug() << "[AuthManager] clearCredentials: file does NOT exist at" << configPath;
     }
     
     // 清除TcpClient中的会话

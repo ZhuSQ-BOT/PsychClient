@@ -46,7 +46,8 @@ private:
     QWidget* m_appointmentPage;
     QWidget* m_resourcePage;
     QWidget* m_profilePage;
-    QWidget* m_adminPage;
+    QWidget* m_counselorPage;  // 咨询师工作台（counselor / admin 可见）
+    QWidget* m_adminPage;        // 管理后台（admin 可见）
 };
 
 #endif // MAIN_WINDOW_H

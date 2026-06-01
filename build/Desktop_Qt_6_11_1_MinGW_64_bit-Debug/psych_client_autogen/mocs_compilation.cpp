@@ -4,6 +4,7 @@
 #include "JCP2AIONHY/moc_appointment_page.cpp"
 #include "JCP2AIONHY/moc_assessment_page.cpp"
 #include "JCP2AIONHY/moc_chat_page.cpp"
+#include "JCP2AIONHY/moc_counselor_page.cpp"
 #include "JCP2AIONHY/moc_forum_page.cpp"
 #include "JCP2AIONHY/moc_history_page.cpp"
 #include "JCP2AIONHY/moc_login_window.cpp"

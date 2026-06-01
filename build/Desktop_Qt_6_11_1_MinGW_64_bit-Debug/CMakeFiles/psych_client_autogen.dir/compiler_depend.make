@@ -211,6 +211,7 @@ psych_client_autogen/timestamp: C:/APP/QT/6.11.1/mingw_64/include/QtCore/QByteAr
   C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QDateTimeEdit \
   C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QDialog \
   C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QHBoxLayout \
+  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QHeaderView \
   C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QLabel \
   C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QLineEdit \
   C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QListWidget \
@@ -241,6 +242,7 @@ psych_client_autogen/timestamp: C:/APP/QT/6.11.1/mingw_64/include/QtCore/QByteAr
   C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qdialogbuttonbox.h \
   C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qframe.h \
   C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qgridlayout.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qheaderview.h \
   C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qlabel.h \
   C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qlayout.h \
   C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qlayoutitem.h \
@@ -856,6 +858,7 @@ psych_client_autogen/timestamp: C:/APP/QT/6.11.1/mingw_64/include/QtCore/QByteAr
   C:/graduat_design/client/include/ui/appointment_page.h \
   C:/graduat_design/client/include/ui/assessment_page.h \
   C:/graduat_design/client/include/ui/chat_page.h \
+  C:/graduat_design/client/include/ui/counselor_page.h \
   C:/graduat_design/client/include/ui/forum_page.h \
   C:/graduat_design/client/include/ui/history_page.h \
   C:/graduat_design/client/include/ui/login_window.h \
@@ -871,6 +874,7 @@ psych_client_autogen/timestamp: C:/APP/QT/6.11.1/mingw_64/include/QtCore/QByteAr
   C:/graduat_design/client/src/ui/appointment_page.cpp \
   C:/graduat_design/client/src/ui/assessment_page.cpp \
   C:/graduat_design/client/src/ui/chat_page.cpp \
+  C:/graduat_design/client/src/ui/counselor_page.cpp \
   C:/graduat_design/client/src/ui/forum_page.cpp \
   C:/graduat_design/client/src/ui/history_page.cpp \
   C:/graduat_design/client/src/ui/login_window.cpp \
@@ -1100,9 +1104,9 @@ C:/APP/QT/Tools/CMake_64/share/cmake-3.30/Modules/Compiler/Cray-DetermineCompile
 
 C:/APP/QT/6.11.1/mingw_64/include/QtCore/qbindingstorage.h:
 
-C:/APP/QT/6.11.1/mingw_64/include/QtCore/qbytearrayalgorithms.h:
-
 C:/APP/QT/6.11.1/mingw_64/lib/cmake/Qt6Widgets/Qt6WidgetsConfig.cmake:
+
+C:/APP/QT/6.11.1/mingw_64/include/QtCore/qbytearrayalgorithms.h:
 
 C:/APP/QT/6.11.1/mingw_64/include/QtCore/qbytearraylist.h:
 
@@ -1229,6 +1233,8 @@ C:/APP/QT/6.11.1/mingw_64/lib/cmake/Qt6OpenGL/Qt6OpenGLAdditionalTargetInfo.cmak
 C:/APP/QT/6.11.1/mingw_64/include/QtCore/qjsonobject.h:
 
 C:/APP/QT/6.11.1/mingw_64/lib/cmake/Qt6Network/Qt6QTlsBackendOpenSSLPluginTargets-relwithdebinfo.cmake:
+
+C:/graduat_design/client/include/ui/counselor_page.h:
 
 C:/APP/QT/Tools/CMake_64/share/cmake-3.30/Modules/Platform/Windows-Determine-CXX.cmake:
 
@@ -1407,6 +1413,8 @@ C:/APP/QT/6.11.1/mingw_64/include/QtCore/qsysinfo.h:
 C:/graduat_design/client/src/ui/assessment_page.cpp:
 
 C:/APP/QT/6.11.1/mingw_64/include/QtCore/qsystemdetection.h:
+
+C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qheaderview.h:
 
 C:/APP/QT/6.11.1/mingw_64/lib/cmake/Qt6CoreTools/Qt6CoreToolsAdditionalTargetInfo.cmake:
 
@@ -1632,9 +1640,9 @@ C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/
 
 C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/functexcept.h:
 
-C:/APP/QT/6.11.1/mingw_64/include/QtNetwork/qtcpsocket.h:
-
 C:/APP/QT/6.11.1/mingw_64/lib/cmake/Qt6Widgets/Qt6WidgetsAdditionalTargetInfo.cmake:
+
+C:/APP/QT/6.11.1/mingw_64/include/QtNetwork/qtcpsocket.h:
 
 C:/APP/QT/6.11.1/mingw_64/lib/cmake/Qt6GuiTools/Qt6GuiToolsTargets-relwithdebinfo.cmake:
 
@@ -1649,6 +1657,8 @@ C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QComboBox:
 C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/cxxabi_init_exception.h:
 
 C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QDialog:
+
+C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QHeaderView:
 
 C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QLineEdit:
 
@@ -2627,6 +2637,8 @@ C:/graduat_design/client/src/ui/admin_page.cpp:
 C:/graduat_design/client/src/ui/appointment_page.cpp:
 
 C:/graduat_design/client/src/ui/chat_page.cpp:
+
+C:/graduat_design/client/src/ui/counselor_page.cpp:
 
 C:/graduat_design/client/src/ui/forum_page.cpp:
 

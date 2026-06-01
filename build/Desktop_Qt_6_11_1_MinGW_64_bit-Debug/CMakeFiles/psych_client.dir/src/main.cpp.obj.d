@@ -456,4 +456,5 @@ CMakeFiles/psych_client.dir/src/main.cpp.obj: \
  C:/APP/QT/6.11.1/mingw_64/include/QtCore/QByteArray \
  C:/APP/QT/6.11.1/mingw_64/include/QtCore/QDataStream \
  C:/graduat_design/client/include/protocol.h \
- C:/graduat_design/client/include/app_config.h
+ C:/graduat_design/client/include/app_config.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtCore/QEventLoop

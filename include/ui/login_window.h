@@ -48,6 +48,7 @@ private:
     QLineEdit* m_loginPasswordEdit;
     QPushButton* m_loginBtn;
     QPushButton* m_switchToRegisterBtn;
+    QPushButton* m_quitBtn;
 
     // Register
     QLineEdit* m_regUsernameEdit;

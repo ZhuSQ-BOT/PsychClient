@@ -16,6 +16,8 @@ file(REMOVE_RECURSE
   "CMakeFiles/psych_client.dir/src/ui/assessment_page.cpp.obj.d"
   "CMakeFiles/psych_client.dir/src/ui/chat_page.cpp.obj"
   "CMakeFiles/psych_client.dir/src/ui/chat_page.cpp.obj.d"
+  "CMakeFiles/psych_client.dir/src/ui/counselor_page.cpp.obj"
+  "CMakeFiles/psych_client.dir/src/ui/counselor_page.cpp.obj.d"
   "CMakeFiles/psych_client.dir/src/ui/forum_page.cpp.obj"
   "CMakeFiles/psych_client.dir/src/ui/forum_page.cpp.obj.d"
   "CMakeFiles/psych_client.dir/src/ui/history_page.cpp.obj"

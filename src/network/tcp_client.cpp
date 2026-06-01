@@ -32,6 +32,17 @@ TcpClient::~TcpClient() {
 void TcpClient::connectToServer(const QString& host, int port) {
     m_host = host;
     m_port = port;
+
+    // 避免在 ConnectingState 或 ConnectedState 时重复调用 connectToHost
+    QAbstractSocket::SocketState state = m_socket->state();
+    if (state == QAbstractSocket::ConnectedState) {
+        emit connected();  // 已经连接，直接通知
+        return;
+    }
+    if (state == QAbstractSocket::ConnectingState) {
+        return;  // 正在连接中，忽略重复请求
+    }
+
     m_socket->connectToHost(host, port);
 }
 
@@ -134,7 +145,11 @@ void TcpClient::sendHeartbeat() {
 }
 
 void TcpClient::tryReconnect() {
-    if (!isConnected() && !m_host.isEmpty()) {
+    QAbstractSocket::SocketState state = m_socket->state();
+    if (state == QAbstractSocket::ConnectedState || state == QAbstractSocket::ConnectingState) {
+        return;  // 已经连接或正在连接，不需要重连
+    }
+    if (!m_host.isEmpty()) {
         m_socket->connectToHost(m_host, m_port);
     }
 }

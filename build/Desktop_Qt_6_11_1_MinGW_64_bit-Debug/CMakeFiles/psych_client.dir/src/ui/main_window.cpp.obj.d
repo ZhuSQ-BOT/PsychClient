@@ -474,7 +474,12 @@ CMakeFiles/psych_client.dir/src/ui/main_window.cpp.obj: \
  C:/graduat_design/client/include/ui/profile_page.h \
  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QCheckBox \
  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qcheckbox.h \
- C:/graduat_design/client/include/ui/admin_page.h \
+ C:/graduat_design/client/include/ui/counselor_page.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QHeaderView \
+ C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qheaderview.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtCore/QJsonObject \
+ C:/APP/QT/6.11.1/mingw_64/include/QtCore/qjsonobject.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtCore/QDateTime \
  C:/graduat_design/client/include/network/tcp_client.h \
  C:/APP/QT/6.11.1/mingw_64/include/QtCore/QObject \
  C:/APP/QT/6.11.1/mingw_64/include/QtNetwork/QTcpSocket \
@@ -492,12 +497,12 @@ CMakeFiles/psych_client.dir/src/ui/main_window.cpp.obj: \
  C:/APP/QT/6.11.1/mingw_64/include/QtCore/qdeadlinetimer.h \
  C:/APP/QT/6.11.1/mingw_64/include/QtCore/QHash \
  C:/graduat_design/client/include/message.h \
- C:/APP/QT/6.11.1/mingw_64/include/QtCore/QJsonObject \
- C:/APP/QT/6.11.1/mingw_64/include/QtCore/qjsonobject.h \
  C:/APP/QT/6.11.1/mingw_64/include/QtCore/QJsonDocument \
  C:/APP/QT/6.11.1/mingw_64/include/QtCore/QByteArray \
  C:/APP/QT/6.11.1/mingw_64/include/QtCore/QDataStream \
  C:/graduat_design/client/include/protocol.h \
  C:/APP/QT/6.11.1/mingw_64/include/QtCore/QString \
+ C:/graduat_design/client/include/ui/admin_page.h \
+ C:/graduat_design/client/include/utils/auth_manager.h \
  C:/graduat_design/client/include/utils/style_helper.h \
  C:/graduat_design/client/include/protocol.h

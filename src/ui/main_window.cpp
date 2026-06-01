@@ -7,8 +7,10 @@
 #include "ui/appointment_page.h"
 #include "ui/resource_page.h"
 #include "ui/profile_page.h"
+#include "ui/counselor_page.h"
 #include "ui/admin_page.h"
 #include "network/tcp_client.h"
+#include "utils/auth_manager.h"
 #include "utils/style_helper.h"
 #include "protocol.h"
 #include <QHBoxLayout>
@@ -21,7 +23,7 @@
 
 MainWindow::MainWindow(QWidget* parent) : QMainWindow(parent) {
     setWindowTitle("心灵港湾 - 心理辅助诊疗与社区系统");
-    resize(1100, 700);
+    resize(1400, 900);
     setupUi();
 
     auto& tcp = TcpClient::instance();
@@ -146,18 +148,25 @@ void MainWindow::setupSidebar() {
 
     layout->addSpacing(20);
 
-    // Navigation buttons
-    QStringList navItems = {
-        "📊 心理测评",
-        "📜 测评历史",
-        "💬 即时通信",
-        "🌐 社区论坛",
-        "📅 预约咨询",
-        "📚 资源中心",
-        "👤 个人中心"
-    };
-
+    // Navigation buttons（按角色动态生成）
     QString role = TcpClient::instance().currentRole();
+
+    QStringList navItems;
+    // 所有角色都有的基础功能
+    navItems << "📊 心理测评"
+               << "📜 测评历史"
+               << "💬 即时通信"
+               << "🌐 社区论坛"
+               << "📅 预约咨询"
+               << "📚 资源中心"
+               << "👤 个人中心";
+
+    // 咨询师专属
+    if (role == "counselor" || role == "admin") {
+        navItems << "📋 咨询师工作台";
+    }
+
+    // 管理员专属
     if (role == "admin") {
         navItems << "⚙️ 管理后台";
     }
@@ -221,26 +230,32 @@ void MainWindow::setupSidebar() {
 }
 
 void MainWindow::setupPages() {
-    m_assessmentPage = new AssessmentPage();
-    m_historyPage = new HistoryPage();
-    m_chatPage = new ChatPage();
-    m_forumPage = new ForumPage();
+    // 始终创建所有页面，索引固定：
+    // 0:测评 1:历史 2:聊天 3:论坛 4:预约 5:资源 6:个人 7:咨询师 8:管理
+    m_assessmentPage  = new AssessmentPage();
+    m_historyPage     = new HistoryPage();
+    m_chatPage        = new ChatPage();
+    m_forumPage       = new ForumPage();
     m_appointmentPage = new AppointmentPage();
-    m_resourcePage = new ResourcePage();
-    m_profilePage = new ProfilePage();
+    m_resourcePage    = new ResourcePage();
+    m_profilePage      = new ProfilePage();
+    m_counselorPage  = new CounselorPage();   // 始终创建
+    m_adminPage        = new AdminPage();         // 始终创建
 
-    m_contentStack->addWidget(m_assessmentPage);
-    m_contentStack->addWidget(m_historyPage);
-    m_contentStack->addWidget(m_chatPage);
-    m_contentStack->addWidget(m_forumPage);
-    m_contentStack->addWidget(m_appointmentPage);
-    m_contentStack->addWidget(m_resourcePage);
-    m_contentStack->addWidget(m_profilePage);
+    m_contentStack->addWidget(m_assessmentPage);   // 0
+    m_contentStack->addWidget(m_historyPage);      // 1
+    m_contentStack->addWidget(m_chatPage);        // 2
+    m_contentStack->addWidget(m_forumPage);       // 3
+    m_contentStack->addWidget(m_appointmentPage);  // 4
+    m_contentStack->addWidget(m_resourcePage);     // 5
+    m_contentStack->addWidget(m_profilePage);      // 6
+    m_contentStack->addWidget(m_counselorPage);  // 7
+    m_contentStack->addWidget(m_adminPage);        // 8
 
-    if (TcpClient::instance().currentRole() == "admin") {
-        m_adminPage = new AdminPage();
-        m_contentStack->addWidget(m_adminPage);
-    }
+    // Connect ProfilePage logout signal
+    connect(static_cast<ProfilePage*>(m_profilePage),
+            &ProfilePage::logoutRequested,
+            this, &MainWindow::onLogout);
 }
 
 void MainWindow::switchPage(int index) {
@@ -314,6 +329,15 @@ void MainWindow::switchPage(int index) {
             }
             break;
         case 7:
+            if (m_counselorPage) {
+                try {
+                    static_cast<CounselorPage*>(m_counselorPage)->loadData();
+                } catch (...) {
+                    qWarning() << "[MainWindow] CounselorPage::loadData() failed";
+                }
+            }
+            break;
+        case 8:
             if (m_adminPage) {
                 try {
                     static_cast<AdminPage*>(m_adminPage)->loadData();
@@ -348,8 +372,8 @@ void MainWindow::onLogout() {
 
     if (ret == QMessageBox::Yes) {
         TcpClient::instance().disconnectFromServer();
-        TcpClient::instance().setCurrentUserId(-1);
-        TcpClient::instance().setCurrentToken("");
+        
+        AuthManager::instance().clearCredentials();
 
         this->close();
         this->deleteLater();

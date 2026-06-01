@@ -492,6 +492,16 @@ CMakeFiles/psych_client.dir/psych_client_autogen/mocs_compilation.cpp.obj: \
  C:\graduat_design\client\build\Desktop_Qt_6_11_1_MinGW_64_bit-Debug\psych_client_autogen\JCP2AIONHY/moc_chat_page.cpp \
  C:/graduat_design/client/include/ui/chat_page.h \
  C:/APP/QT/6.11.1/mingw_64/include/QtCore/QMap \
+ C:\graduat_design\client\build\Desktop_Qt_6_11_1_MinGW_64_bit-Debug\psych_client_autogen\JCP2AIONHY/moc_counselor_page.cpp \
+ C:/graduat_design/client/include/ui/counselor_page.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QHeaderView \
+ C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qheaderview.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QMessageBox \
+ C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qmessagebox.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qdialog.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qdialogbuttonbox.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtCore/QDateTime \
+ C:/graduat_design/client/include/network/tcp_client.h \
  C:\graduat_design\client\build\Desktop_Qt_6_11_1_MinGW_64_bit-Debug\psych_client_autogen\JCP2AIONHY/moc_forum_page.cpp \
  C:/graduat_design/client/include/ui/forum_page.h \
  C:\graduat_design\client\build\Desktop_Qt_6_11_1_MinGW_64_bit-Debug\psych_client_autogen\JCP2AIONHY/moc_history_page.cpp \
@@ -499,10 +509,6 @@ CMakeFiles/psych_client.dir/psych_client_autogen/mocs_compilation.cpp.obj: \
  C:/APP/QT/6.11.1/mingw_64/include/QtGui/QColor \
  C:\graduat_design\client\build\Desktop_Qt_6_11_1_MinGW_64_bit-Debug\psych_client_autogen\JCP2AIONHY/moc_login_window.cpp \
  C:/graduat_design/client/include/ui/login_window.h \
- C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QMessageBox \
- C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qmessagebox.h \
- C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qdialog.h \
- C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qdialogbuttonbox.h \
  C:\graduat_design\client\build\Desktop_Qt_6_11_1_MinGW_64_bit-Debug\psych_client_autogen\JCP2AIONHY/moc_main_window.cpp \
  C:/graduat_design/client/include/ui/main_window.h \
  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QMainWindow \
@@ -519,5 +525,4 @@ CMakeFiles/psych_client.dir/psych_client_autogen/mocs_compilation.cpp.obj: \
  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QSpinBox \
  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qspinbox.h \
  C:\graduat_design\client\build\Desktop_Qt_6_11_1_MinGW_64_bit-Debug\psych_client_autogen\KLZYWGTNTX/moc_auth_manager.cpp \
- C:/graduat_design/client/include/utils/auth_manager.h \
- C:/APP/QT/6.11.1/mingw_64/include/QtCore/QDateTime
+ C:/graduat_design/client/include/utils/auth_manager.h

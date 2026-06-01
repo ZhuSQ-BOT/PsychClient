@@ -211,6 +211,7 @@ psych_client_autogen/timestamp: C:/APP/QT/6.11.1/mingw_64/include/QtCore/QByteAr
   C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QDateTimeEdit \
   C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QDialog \
   C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QHBoxLayout \
+  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QHeaderView \
   C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QLabel \
   C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QLineEdit \
   C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QListWidget \
@@ -241,6 +242,7 @@ psych_client_autogen/timestamp: C:/APP/QT/6.11.1/mingw_64/include/QtCore/QByteAr
   C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qdialogbuttonbox.h \
   C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qframe.h \
   C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qgridlayout.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qheaderview.h \
   C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qlabel.h \
   C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qlayout.h \
   C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qlayoutitem.h \
@@ -856,6 +858,7 @@ psych_client_autogen/timestamp: C:/APP/QT/6.11.1/mingw_64/include/QtCore/QByteAr
   C:/graduat_design/client/include/ui/appointment_page.h \
   C:/graduat_design/client/include/ui/assessment_page.h \
   C:/graduat_design/client/include/ui/chat_page.h \
+  C:/graduat_design/client/include/ui/counselor_page.h \
   C:/graduat_design/client/include/ui/forum_page.h \
   C:/graduat_design/client/include/ui/history_page.h \
   C:/graduat_design/client/include/ui/login_window.h \
@@ -871,6 +874,7 @@ psych_client_autogen/timestamp: C:/APP/QT/6.11.1/mingw_64/include/QtCore/QByteAr
   C:/graduat_design/client/src/ui/appointment_page.cpp \
   C:/graduat_design/client/src/ui/assessment_page.cpp \
   C:/graduat_design/client/src/ui/chat_page.cpp \
+  C:/graduat_design/client/src/ui/counselor_page.cpp \
   C:/graduat_design/client/src/ui/forum_page.cpp \
   C:/graduat_design/client/src/ui/history_page.cpp \
   C:/graduat_design/client/src/ui/login_window.cpp \
@@ -1095,6 +1099,7 @@ CMakeFiles/psych_client.dir/psych_client_autogen/mocs_compilation.cpp.obj: psych
   C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QDateTimeEdit \
   C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QDialog \
   C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QHBoxLayout \
+  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QHeaderView \
   C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QLabel \
   C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QLineEdit \
   C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QListWidget \
@@ -1125,6 +1130,7 @@ CMakeFiles/psych_client.dir/psych_client_autogen/mocs_compilation.cpp.obj: psych
   C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qdialogbuttonbox.h \
   C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qframe.h \
   C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qgridlayout.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qheaderview.h \
   C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qlabel.h \
   C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qlayout.h \
   C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qlayoutitem.h \
@@ -1382,6 +1388,7 @@ CMakeFiles/psych_client.dir/psych_client_autogen/mocs_compilation.cpp.obj: psych
   C:/graduat_design/client/include/ui/appointment_page.h \
   C:/graduat_design/client/include/ui/assessment_page.h \
   C:/graduat_design/client/include/ui/chat_page.h \
+  C:/graduat_design/client/include/ui/counselor_page.h \
   C:/graduat_design/client/include/ui/forum_page.h \
   C:/graduat_design/client/include/ui/history_page.h \
   C:/graduat_design/client/include/ui/login_window.h \
@@ -1395,6 +1402,7 @@ CMakeFiles/psych_client.dir/psych_client_autogen/mocs_compilation.cpp.obj: psych
   psych_client_autogen/JCP2AIONHY/moc_appointment_page.cpp \
   psych_client_autogen/JCP2AIONHY/moc_assessment_page.cpp \
   psych_client_autogen/JCP2AIONHY/moc_chat_page.cpp \
+  psych_client_autogen/JCP2AIONHY/moc_counselor_page.cpp \
   psych_client_autogen/JCP2AIONHY/moc_forum_page.cpp \
   psych_client_autogen/JCP2AIONHY/moc_history_page.cpp \
   psych_client_autogen/JCP2AIONHY/moc_login_window.cpp \
@@ -1408,6 +1416,7 @@ CMakeFiles/psych_client.dir/src/main.cpp.obj: C:/graduat_design/client/src/main.
   C:/APP/QT/6.11.1/mingw_64/include/QtCore/QByteArray \
   C:/APP/QT/6.11.1/mingw_64/include/QtCore/QDataStream \
   C:/APP/QT/6.11.1/mingw_64/include/QtCore/QDateTime \
+  C:/APP/QT/6.11.1/mingw_64/include/QtCore/QEventLoop \
   C:/APP/QT/6.11.1/mingw_64/include/QtCore/QHash \
   C:/APP/QT/6.11.1/mingw_64/include/QtCore/QJsonDocument \
   C:/APP/QT/6.11.1/mingw_64/include/QtCore/QJsonObject \
@@ -4161,6 +4170,484 @@ CMakeFiles/psych_client.dir/src/ui/chat_page.cpp.obj: C:/graduat_design/client/s
   C:/graduat_design/client/include/protocol.h \
   C:/graduat_design/client/include/ui/chat_page.h
 
+CMakeFiles/psych_client.dir/src/ui/counselor_page.cpp.obj: C:/graduat_design/client/src/ui/counselor_page.cpp \
+  C:/APP/QT/6.11.1/mingw_64/include/QtCore/QByteArray \
+  C:/APP/QT/6.11.1/mingw_64/include/QtCore/QDataStream \
+  C:/APP/QT/6.11.1/mingw_64/include/QtCore/QDateTime \
+  C:/APP/QT/6.11.1/mingw_64/include/QtCore/QHash \
+  C:/APP/QT/6.11.1/mingw_64/include/QtCore/QJsonArray \
+  C:/APP/QT/6.11.1/mingw_64/include/QtCore/QJsonDocument \
+  C:/APP/QT/6.11.1/mingw_64/include/QtCore/QJsonObject \
+  C:/APP/QT/6.11.1/mingw_64/include/QtCore/QObject \
+  C:/APP/QT/6.11.1/mingw_64/include/QtCore/QString \
+  C:/APP/QT/6.11.1/mingw_64/include/QtCore/QTimer \
+  C:/APP/QT/6.11.1/mingw_64/include/QtCore/q17memory.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtCore/q20bit.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtCore/q20functional.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtCore/q20iterator.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtCore/q20memory.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtCore/q20type_traits.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtCore/q20utility.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtCore/q23type_traits.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtCore/q23utility.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtCore/qabstracteventdispatcher.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtCore/qabstractitemmodel.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtCore/qalgorithms.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtCore/qalloc.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtCore/qanystringview.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtCore/qarraydata.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtCore/qarraydataops.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtCore/qarraydatapointer.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtCore/qassert.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtCore/qatomic.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtCore/qatomic_cxx11.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtCore/qbasicatomic.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtCore/qbasictimer.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtCore/qbindingstorage.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtCore/qbytearray.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtCore/qbytearrayalgorithms.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtCore/qbytearraylist.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtCore/qbytearrayview.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtCore/qcalendar.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtCore/qcborcommon.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtCore/qcborvalue.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtCore/qchar.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtCore/qcheckedint_impl.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtCore/qcompare.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtCore/qcompare_impl.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtCore/qcomparehelpers.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtCore/qcompilerdetection.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtCore/qconfig.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtCore/qconstructormacros.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtCore/qcontainerfwd.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtCore/qcontainerinfo.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtCore/qcontainertools_impl.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtCore/qcontiguouscache.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtCore/qdarwinhelpers.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtCore/qdatastream.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtCore/qdatetime.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtCore/qdeadlinetimer.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtCore/qdebug.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtCore/qendian.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtCore/qeventloop.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtCore/qexceptionhandling.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtCore/qflags.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtCore/qfloat16.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtCore/qforeach.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtCore/qfunctionaltools_impl.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtCore/qfunctionpointer.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtCore/qgenericatomic.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtCore/qglobal.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtCore/qglobalstatic.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtCore/qhash.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtCore/qhashfunctions.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtCore/qiodevice.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtCore/qiodevicebase.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtCore/qitemselectionmodel.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtCore/qiterable.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtCore/qiterator.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtCore/qjsonarray.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtCore/qjsondocument.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtCore/qjsonobject.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtCore/qjsonparseerror.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtCore/qjsonvalue.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtCore/qlatin1stringview.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtCore/qline.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtCore/qlist.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtCore/qlocale.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtCore/qlogging.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtCore/qmalloc.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtCore/qmap.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtCore/qmargins.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtCore/qmath.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtCore/qmetacontainer.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtCore/qmetatype.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtCore/qminmax.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtCore/qnamespace.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtCore/qnumeric.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtCore/qobject.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtCore/qobject_impl.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtCore/qobjectdefs.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtCore/qobjectdefs_impl.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtCore/qoverload.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtCore/qpair.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtCore/qpoint.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtCore/qprocessordetection.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtCore/qrect.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtCore/qrefcount.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtCore/qregularexpression.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtCore/qscopedpointer.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtCore/qscopeguard.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtCore/qset.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtCore/qshareddata.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtCore/qshareddata_impl.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtCore/qsharedpointer.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtCore/qsharedpointer_impl.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtCore/qsize.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtCore/qspan.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtCore/qstdlibdetection.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtCore/qstring.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtCore/qstringalgorithms.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtCore/qstringbuilder.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtCore/qstringconverter.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtCore/qstringconverter_base.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtCore/qstringfwd.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtCore/qstringlist.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtCore/qstringmatcher.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtCore/qstringtokenizer.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtCore/qstringview.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtCore/qswap.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtCore/qsysinfo.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtCore/qsystemdetection.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtCore/qtaggedpointer.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtCore/qtclasshelpermacros.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtCore/qtconfiginclude.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtCore/qtconfigmacros.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtCore/qtcore-config.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtCore/qtcoreexports.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtCore/qtcoreglobal.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtCore/qtdeprecationdefinitions.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtCore/qtdeprecationmarkers.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtCore/qtenvironmentvariables.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtCore/qtextstream.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtCore/qtformat_impl.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtCore/qtimer.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtCore/qtmetamacros.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtCore/qtnoop.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtCore/qtpreprocessorsupport.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtCore/qtresource.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtCore/qttranslation.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtCore/qttypetraits.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtCore/qtversion.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtCore/qtversionchecks.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtCore/qtypeinfo.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtCore/qtypes.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtCore/qurl.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtCore/qutf8stringview.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtCore/quuid.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtCore/qvariant.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtCore/qvarlengtharray.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtCore/qversiontagging.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtCore/qxptype_traits.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtCore/qyieldcpu.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtGui/qaction.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtGui/qbitmap.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtGui/qbrush.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtGui/qcolor.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtGui/qcursor.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtGui/qfont.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtGui/qfontinfo.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtGui/qfontmetrics.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtGui/qfontvariableaxis.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtGui/qicon.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtGui/qimage.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtGui/qkeysequence.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtGui/qpaintdevice.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtGui/qpalette.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtGui/qpen.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtGui/qpicture.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtGui/qpixelformat.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtGui/qpixmap.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtGui/qpolygon.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtGui/qregion.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtGui/qrgb.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtGui/qrgba64.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtGui/qtextcursor.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtGui/qtextdocument.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtGui/qtextformat.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtGui/qtextoption.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtGui/qtgui-config.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtGui/qtguiexports.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtGui/qtguiglobal.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtGui/qtransform.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtGui/qvalidator.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtGui/qwindowdefs.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtGui/qwindowdefs_win.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtNetwork/QTcpSocket \
+  C:/APP/QT/6.11.1/mingw_64/include/QtNetwork/qabstractsocket.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtNetwork/qhostaddress.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtNetwork/qtcpsocket.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtNetwork/qtnetwork-config.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtNetwork/qtnetworkexports.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtNetwork/qtnetworkglobal.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QComboBox \
+  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QFormLayout \
+  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QGroupBox \
+  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QHBoxLayout \
+  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QHeaderView \
+  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QLabel \
+  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QLayout \
+  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QLineEdit \
+  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QMessageBox \
+  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QPushButton \
+  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QTabWidget \
+  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QTableWidget \
+  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QTextEdit \
+  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QVBoxLayout \
+  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QWidget \
+  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qabstractbutton.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qabstractitemdelegate.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qabstractitemview.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qabstractscrollarea.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qabstractslider.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qabstractspinbox.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qboxlayout.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qcombobox.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qdialog.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qdialogbuttonbox.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qformlayout.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qframe.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qgridlayout.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qgroupbox.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qheaderview.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qlabel.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qlayout.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qlayoutitem.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qlineedit.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qmessagebox.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qpushbutton.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qrubberband.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qsizepolicy.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qslider.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qstyle.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qstyleoption.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qtabbar.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qtableview.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qtablewidget.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qtabwidget.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qtextedit.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qtwidgets-config.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qtwidgetsexports.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qtwidgetsglobal.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qwidget.h \
+  C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/algorithm \
+  C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/array \
+  C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/atomic \
+  C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/backward/auto_ptr.h \
+  C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/backward/binders.h \
+  C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bit \
+  C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/algorithmfwd.h \
+  C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/align.h \
+  C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/alloc_traits.h \
+  C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/allocated_ptr.h \
+  C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/allocator.h \
+  C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/atomic_base.h \
+  C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/atomic_lockfree_defines.h \
+  C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/basic_string.h \
+  C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/basic_string.tcc \
+  C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/char_traits.h \
+  C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/charconv.h \
+  C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/chrono.h \
+  C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/concept_check.h \
+  C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/cpp_type_traits.h \
+  C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/cxxabi_forced.h \
+  C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/cxxabi_init_exception.h \
+  C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/enable_special_members.h \
+  C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/erase_if.h \
+  C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/exception.h \
+  C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/exception_defines.h \
+  C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/exception_ptr.h \
+  C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/functexcept.h \
+  C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/functional_hash.h \
+  C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/hash_bytes.h \
+  C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/hashtable.h \
+  C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/hashtable_policy.h \
+  C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/invoke.h \
+  C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/ios_base.h \
+  C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/list.tcc \
+  C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/locale_classes.h \
+  C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/locale_classes.tcc \
+  C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/localefwd.h \
+  C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/memory_resource.h \
+  C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/memoryfwd.h \
+  C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/move.h \
+  C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/nested_exception.h \
+  C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/new_allocator.h \
+  C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/node_handle.h \
+  C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/ostream_insert.h \
+  C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/parse_numbers.h \
+  C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/postypes.h \
+  C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/predefined_ops.h \
+  C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/ptr_traits.h \
+  C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/range_access.h \
+  C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/refwrap.h \
+  C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/requires_hosted.h \
+  C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/shared_ptr.h \
+  C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/shared_ptr_atomic.h \
+  C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/shared_ptr_base.h \
+  C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/specfun.h \
+  C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/std_abs.h \
+  C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/std_function.h \
+  C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/stl_algo.h \
+  C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/stl_algobase.h \
+  C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/stl_bvector.h \
+  C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/stl_construct.h \
+  C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/stl_function.h \
+  C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/stl_heap.h \
+  C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/stl_iterator.h \
+  C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/stl_iterator_base_funcs.h \
+  C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/stl_iterator_base_types.h \
+  C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/stl_list.h \
+  C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/stl_map.h \
+  C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/stl_multimap.h \
+  C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/stl_multiset.h \
+  C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/stl_numeric.h \
+  C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/stl_pair.h \
+  C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/stl_raw_storage_iter.h \
+  C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/stl_relops.h \
+  C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/stl_set.h \
+  C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/stl_tempbuf.h \
+  C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/stl_tree.h \
+  C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/stl_uninitialized.h \
+  C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/stl_vector.h \
+  C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/stream_iterator.h \
+  C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/streambuf.tcc \
+  C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/streambuf_iterator.h \
+  C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/string_view.tcc \
+  C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/stringfwd.h \
+  C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/uniform_int_dist.h \
+  C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/unique_ptr.h \
+  C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/unordered_map.h \
+  C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/unordered_set.h \
+  C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/uses_allocator.h \
+  C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/uses_allocator_args.h \
+  C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/utility.h \
+  C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/vector.tcc \
+  C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/cassert \
+  C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/cctype \
+  C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/cerrno \
+  C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/chrono \
+  C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/climits \
+  C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/clocale \
+  C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/cmath \
+  C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/compare \
+  C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/cstddef \
+  C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/cstdint \
+  C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/cstdio \
+  C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/cstdlib \
+  C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/cstring \
+  C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/ctime \
+  C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/cwchar \
+  C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/debug/assertions.h \
+  C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/debug/debug.h \
+  C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/exception \
+  C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/ext/aligned_buffer.h \
+  C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/ext/alloc_traits.h \
+  C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/ext/atomicity.h \
+  C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/ext/concurrence.h \
+  C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/ext/numeric_traits.h \
+  C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/ext/string_conversions.h \
+  C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/ext/type_traits.h \
+  C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/functional \
+  C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/initializer_list \
+  C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/iosfwd \
+  C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/iterator \
+  C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/limits \
+  C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/list \
+  C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/map \
+  C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/memory \
+  C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/new \
+  C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/numeric \
+  C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/optional \
+  C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/pstl/execution_defs.h \
+  C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/pstl/glue_algorithm_defs.h \
+  C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/pstl/glue_memory_defs.h \
+  C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/pstl/glue_numeric_defs.h \
+  C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/pstl/pstl_config.h \
+  C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/ratio \
+  C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/set \
+  C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/stdexcept \
+  C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/stdlib.h \
+  C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/streambuf \
+  C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/string \
+  C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/string_view \
+  C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/system_error \
+  C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/tr1/bessel_function.tcc \
+  C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/tr1/beta_function.tcc \
+  C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/tr1/ell_integral.tcc \
+  C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/tr1/exp_integral.tcc \
+  C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/tr1/gamma.tcc \
+  C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/tr1/hypergeometric.tcc \
+  C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/tr1/legendre_function.tcc \
+  C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/tr1/modified_bessel_func.tcc \
+  C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/tr1/poly_hermite.tcc \
+  C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/tr1/poly_laguerre.tcc \
+  C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/tr1/riemann_zeta.tcc \
+  C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/tr1/special_function_util.h \
+  C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/tuple \
+  C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/type_traits \
+  C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/typeinfo \
+  C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/unordered_map \
+  C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/unordered_set \
+  C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/utility \
+  C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/variant \
+  C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/vector \
+  C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/version \
+  C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/x86_64-w64-mingw32/bits/atomic_word.h \
+  C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/x86_64-w64-mingw32/bits/c++allocator.h \
+  C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/x86_64-w64-mingw32/bits/c++config.h \
+  C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/x86_64-w64-mingw32/bits/c++locale.h \
+  C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/x86_64-w64-mingw32/bits/cpu_defines.h \
+  C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/x86_64-w64-mingw32/bits/error_constants.h \
+  C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/x86_64-w64-mingw32/bits/gthr-default.h \
+  C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/x86_64-w64-mingw32/bits/gthr.h \
+  C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/x86_64-w64-mingw32/bits/os_defines.h \
+  C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/limits.h \
+  C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/mm_malloc.h \
+  C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/stdarg.h \
+  C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/stdbool.h \
+  C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/stddef.h \
+  C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/stdint.h \
+  C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/syslimits.h \
+  C:/APP/QT/Tools/mingw1310_64/x86_64-w64-mingw32/include/_mingw.h \
+  C:/APP/QT/Tools/mingw1310_64/x86_64-w64-mingw32/include/_mingw_mac.h \
+  C:/APP/QT/Tools/mingw1310_64/x86_64-w64-mingw32/include/_mingw_off_t.h \
+  C:/APP/QT/Tools/mingw1310_64/x86_64-w64-mingw32/include/_mingw_secapi.h \
+  C:/APP/QT/Tools/mingw1310_64/x86_64-w64-mingw32/include/_mingw_stat64.h \
+  C:/APP/QT/Tools/mingw1310_64/x86_64-w64-mingw32/include/_mingw_stdarg.h \
+  C:/APP/QT/Tools/mingw1310_64/x86_64-w64-mingw32/include/_timeval.h \
+  C:/APP/QT/Tools/mingw1310_64/x86_64-w64-mingw32/include/assert.h \
+  C:/APP/QT/Tools/mingw1310_64/x86_64-w64-mingw32/include/corecrt.h \
+  C:/APP/QT/Tools/mingw1310_64/x86_64-w64-mingw32/include/corecrt_startup.h \
+  C:/APP/QT/Tools/mingw1310_64/x86_64-w64-mingw32/include/corecrt_stdio_config.h \
+  C:/APP/QT/Tools/mingw1310_64/x86_64-w64-mingw32/include/corecrt_wstdlib.h \
+  C:/APP/QT/Tools/mingw1310_64/x86_64-w64-mingw32/include/crtdefs.h \
+  C:/APP/QT/Tools/mingw1310_64/x86_64-w64-mingw32/include/ctype.h \
+  C:/APP/QT/Tools/mingw1310_64/x86_64-w64-mingw32/include/errno.h \
+  C:/APP/QT/Tools/mingw1310_64/x86_64-w64-mingw32/include/limits.h \
+  C:/APP/QT/Tools/mingw1310_64/x86_64-w64-mingw32/include/locale.h \
+  C:/APP/QT/Tools/mingw1310_64/x86_64-w64-mingw32/include/malloc.h \
+  C:/APP/QT/Tools/mingw1310_64/x86_64-w64-mingw32/include/math.h \
+  C:/APP/QT/Tools/mingw1310_64/x86_64-w64-mingw32/include/process.h \
+  C:/APP/QT/Tools/mingw1310_64/x86_64-w64-mingw32/include/pthread.h \
+  C:/APP/QT/Tools/mingw1310_64/x86_64-w64-mingw32/include/pthread_compat.h \
+  C:/APP/QT/Tools/mingw1310_64/x86_64-w64-mingw32/include/pthread_signal.h \
+  C:/APP/QT/Tools/mingw1310_64/x86_64-w64-mingw32/include/pthread_time.h \
+  C:/APP/QT/Tools/mingw1310_64/x86_64-w64-mingw32/include/pthread_unistd.h \
+  C:/APP/QT/Tools/mingw1310_64/x86_64-w64-mingw32/include/sdks/_mingw_ddk.h \
+  C:/APP/QT/Tools/mingw1310_64/x86_64-w64-mingw32/include/sec_api/stdio_s.h \
+  C:/APP/QT/Tools/mingw1310_64/x86_64-w64-mingw32/include/sec_api/stdlib_s.h \
+  C:/APP/QT/Tools/mingw1310_64/x86_64-w64-mingw32/include/sec_api/string_s.h \
+  C:/APP/QT/Tools/mingw1310_64/x86_64-w64-mingw32/include/sec_api/sys/timeb_s.h \
+  C:/APP/QT/Tools/mingw1310_64/x86_64-w64-mingw32/include/sec_api/wchar_s.h \
+  C:/APP/QT/Tools/mingw1310_64/x86_64-w64-mingw32/include/signal.h \
+  C:/APP/QT/Tools/mingw1310_64/x86_64-w64-mingw32/include/stdarg.h \
+  C:/APP/QT/Tools/mingw1310_64/x86_64-w64-mingw32/include/stddef.h \
+  C:/APP/QT/Tools/mingw1310_64/x86_64-w64-mingw32/include/stdint.h \
+  C:/APP/QT/Tools/mingw1310_64/x86_64-w64-mingw32/include/stdio.h \
+  C:/APP/QT/Tools/mingw1310_64/x86_64-w64-mingw32/include/stdlib.h \
+  C:/APP/QT/Tools/mingw1310_64/x86_64-w64-mingw32/include/string.h \
+  C:/APP/QT/Tools/mingw1310_64/x86_64-w64-mingw32/include/swprintf.inl \
+  C:/APP/QT/Tools/mingw1310_64/x86_64-w64-mingw32/include/sys/timeb.h \
+  C:/APP/QT/Tools/mingw1310_64/x86_64-w64-mingw32/include/sys/types.h \
+  C:/APP/QT/Tools/mingw1310_64/x86_64-w64-mingw32/include/time.h \
+  C:/APP/QT/Tools/mingw1310_64/x86_64-w64-mingw32/include/vadefs.h \
+  C:/APP/QT/Tools/mingw1310_64/x86_64-w64-mingw32/include/wchar.h \
+  C:/graduat_design/client/include/message.h \
+  C:/graduat_design/client/include/network/tcp_client.h \
+  C:/graduat_design/client/include/protocol.h \
+  C:/graduat_design/client/include/ui/counselor_page.h
+
 CMakeFiles/psych_client.dir/src/ui/forum_page.cpp.obj: C:/graduat_design/client/src/ui/forum_page.cpp \
   C:/APP/QT/6.11.1/mingw_64/include/QtCore/QByteArray \
   C:/APP/QT/6.11.1/mingw_64/include/QtCore/QDataStream \
@@ -5218,6 +5705,9 @@ CMakeFiles/psych_client.dir/src/ui/login_window.cpp.obj: C:/graduat_design/clien
   C:/APP/QT/6.11.1/mingw_64/include/QtCore/qcontainerinfo.h \
   C:/APP/QT/6.11.1/mingw_64/include/QtCore/qcontainertools_impl.h \
   C:/APP/QT/6.11.1/mingw_64/include/QtCore/qcontiguouscache.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtCore/qcoreapplication.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtCore/qcoreapplication_platform.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtCore/qcoreevent.h \
   C:/APP/QT/6.11.1/mingw_64/include/QtCore/qdarwinhelpers.h \
   C:/APP/QT/6.11.1/mingw_64/include/QtCore/qdatastream.h \
   C:/APP/QT/6.11.1/mingw_64/include/QtCore/qdatetime.h \
@@ -5257,6 +5747,7 @@ CMakeFiles/psych_client.dir/src/ui/login_window.cpp.obj: C:/graduat_design/clien
   C:/APP/QT/6.11.1/mingw_64/include/QtCore/qmetatype.h \
   C:/APP/QT/6.11.1/mingw_64/include/QtCore/qminmax.h \
   C:/APP/QT/6.11.1/mingw_64/include/QtCore/qnamespace.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtCore/qnativeinterface.h \
   C:/APP/QT/6.11.1/mingw_64/include/QtCore/qnumeric.h \
   C:/APP/QT/6.11.1/mingw_64/include/QtCore/qobject.h \
   C:/APP/QT/6.11.1/mingw_64/include/QtCore/qobject_impl.h \
@@ -5337,8 +5828,11 @@ CMakeFiles/psych_client.dir/src/ui/login_window.cpp.obj: C:/graduat_design/clien
   C:/APP/QT/6.11.1/mingw_64/include/QtGui/qfontinfo.h \
   C:/APP/QT/6.11.1/mingw_64/include/QtGui/qfontmetrics.h \
   C:/APP/QT/6.11.1/mingw_64/include/QtGui/qfontvariableaxis.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtGui/qguiapplication.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtGui/qguiapplication_platform.h \
   C:/APP/QT/6.11.1/mingw_64/include/QtGui/qicon.h \
   C:/APP/QT/6.11.1/mingw_64/include/QtGui/qimage.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtGui/qinputmethod.h \
   C:/APP/QT/6.11.1/mingw_64/include/QtGui/qkeysequence.h \
   C:/APP/QT/6.11.1/mingw_64/include/QtGui/qpaintdevice.h \
   C:/APP/QT/6.11.1/mingw_64/include/QtGui/qpainter.h \
@@ -5369,6 +5863,7 @@ CMakeFiles/psych_client.dir/src/ui/login_window.cpp.obj: C:/graduat_design/clien
   C:/APP/QT/6.11.1/mingw_64/include/QtNetwork/qtnetwork-config.h \
   C:/APP/QT/6.11.1/mingw_64/include/QtNetwork/qtnetworkexports.h \
   C:/APP/QT/6.11.1/mingw_64/include/QtNetwork/qtnetworkglobal.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QApplication \
   C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QFormLayout \
   C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QGroupBox \
   C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QHBoxLayout \
@@ -5383,6 +5878,7 @@ CMakeFiles/psych_client.dir/src/ui/login_window.cpp.obj: C:/graduat_design/clien
   C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QVBoxLayout \
   C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QWidget \
   C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qabstractbutton.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qapplication.h \
   C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qboxlayout.h \
   C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qdialog.h \
   C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qdialogbuttonbox.h \
@@ -5639,6 +6135,7 @@ CMakeFiles/psych_client.dir/src/ui/login_window.cpp.obj: C:/graduat_design/clien
 CMakeFiles/psych_client.dir/src/ui/main_window.cpp.obj: C:/graduat_design/client/src/ui/main_window.cpp \
   C:/APP/QT/6.11.1/mingw_64/include/QtCore/QByteArray \
   C:/APP/QT/6.11.1/mingw_64/include/QtCore/QDataStream \
+  C:/APP/QT/6.11.1/mingw_64/include/QtCore/QDateTime \
   C:/APP/QT/6.11.1/mingw_64/include/QtCore/QHash \
   C:/APP/QT/6.11.1/mingw_64/include/QtCore/QJsonArray \
   C:/APP/QT/6.11.1/mingw_64/include/QtCore/QJsonDocument \
@@ -5845,6 +6342,7 @@ CMakeFiles/psych_client.dir/src/ui/main_window.cpp.obj: C:/graduat_design/client
   C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QComboBox \
   C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QDateTimeEdit \
   C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QHBoxLayout \
+  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QHeaderView \
   C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QLabel \
   C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QLineEdit \
   C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QListWidget \
@@ -5874,6 +6372,7 @@ CMakeFiles/psych_client.dir/src/ui/main_window.cpp.obj: C:/graduat_design/client
   C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qdialogbuttonbox.h \
   C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qframe.h \
   C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qgridlayout.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qheaderview.h \
   C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qlabel.h \
   C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qlayout.h \
   C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qlayoutitem.h \
@@ -6130,23 +6629,28 @@ CMakeFiles/psych_client.dir/src/ui/main_window.cpp.obj: C:/graduat_design/client
   C:/graduat_design/client/include/ui/appointment_page.h \
   C:/graduat_design/client/include/ui/assessment_page.h \
   C:/graduat_design/client/include/ui/chat_page.h \
+  C:/graduat_design/client/include/ui/counselor_page.h \
   C:/graduat_design/client/include/ui/forum_page.h \
   C:/graduat_design/client/include/ui/history_page.h \
   C:/graduat_design/client/include/ui/login_window.h \
   C:/graduat_design/client/include/ui/main_window.h \
   C:/graduat_design/client/include/ui/profile_page.h \
   C:/graduat_design/client/include/ui/resource_page.h \
+  C:/graduat_design/client/include/utils/auth_manager.h \
   C:/graduat_design/client/include/utils/style_helper.h
 
 CMakeFiles/psych_client.dir/src/ui/profile_page.cpp.obj: C:/graduat_design/client/src/ui/profile_page.cpp \
   C:/APP/QT/6.11.1/mingw_64/include/QtCore/QByteArray \
   C:/APP/QT/6.11.1/mingw_64/include/QtCore/QDataStream \
+  C:/APP/QT/6.11.1/mingw_64/include/QtCore/QDateTime \
+  C:/APP/QT/6.11.1/mingw_64/include/QtCore/QFile \
   C:/APP/QT/6.11.1/mingw_64/include/QtCore/QHash \
   C:/APP/QT/6.11.1/mingw_64/include/QtCore/QJsonArray \
   C:/APP/QT/6.11.1/mingw_64/include/QtCore/QJsonDocument \
   C:/APP/QT/6.11.1/mingw_64/include/QtCore/QJsonObject \
   C:/APP/QT/6.11.1/mingw_64/include/QtCore/QObject \
   C:/APP/QT/6.11.1/mingw_64/include/QtCore/QString \
+  C:/APP/QT/6.11.1/mingw_64/include/QtCore/QTextStream \
   C:/APP/QT/6.11.1/mingw_64/include/QtCore/QTimer \
   C:/APP/QT/6.11.1/mingw_64/include/QtCore/QVector \
   C:/APP/QT/6.11.1/mingw_64/include/QtCore/q17memory.h \
@@ -6198,6 +6702,8 @@ CMakeFiles/psych_client.dir/src/ui/profile_page.cpp.obj: C:/graduat_design/clien
   C:/APP/QT/6.11.1/mingw_64/include/QtCore/qendian.h \
   C:/APP/QT/6.11.1/mingw_64/include/QtCore/qeventloop.h \
   C:/APP/QT/6.11.1/mingw_64/include/QtCore/qexceptionhandling.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtCore/qfile.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtCore/qfiledevice.h \
   C:/APP/QT/6.11.1/mingw_64/include/QtCore/qflags.h \
   C:/APP/QT/6.11.1/mingw_64/include/QtCore/qfloat16.h \
   C:/APP/QT/6.11.1/mingw_64/include/QtCore/qforeach.h \
@@ -6382,11 +6888,14 @@ CMakeFiles/psych_client.dir/src/ui/profile_page.cpp.obj: C:/graduat_design/clien
   C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/allocator.h \
   C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/atomic_base.h \
   C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/atomic_lockfree_defines.h \
+  C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/basic_ios.h \
+  C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/basic_ios.tcc \
   C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/basic_string.h \
   C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/basic_string.tcc \
   C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/char_traits.h \
   C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/charconv.h \
   C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/chrono.h \
+  C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/codecvt.h \
   C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/concept_check.h \
   C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/cpp_type_traits.h \
   C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/cxxabi_forced.h \
@@ -6396,6 +6905,10 @@ CMakeFiles/psych_client.dir/src/ui/profile_page.cpp.obj: C:/graduat_design/clien
   C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/exception.h \
   C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/exception_defines.h \
   C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/exception_ptr.h \
+  C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/fs_dir.h \
+  C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/fs_fwd.h \
+  C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/fs_ops.h \
+  C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/fs_path.h \
   C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/functexcept.h \
   C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/functional_hash.h \
   C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/hash_bytes.h \
@@ -6403,9 +6916,15 @@ CMakeFiles/psych_client.dir/src/ui/profile_page.cpp.obj: C:/graduat_design/clien
   C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/hashtable_policy.h \
   C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/invoke.h \
   C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/ios_base.h \
+  C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/istream.tcc \
   C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/list.tcc \
   C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/locale_classes.h \
   C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/locale_classes.tcc \
+  C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/locale_conv.h \
+  C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/locale_facets.h \
+  C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/locale_facets.tcc \
+  C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/locale_facets_nonio.h \
+  C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/locale_facets_nonio.tcc \
   C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/localefwd.h \
   C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/memory_resource.h \
   C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/memoryfwd.h \
@@ -6413,11 +6932,13 @@ CMakeFiles/psych_client.dir/src/ui/profile_page.cpp.obj: C:/graduat_design/clien
   C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/nested_exception.h \
   C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/new_allocator.h \
   C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/node_handle.h \
+  C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/ostream.tcc \
   C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/ostream_insert.h \
   C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/parse_numbers.h \
   C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/postypes.h \
   C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/predefined_ops.h \
   C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/ptr_traits.h \
+  C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/quoted_string.h \
   C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/range_access.h \
   C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/refwrap.h \
   C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/requires_hosted.h \
@@ -6425,6 +6946,7 @@ CMakeFiles/psych_client.dir/src/ui/profile_page.cpp.obj: C:/graduat_design/clien
   C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/shared_ptr_atomic.h \
   C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/shared_ptr_base.h \
   C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/specfun.h \
+  C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/sstream.tcc \
   C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/std_abs.h \
   C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/std_function.h \
   C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/stl_algo.h \
@@ -6469,6 +6991,7 @@ CMakeFiles/psych_client.dir/src/ui/profile_page.cpp.obj: C:/graduat_design/clien
   C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/climits \
   C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/clocale \
   C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/cmath \
+  C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/codecvt \
   C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/compare \
   C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/cstddef \
   C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/cstdint \
@@ -6477,6 +7000,7 @@ CMakeFiles/psych_client.dir/src/ui/profile_page.cpp.obj: C:/graduat_design/clien
   C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/cstring \
   C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/ctime \
   C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/cwchar \
+  C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/cwctype \
   C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/debug/assertions.h \
   C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/debug/debug.h \
   C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/exception \
@@ -6487,17 +7011,23 @@ CMakeFiles/psych_client.dir/src/ui/profile_page.cpp.obj: C:/graduat_design/clien
   C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/ext/numeric_traits.h \
   C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/ext/string_conversions.h \
   C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/ext/type_traits.h \
+  C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/filesystem \
   C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/functional \
   C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/initializer_list \
+  C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/iomanip \
+  C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/ios \
   C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/iosfwd \
+  C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/istream \
   C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/iterator \
   C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/limits \
   C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/list \
+  C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/locale \
   C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/map \
   C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/memory \
   C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/new \
   C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/numeric \
   C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/optional \
+  C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/ostream \
   C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/pstl/execution_defs.h \
   C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/pstl/glue_algorithm_defs.h \
   C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/pstl/glue_memory_defs.h \
@@ -6505,6 +7035,7 @@ CMakeFiles/psych_client.dir/src/ui/profile_page.cpp.obj: C:/graduat_design/clien
   C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/pstl/pstl_config.h \
   C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/ratio \
   C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/set \
+  C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/sstream \
   C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/stdexcept \
   C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/stdlib.h \
   C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/streambuf \
@@ -6537,10 +7068,14 @@ CMakeFiles/psych_client.dir/src/ui/profile_page.cpp.obj: C:/graduat_design/clien
   C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/x86_64-w64-mingw32/bits/c++config.h \
   C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/x86_64-w64-mingw32/bits/c++locale.h \
   C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/x86_64-w64-mingw32/bits/cpu_defines.h \
+  C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/x86_64-w64-mingw32/bits/ctype_base.h \
+  C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/x86_64-w64-mingw32/bits/ctype_inline.h \
   C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/x86_64-w64-mingw32/bits/error_constants.h \
   C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/x86_64-w64-mingw32/bits/gthr-default.h \
   C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/x86_64-w64-mingw32/bits/gthr.h \
+  C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/x86_64-w64-mingw32/bits/messages_members.h \
   C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/x86_64-w64-mingw32/bits/os_defines.h \
+  C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/x86_64-w64-mingw32/bits/time_members.h \
   C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/limits.h \
   C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/mm_malloc.h \
   C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/stdarg.h \
@@ -6592,10 +7127,12 @@ CMakeFiles/psych_client.dir/src/ui/profile_page.cpp.obj: C:/graduat_design/clien
   C:/APP/QT/Tools/mingw1310_64/x86_64-w64-mingw32/include/time.h \
   C:/APP/QT/Tools/mingw1310_64/x86_64-w64-mingw32/include/vadefs.h \
   C:/APP/QT/Tools/mingw1310_64/x86_64-w64-mingw32/include/wchar.h \
+  C:/APP/QT/Tools/mingw1310_64/x86_64-w64-mingw32/include/wctype.h \
   C:/graduat_design/client/include/message.h \
   C:/graduat_design/client/include/network/tcp_client.h \
   C:/graduat_design/client/include/protocol.h \
-  C:/graduat_design/client/include/ui/profile_page.h
+  C:/graduat_design/client/include/ui/profile_page.h \
+  C:/graduat_design/client/include/utils/auth_manager.h
 
 CMakeFiles/psych_client.dir/src/ui/resource_page.cpp.obj: C:/graduat_design/client/src/ui/resource_page.cpp \
   C:/APP/QT/6.11.1/mingw_64/include/QtCore/QByteArray \
@@ -8535,9 +9072,11 @@ C:/APP/QT/6.11.1/mingw_64/include/QtCore/qbindingstorage.h:
 
 C:/APP/QT/Tools/CMake_64/share/cmake-3.30/Modules/Compiler/Cray-DetermineCompiler.cmake:
 
-C:/APP/QT/6.11.1/mingw_64/include/QtCore/qbytearrayalgorithms.h:
-
 C:/APP/QT/6.11.1/mingw_64/lib/cmake/Qt6Widgets/Qt6WidgetsConfig.cmake:
+
+C:/APP/QT/6.11.1/mingw_64/include/QtCore/QTextStream:
+
+C:/APP/QT/6.11.1/mingw_64/include/QtCore/qbytearrayalgorithms.h:
 
 C:/APP/QT/6.11.1/mingw_64/include/QtCore/qbytearraylist.h:
 
@@ -8678,6 +9217,8 @@ C:/APP/QT/6.11.1/mingw_64/lib/cmake/Qt6Network/Qt6QTlsBackendOpenSSLPluginTarget
 C:/APP/QT/6.11.1/mingw_64/include/QtCore/qjsonobject.h:
 
 C:/APP/QT/Tools/CMake_64/share/cmake-3.30/Modules/Platform/Windows-Determine-CXX.cmake:
+
+C:/graduat_design/client/include/ui/counselor_page.h:
 
 C:/APP/QT/6.11.1/mingw_64/include/QtCore/qjsonparseerror.h:
 
@@ -8865,11 +9406,11 @@ C:/APP/QT/6.11.1/mingw_64/include/QtCore/qsysinfo.h:
 
 C:/APP/QT/6.11.1/mingw_64/include/QtCore/QMargins:
 
+C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qheaderview.h:
+
 C:/APP/QT/6.11.1/mingw_64/include/QtCore/qsystemdetection.h:
 
 C:/graduat_design/client/src/ui/assessment_page.cpp:
-
-C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qheaderview.h:
 
 C:/APP/QT/6.11.1/mingw_64/lib/cmake/Qt6CoreTools/Qt6CoreToolsAdditionalTargetInfo.cmake:
 
@@ -9121,9 +9662,9 @@ C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/
 
 C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/stl_multimap.h:
 
-C:/APP/QT/6.11.1/mingw_64/lib/cmake/Qt6Widgets/Qt6WidgetsAdditionalTargetInfo.cmake:
-
 C:/APP/QT/6.11.1/mingw_64/include/QtNetwork/qtcpsocket.h:
+
+C:/APP/QT/6.11.1/mingw_64/lib/cmake/Qt6Widgets/Qt6WidgetsAdditionalTargetInfo.cmake:
 
 C:/APP/QT/6.11.1/mingw_64/lib/cmake/Qt6GuiTools/Qt6GuiToolsTargets-relwithdebinfo.cmake:
 
@@ -9142,6 +9683,8 @@ C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QComboBox:
 C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/cxxabi_init_exception.h:
 
 C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QDialog:
+
+C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QHeaderView:
 
 C:/APP/QT/6.11.1/mingw_64/lib/cmake/Qt6GuiTools/Qt6GuiToolsDependencies.cmake:
 
@@ -9171,13 +9714,11 @@ C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QRadioButton:
 
 C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QTabWidget:
 
-C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qabstractbutton.h:
+C:/APP/QT/Tools/mingw1310_64/x86_64-w64-mingw32/include/time.h:
 
 C:/APP/QT/6.11.1/mingw_64/include/QtCore/qfileinfo.h:
 
-C:/APP/QT/Tools/mingw1310_64/x86_64-w64-mingw32/include/time.h:
-
-C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qfiledialog.h:
+C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qabstractbutton.h:
 
 C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QTableWidget:
 
@@ -9385,13 +9926,9 @@ C:/APP/QT/6.11.1/mingw_64/lib/cmake/Qt6Charts/Qt6ChartsConfig.cmake:
 
 C:/APP/QT/6.11.1/mingw_64/lib/cmake/Qt6Network/Qt6NetworkConfig.cmake:
 
-C:/APP/QT/6.11.1/mingw_64/include/QtCore/qdir.h:
-
 C:/APP/QT/6.11.1/mingw_64/lib/cmake/Qt6Charts/Qt6ChartsTargets.cmake:
 
 C:/APP/QT/6.11.1/mingw_64/lib/cmake/Qt6Charts/Qt6ChartsVersionlessAliasTargets.cmake:
-
-C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/x86_64-w64-mingw32/bits/messages_members.h:
 
 C:/APP/QT/6.11.1/mingw_64/lib/cmake/Qt6Core/Qt6CoreConfigExtras.cmake:
 
@@ -9983,11 +10520,11 @@ C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/
 
 C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/stl_iterator.h:
 
-C:/APP/QT/6.11.1/mingw_64/include/QtCore/QFile:
-
 C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/stl_iterator_base_funcs.h:
 
 C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qformlayout.h:
+
+C:/APP/QT/6.11.1/mingw_64/include/QtCore/QFile:
 
 C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/stl_map.h:
 
@@ -10022,6 +10559,8 @@ C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/
 C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/uses_allocator.h:
 
 C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/uses_allocator_args.h:
+
+psych_client_autogen/JCP2AIONHY/moc_counselor_page.cpp:
 
 C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/utility.h:
 
@@ -10235,6 +10774,8 @@ C:/graduat_design/client/src/ui/chat_page.cpp:
 
 C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/istream:
 
+C:/graduat_design/client/src/ui/counselor_page.cpp:
+
 C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/ostream.tcc:
 
 C:/graduat_design/client/src/ui/forum_page.cpp:
@@ -10271,6 +10812,10 @@ psych_client_autogen/JCP2AIONHY/moc_main_window.cpp:
 
 psych_client_autogen/JCP2AIONHY/moc_resource_page.cpp:
 
+C:/APP/QT/6.11.1/mingw_64/include/QtCore/QEventLoop:
+
+C:/APP/QT/6.11.1/mingw_64/include/QtCharts/QBarCategoryAxis:
+
 C:/APP/QT/6.11.1/mingw_64/include/QtCore/qcoreapplication.h:
 
 C:/APP/QT/6.11.1/mingw_64/include/QtCore/qcoreevent.h:
@@ -10285,13 +10830,11 @@ C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qapplication.h:
 
 C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QGroupBox:
 
-C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QHeaderView:
-
 C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qgroupbox.h:
 
-C:/APP/QT/6.11.1/mingw_64/include/QtCharts/QAbstractBarSeries:
+C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QFormLayout:
 
-C:/APP/QT/6.11.1/mingw_64/include/QtCharts/QBarCategoryAxis:
+C:/APP/QT/6.11.1/mingw_64/include/QtCharts/QAbstractBarSeries:
 
 C:/APP/QT/6.11.1/mingw_64/include/QtCharts/QBarSet:
 
@@ -10341,12 +10884,6 @@ C:/APP/QT/6.11.1/mingw_64/include/QtGui/QPainterPath:
 
 C:/APP/QT/6.11.1/mingw_64/include/QtGui/QPalette:
 
-C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QFormLayout:
-
-C:/APP/QT/6.11.1/mingw_64/include/QtCore/qdirlisting.h:
-
-C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QFileDialog:
-
 C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/basic_ios.h:
 
 C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/istream.tcc:
@@ -10363,6 +10900,16 @@ C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/x86_6
 
 C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/x86_64-w64-mingw32/bits/ctype_inline.h:
 
+C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/x86_64-w64-mingw32/bits/messages_members.h:
+
 C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/x86_64-w64-mingw32/bits/time_members.h:
+
+C:/APP/QT/6.11.1/mingw_64/include/QtCore/qdir.h:
+
+C:/APP/QT/6.11.1/mingw_64/include/QtCore/qdirlisting.h:
+
+C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QFileDialog:
+
+C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qfiledialog.h:
 
 C:/APP/QT/6.11.1/mingw_64/include/QtCore/QDir:

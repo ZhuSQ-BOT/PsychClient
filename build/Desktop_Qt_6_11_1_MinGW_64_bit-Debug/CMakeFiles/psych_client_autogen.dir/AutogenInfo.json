@@ -580,6 +580,12 @@
 			null
 		],
 		[
+			"C:/graduat_design/client/include/ui/counselor_page.h",
+			"MU",
+			"JCP2AIONHY/moc_counselor_page.cpp",
+			null
+		],
+		[
 			"C:/graduat_design/client/include/ui/forum_page.h",
 			"MU",
 			"JCP2AIONHY/moc_forum_page.cpp",
@@ -723,6 +729,7 @@
 		[ "C:/graduat_design/client/src/ui/appointment_page.cpp", "MU", null ],
 		[ "C:/graduat_design/client/src/ui/assessment_page.cpp", "MU", null ],
 		[ "C:/graduat_design/client/src/ui/chat_page.cpp", "MU", null ],
+		[ "C:/graduat_design/client/src/ui/counselor_page.cpp", "MU", null ],
 		[ "C:/graduat_design/client/src/ui/forum_page.cpp", "MU", null ],
 		[ "C:/graduat_design/client/src/ui/history_page.cpp", "MU", null ],
 		[ "C:/graduat_design/client/src/ui/login_window.cpp", "MU", null ],

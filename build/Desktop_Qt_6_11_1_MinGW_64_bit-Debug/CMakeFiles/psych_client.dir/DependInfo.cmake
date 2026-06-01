@@ -16,6 +16,7 @@ set(CMAKE_DEPENDS_DEPENDENCY_FILES
   "C:/graduat_design/client/src/ui/appointment_page.cpp" "CMakeFiles/psych_client.dir/src/ui/appointment_page.cpp.obj" "gcc" "CMakeFiles/psych_client.dir/src/ui/appointment_page.cpp.obj.d"
   "C:/graduat_design/client/src/ui/assessment_page.cpp" "CMakeFiles/psych_client.dir/src/ui/assessment_page.cpp.obj" "gcc" "CMakeFiles/psych_client.dir/src/ui/assessment_page.cpp.obj.d"
   "C:/graduat_design/client/src/ui/chat_page.cpp" "CMakeFiles/psych_client.dir/src/ui/chat_page.cpp.obj" "gcc" "CMakeFiles/psych_client.dir/src/ui/chat_page.cpp.obj.d"
+  "C:/graduat_design/client/src/ui/counselor_page.cpp" "CMakeFiles/psych_client.dir/src/ui/counselor_page.cpp.obj" "gcc" "CMakeFiles/psych_client.dir/src/ui/counselor_page.cpp.obj.d"
   "C:/graduat_design/client/src/ui/forum_page.cpp" "CMakeFiles/psych_client.dir/src/ui/forum_page.cpp.obj" "gcc" "CMakeFiles/psych_client.dir/src/ui/forum_page.cpp.obj.d"
   "C:/graduat_design/client/src/ui/history_page.cpp" "CMakeFiles/psych_client.dir/src/ui/history_page.cpp.obj" "gcc" "CMakeFiles/psych_client.dir/src/ui/history_page.cpp.obj.d"
   "C:/graduat_design/client/src/ui/login_window.cpp" "CMakeFiles/psych_client.dir/src/ui/login_window.cpp.obj" "gcc" "CMakeFiles/psych_client.dir/src/ui/login_window.cpp.obj.d"

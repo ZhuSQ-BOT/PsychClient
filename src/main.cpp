@@ -6,6 +6,7 @@
 #include "app_config.h"
 #include <QMessageBox>
 #include <QTimer>
+#include <QEventLoop>
 
 int main(int argc, char *argv[]) {
     QApplication app(argc, argv);
@@ -23,59 +24,75 @@ int main(int argc, char *argv[]) {
 
     // 检查是否有保存的登录凭证
     AuthManager& auth = AuthManager::instance();
-    
+
     if (auth.hasSavedCredentials()) {
-        qInfo() << "Found saved credentials for user:" << auth.getSavedUsername();
-        
+        qInfo() << "Found saved credentials, attempting auto-login...";
+
         // 加载凭证到TcpClient
         if (auth.loadCredentialsToClient()) {
-            // 连接到服务器
-            TcpClient::instance().connectToServer(AppConfig::SERVER_HOST, AppConfig::TCP_PORT);
-            
-            // 创建登录窗口（但不显示），用于处理连接状态
+            qInfo() << "Credentials loaded for user ID:" << TcpClient::instance().currentUserId();
+
+            // 创建登录窗口（用于错误时显示）
             auto* loginWindow = new LoginWindow();
-            
-            // 等待连接成功后验证token
+
+            // 用 QEventLoop 等待连接和验证结果
+            QEventLoop loop;
+            enum class AutoLoginResult { Pending, Success, Failed };
+            AutoLoginResult result = AutoLoginResult::Pending;
+
+            // 连接成功 → 验证 token
             QObject::connect(&TcpClient::instance(), &TcpClient::connected, [&]() {
                 qInfo() << "Connected to server, validating token...";
-                
-                // 验证token是否有效
                 auth.validateToken([&](bool valid) {
                     if (valid) {
+                        result = AutoLoginResult::Success;
                         qInfo() << "Token validation successful, opening main window...";
-                        // Token有效，直接进入主界面
-                        auto* mainWindow = new MainWindow();
-                        mainWindow->show();
-                        loginWindow->deleteLater();
+                        loop.quit();
                     } else {
-                        qWarning() << "Token validation failed, showing login window...";
-                        // Token无效，清除凭证并显示登录窗口
-                        auth.clearCredentials();
-                        loginWindow->show();
+                        result = AutoLoginResult::Failed;
+                        qWarning() << "Token validation failed";
+                        loop.quit();
                     }
                 });
             });
-            
-            // 连接失败处理
-            QObject::connect(&TcpClient::instance(), &TcpClient::errorOccurred, [&](const QString& error) {
+
+            // 连接失败
+            QObject::connect(&TcpClient::instance(), &TcpClient::errorOccurred,
+                    [&](const QString& error) {
                 qWarning() << "Connection failed:" << error;
-                QMessageBox::warning(nullptr, "连接失败", 
-                    "无法连接到服务器，请检查网络设置。\n错误信息：" + error);
-                loginWindow->show();
+                result = AutoLoginResult::Failed;
+                loop.quit();
             });
-            
-            // 设置超时：如果5秒内没有连接成功，显示登录窗口
+
+            // 开始连接服务器（在连接信号之后）
+            TcpClient::instance().connectToServer(AppConfig::SERVER_HOST, AppConfig::TCP_PORT);
+
+            // 5 秒超时
             QTimer::singleShot(5000, [&]() {
-                if (!TcpClient::instance().isConnected()) {
-                    qWarning() << "Connection timeout, showing login window...";
-                    loginWindow->show();
+                if (result == AutoLoginResult::Pending) {
+                    qWarning() << "Connection timeout";
+                    result = AutoLoginResult::Failed;
+                    loop.quit();
                 }
             });
-            
-            return app.exec();
+
+            loop.exec(); // 阻塞等待结果
+
+            if (result == AutoLoginResult::Success) {
+                // Token 有效，直接进入主界面
+                auto* mainWindow = new MainWindow();
+                mainWindow->show();
+                loginWindow->deleteLater();
+                return app.exec();
+            } else {
+                // 验证失败，清除凭证并显示登录窗口
+                auth.clearCredentials();
+                loginWindow->show();
+                return app.exec();
+            }
         }
     }
-    
+
     // 没有保存的凭证，显示登录窗口
     qInfo() << "No saved credentials, showing login window...";
     auto* loginWindow = new LoginWindow();

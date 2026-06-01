@@ -322,6 +322,30 @@ src/ui/chat_page.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\psych_client.dir\build.make CMakeFiles/psych_client.dir/src/ui/chat_page.cpp.s
 .PHONY : src/ui/chat_page.cpp.s
 
+src/ui/counselor_page.obj: src/ui/counselor_page.cpp.obj
+.PHONY : src/ui/counselor_page.obj
+
+# target to build an object file
+src/ui/counselor_page.cpp.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\psych_client.dir\build.make CMakeFiles/psych_client.dir/src/ui/counselor_page.cpp.obj
+.PHONY : src/ui/counselor_page.cpp.obj
+
+src/ui/counselor_page.i: src/ui/counselor_page.cpp.i
+.PHONY : src/ui/counselor_page.i
+
+# target to preprocess a source file
+src/ui/counselor_page.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\psych_client.dir\build.make CMakeFiles/psych_client.dir/src/ui/counselor_page.cpp.i
+.PHONY : src/ui/counselor_page.cpp.i
+
+src/ui/counselor_page.s: src/ui/counselor_page.cpp.s
+.PHONY : src/ui/counselor_page.s
+
+# target to generate assembly for a file
+src/ui/counselor_page.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\psych_client.dir\build.make CMakeFiles/psych_client.dir/src/ui/counselor_page.cpp.s
+.PHONY : src/ui/counselor_page.cpp.s
+
 src/ui/forum_page.obj: src/ui/forum_page.cpp.obj
 .PHONY : src/ui/forum_page.obj
 
@@ -570,6 +594,9 @@ help:
 	@echo ... src/ui/chat_page.obj
 	@echo ... src/ui/chat_page.i
 	@echo ... src/ui/chat_page.s
+	@echo ... src/ui/counselor_page.obj
+	@echo ... src/ui/counselor_page.i
+	@echo ... src/ui/counselor_page.s
 	@echo ... src/ui/forum_page.obj
 	@echo ... src/ui/forum_page.i
 	@echo ... src/ui/forum_page.s

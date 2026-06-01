@@ -461,6 +461,15 @@ CMakeFiles/psych_client.dir/src/ui/login_window.cpp.obj: \
  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QLayout \
  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QGroupBox \
  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qgroupbox.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QApplication \
+ C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qapplication.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtCore/qcoreapplication.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtCore/qcoreevent.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtCore/qnativeinterface.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtCore/qcoreapplication_platform.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtGui/qguiapplication.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtGui/qinputmethod.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtGui/qguiapplication_platform.h \
  C:/APP/QT/6.11.1/mingw_64/include/QtGui/QPalette \
  C:/APP/QT/6.11.1/mingw_64/include/QtGui/QGradient \
  C:/APP/QT/6.11.1/mingw_64/include/QtGui/QPainter \

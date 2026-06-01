@@ -10,6 +10,8 @@
 #include <QGroupBox>
 #include <QJsonDocument>
 #include <QJsonObject>
+#include <QApplication>
+#include <QMessageBox>
 #include <QPalette>
 #include <QGradient>
 #include <QPainter>
@@ -17,7 +19,7 @@
 
 LoginWindow::LoginWindow(QWidget* parent) : QWidget(parent) {
     setWindowTitle("心灵港湾 - 心理辅助诊疗与社区系统");
-    setFixedSize(450, 550);
+    setMinimumSize(500, 650);
     setWindowFlags(Qt::Window | Qt::WindowTitleHint | Qt::CustomizeWindowHint);
     
     setupUi();
@@ -185,8 +187,19 @@ void LoginWindow::setupLoginTab() {
     m_switchToRegisterBtn->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Fixed);
     layout->addWidget(m_switchToRegisterBtn);
 
+    // Quit button
+    m_quitBtn = new QPushButton("退出应用");
+    m_quitBtn->setFlat(true);
+    m_quitBtn->setStyleSheet(
+        "color: #B0B0B0; font-size: 12px; padding: 6px;"
+        "QPushButton:hover { color: #5D4E6D; text-decoration: underline; }"
+    );
+    m_quitBtn->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Fixed);
+    layout->addWidget(m_quitBtn);
+
     connect(m_loginBtn, &QPushButton::clicked, this, &LoginWindow::onLogin);
     connect(m_switchToRegisterBtn, &QPushButton::clicked, this, &LoginWindow::switchToRegister);
+    connect(m_quitBtn, &QPushButton::clicked, qApp, &QApplication::quit);
     connect(m_loginPasswordEdit, &QLineEdit::returnPressed, this, &LoginWindow::onLogin);
 }
 
@@ -311,6 +324,10 @@ void LoginWindow::onLogin() {
         showError("用户名和密码不能为空");
         return;
     }
+    if (username.length() < 3) {
+        showError("用户名至少 3 个字符");
+        return;
+    }
 
     m_loginBtn->setEnabled(false);
     m_loginBtn->setText("登录中...");
@@ -362,12 +379,28 @@ void LoginWindow::onRegister() {
         showError("用户名和密码不能为空");
         return;
     }
+    if (username.length() < 3 || username.length() > 50) {
+        showError("用户名长度需在 3-50 个字符之间");
+        return;
+    }
     if (password != confirmPassword) {
         showError("两次输入的密码不一致");
         return;
     }
     if (password.length() < 6) {
         showError("密码长度至少为 6 个字符");
+        return;
+    }
+    if (!email.isEmpty()) {
+        // Simple email format check
+        QRegularExpression emailRx(R"(\b[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}\b)");
+        if (!emailRx.match(email).hasMatch()) {
+            showError("邮箱格式不正确");
+            return;
+        }
+    }
+    if (!nickname.isEmpty() && nickname.length() > 50) {
+        showError("昵称长度不能超过 50 个字符");
         return;
     }
 

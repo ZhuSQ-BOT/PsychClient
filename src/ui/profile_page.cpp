@@ -1,4 +1,4 @@
-#include "ui/profile_page.h"
+﻿#include "ui/profile_page.h"
 #include "network/tcp_client.h"
 #include "protocol.h"
 #include "message.h"
@@ -8,6 +8,11 @@
 #include <QJsonObject>
 #include <QJsonArray>
 #include <QMessageBox>
+#include <QFile>
+#include <QTextStream>
+#include <QDateTime>
+#include <QPushButton>
+#include "utils/auth_manager.h"
 
 ProfilePage::ProfilePage(QWidget* parent) : QWidget(parent), m_notifyEnabled(true) {
     setupUi();
@@ -52,6 +57,10 @@ void ProfilePage::setupProfileView() {
     m_roleLabel = new QLabel();
     m_roleLabel->setStyleSheet("color: #666;");
     infoLayout->addWidget(m_roleLabel);
+
+    m_joinDateLabel = new QLabel();
+    m_joinDateLabel->setStyleSheet("color: #999; font-size: 12px;");
+    infoLayout->addWidget(m_joinDateLabel);
 
     layout->addWidget(infoGroup);
 
@@ -128,11 +137,21 @@ void ProfilePage::setupProfileView() {
     );
     layout->addWidget(m_editButton);
 
+    // Logout button
+    m_logoutButton = new QPushButton("退出登录");
+    m_logoutButton->setStyleSheet(
+        "QPushButton { background-color: #e0e0e0; color: #333; padding: 10px; "
+        "border-radius: 4px; font-size: 14px; }"
+        "QPushButton:hover { background-color: #c0c0c0; }"
+    );
+    layout->addWidget(m_logoutButton);
+
     layout->addStretch();
 
     connect(m_editButton, &QPushButton::clicked, this, &ProfilePage::onEditClicked);
     connect(m_changePasswordButton, &QPushButton::clicked,
             this, &ProfilePage::onChangePasswordClicked);
+    connect(m_logoutButton, &QPushButton::clicked, this, &ProfilePage::onLogoutClicked);
 
     m_viewStack->addWidget(profileWidget);
 }
@@ -206,22 +225,25 @@ void ProfilePage::setupEditView() {
 }
 
 void ProfilePage::loadData() {
-    auto& client = TcpClient::instance();
-
+    // GET_PROFILE_REQUEST (150) - get current user profile
     QJsonObject payload;
     auto* self = this;
-    client.send(
+    TcpClient::instance().send(
         Message(Protocol::MessageType::GET_PROFILE_REQUEST, 0, payload),
         [self](const Message& response) {
             QJsonObject resp = response.payload();
             if (resp["code"].toInt() == 0) {
                 QJsonObject profile = resp["data"].toObject()["profile"].toObject();
-                self->m_profile.userId = profile["userId"].toInt();
-                self->m_profile.username = profile["username"].toString();
-                self->m_profile.nickname = profile["nickname"].toString();
-                self->m_profile.email = profile["email"].toString();
-                self->m_profile.phone = profile["phone"].toString();
-                self->m_profile.role = profile["role"].toString();
+                self->m_profile.userId     = profile["userId"].toInt();
+                self->m_profile.username  = profile["username"].toString();
+                self->m_profile.nickname  = profile["nickname"].toString();
+                self->m_profile.email     = profile["email"].toString();
+                self->m_profile.phone     = profile["phone"].toString();
+                self->m_profile.role      = profile["role"].toString();
+                self->m_profile.bio       = profile["bio"].toString();
+                self->m_profile.joinDate  = profile["createdAt"].toString();
+            } else {
+                qWarning() << "[ProfilePage] GET_PROFILE failed:" << resp["message"].toString();
             }
             QMetaObject::invokeMethod(self, &ProfilePage::refreshProfileView, Qt::QueuedConnection);
         }
@@ -231,19 +253,21 @@ void ProfilePage::loadData() {
 }
 
 void ProfilePage::loadStats() {
+    // GET_USER_STATS_REQUEST (156)
     QJsonObject payload;
     auto* self = this;
     TcpClient::instance().send(
         Message(Protocol::MessageType::GET_USER_STATS_REQUEST, 0, payload),
-        [this, self](const Message& response) {
+        [self](const Message& response) {
             QJsonObject resp = response.payload();
             if (resp["code"].toInt() == 0) {
                 QJsonObject data = resp["data"].toObject();
-                m_profile.assessmentCount = data["assessmentCount"].toInt();
-                m_profile.appointmentCount = data["appointmentCount"].toInt();
-                m_profile.postCount = data["postCount"].toInt();
-                m_profile.bookmarkCount = data["replyCount"].toInt();
-                QMetaObject::invokeMethod(this, &ProfilePage::refreshProfileView, Qt::QueuedConnection);
+                self->m_profile.assessmentCount = data["assessmentCount"].toInt();
+                self->m_profile.appointmentCount = data["appointmentCount"].toInt();
+                self->m_profile.postCount       = data["postCount"].toInt();
+                self->m_profile.replyCount     = data["replyCount"].toInt();
+                self->m_profile.messageCount   = data["messageCount"].toInt();
+                QMetaObject::invokeMethod(self, &ProfilePage::refreshProfileView, Qt::QueuedConnection);
             }
         }
     );
@@ -253,19 +277,23 @@ void ProfilePage::refreshProfileView() {
     m_usernameLabel->setText(m_profile.username);
 
     QString roleText;
-    if (m_profile.role == "admin") roleText = "管理员";
+    if (m_profile.role == "admin")       roleText = "管理员";
     else if (m_profile.role == "counselor") roleText = "咨询师";
-    else roleText = "普通用户";
+    else                                  roleText = "普通用户";
 
-    // joinDate not available from login response - leave empty or fetch from a profile API
     m_roleLabel->setText(QString("角色: %1").arg(roleText));
 
+    if (!m_profile.joinDate.isEmpty()) {
+        m_joinDateLabel->setText(QString("加入时间: %1").arg(m_profile.joinDate));
+    }
+
     m_statsLabel->setText(QString(
-        "测评次数: %1\n预约次数: %2\n发帖数: %3\n收藏数: %4")
+        "测评次数: %1\n预约次数: %2\n发帖数: %3\n回复数: %4\n消息数: %5")
         .arg(m_profile.assessmentCount)
         .arg(m_profile.appointmentCount)
         .arg(m_profile.postCount)
-        .arg(m_profile.bookmarkCount));
+        .arg(m_profile.replyCount)
+        .arg(m_profile.messageCount));
 
     m_bioDisplay->setText(m_profile.bio.isEmpty() ? "暂无简介" : m_profile.bio);
 }
@@ -280,9 +308,9 @@ void ProfilePage::updateProfile(const QString& nickname, const QString& phone,
 
     QJsonObject payload;
     payload["nickname"] = trimmedNickname;
-    payload["phone"] = phone.trimmed();
-    payload["email"] = email.trimmed();
-    payload["bio"] = bio.trimmed();
+    payload["phone"]      = phone.trimmed();
+    payload["email"]      = email.trimmed();
+    payload["bio"]        = bio.trimmed();
 
     auto* self = this;
     TcpClient::instance().send(
@@ -291,11 +319,13 @@ void ProfilePage::updateProfile(const QString& nickname, const QString& phone,
             QJsonObject resp = response.payload();
             if (resp["code"].toInt() == 0) {
                 self->m_profile.nickname = self->m_nicknameEdit->text().trimmed();
-                self->m_profile.phone = self->m_phoneEdit->text().trimmed();
-                self->m_profile.email = self->m_emailEdit->text().trimmed();
-                self->m_profile.bio = self->m_bioEdit->toPlainText().trimmed();
+                self->m_profile.phone    = self->m_phoneEdit->text().trimmed();
+                self->m_profile.email    = self->m_emailEdit->text().trimmed();
+                self->m_profile.bio      = self->m_bioEdit->toPlainText().trimmed();
+                TcpClient::instance().setNickname(self->m_profile.nickname);
                 QMetaObject::invokeMethod(self, &ProfilePage::refreshProfileView, Qt::QueuedConnection);
                 QMessageBox::information(self, "成功", "资料更新成功");
+                self->m_viewStack->setCurrentIndex(0);
             } else {
                 QMessageBox::warning(self, "失败", resp["message"].toString());
             }
@@ -348,9 +378,10 @@ void ProfilePage::onEditClicked() {
 }
 
 void ProfilePage::onSaveClicked() {
+    // 先发送更新请求，成功后由 updateProfile 的回调切换视图
     updateProfile(m_nicknameEdit->text(), m_phoneEdit->text(),
                   m_emailEdit->text(), m_bioEdit->toPlainText());
-    m_viewStack->setCurrentIndex(0);
+    // 注意：不在这里切换视图，由 updateProfile 回调处理
 }
 
 void ProfilePage::onCancelClicked() {
@@ -359,4 +390,32 @@ void ProfilePage::onCancelClicked() {
 
 void ProfilePage::onChangePasswordClicked() {
     changePassword(m_oldPasswordEdit->text(), m_newPasswordEdit->text());
+}
+
+void ProfilePage::onLogoutClicked() {
+    if (QMessageBox::question(this, "确认退出", "确定要退出登录吗？",
+                                QMessageBox::Yes | QMessageBox::No) != QMessageBox::Yes) {
+        return;
+    }
+
+    // ===== 正确顺序：先发请求（token 还在），再清本地 =====
+    // 1. 先发 LOGOUT_REQUEST 给服务端（此时 token 还在内存里）
+    if (TcpClient::instance().isConnected()) {
+        QJsonObject payload;
+        // 等服务端处理完（清除数据库 token）后，再清本地数据
+        TcpClient::instance().send(
+            Message(Protocol::MessageType::LOGOUT_REQUEST, 0, payload),
+            [this](const Message& /*resp*/) {
+                // 服务端已处理，现在清本地数据
+                TcpClient::instance().clearSession();
+                AuthManager::instance().clearCredentials();
+                emit logoutRequested();
+            }
+        );
+    } else {
+        // 已断开连接，直接清本地数据
+        TcpClient::instance().clearSession();
+        AuthManager::instance().clearCredentials();
+        emit logoutRequested();
+    }
 }
