@@ -28,29 +28,62 @@ MainWindow::MainWindow(QWidget* parent) : QMainWindow(parent) {
 
     auto& tcp = TcpClient::instance();
     
-    tcp.registerPushHandler(Protocol::MessageType::RECEIVE_MESSAGE, 
+    tcp.registerPushHandler(Protocol::MessageType::RECEIVE_MESSAGE,
         [this](const Message& msg) {
             QMetaObject::invokeMethod(this, [this, msg]() {
-                if (m_chatPage && this->isVisible()) {
+                if (m_chatPage)
                     static_cast<ChatPage*>(m_chatPage)->handleIncomingMessage(msg.payload());
-                }
             }, Qt::QueuedConnection);
         });
-    
-    tcp.registerPushHandler(Protocol::MessageType::ONLINE_STATUS_UPDATE, 
+
+    tcp.registerPushHandler(Protocol::MessageType::ONLINE_STATUS_UPDATE,
         [this](const Message& msg) {
             QMetaObject::invokeMethod(this, [this, msg]() {
-                if (m_chatPage && this->isVisible()) {
+                if (m_chatPage)
                     static_cast<ChatPage*>(m_chatPage)->handleOnlineStatusUpdate(msg.payload());
-                }
             }, Qt::QueuedConnection);
         });
+
+    // Handle server kicking this client (multi-login)
+    tcp.registerPushHandler(Protocol::MessageType::ERROR_RESPONSE,
+        [this](const Message& msg) {
+            QJsonObject payload = msg.payload();
+            QString message = payload["message"].toString();
+            if (message.contains("其他设备") || message.contains("会话已断开")) {
+                AuthManager::instance().clearCredentials();
+                TcpClient::instance().clearSession();
+                TcpClient::instance().disconnectFromServer();
+                
+                QMetaObject::invokeMethod(this, [this, message]() {
+                    QMessageBox::warning(nullptr, "提示", message);
+                    auto* loginWindow = new LoginWindow();
+                    loginWindow->show();
+                    this->deleteLater();
+                }, Qt::QueuedConnection);
+            }
+        });
+
+    // Handle unexpected disconnection (server down)
+    connect(&tcp, &TcpClient::disconnected, this, [this]() {
+        if (!TcpClient::instance().isConnected() && TcpClient::instance().currentToken().isEmpty()) {
+            QMetaObject::invokeMethod(this, [this]() {
+                if (this->isVisible() && !TcpClient::instance().currentToken().isEmpty()) {
+                    QMessageBox::warning(nullptr, "提示", "与服务器断开连接");
+                    auto* loginWindow = new LoginWindow();
+                    loginWindow->show();
+                    this->deleteLater();
+                }
+            }, Qt::QueuedConnection);
+        }
+    });
 }
 
 MainWindow::~MainWindow() {
     auto& tcp = TcpClient::instance();
     tcp.registerPushHandler(Protocol::MessageType::RECEIVE_MESSAGE, nullptr);
     tcp.registerPushHandler(Protocol::MessageType::ONLINE_STATUS_UPDATE, nullptr);
+    tcp.registerPushHandler(Protocol::MessageType::FRIEND_REQUEST_NOTIFY, nullptr);
+    tcp.registerPushHandler(Protocol::MessageType::ERROR_RESPONSE, nullptr);
 }
 
 void MainWindow::setupUi() {

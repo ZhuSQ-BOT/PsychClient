@@ -1,57 +1,369 @@
 #include "ui/chat_page.h"
 #include "network/tcp_client.h"
 #include "protocol.h"
+#include "message.h"
 #include <QHBoxLayout>
 #include <QVBoxLayout>
-#include <QSplitter>
-#include <QLabel>
-#include <QGroupBox>
+#include <QScrollBar>
 #include <QDateTime>
+#include <QFileDialog>
+#include <QMessageBox>
+#include <QMouseEvent>
+#include <QTimer>
+#include <QGridLayout>
+#include <QListWidget>
 #include <QJsonArray>
+#include <QJsonDocument>
 #include <QJsonObject>
 
+static const QStringList EMOJI_S = {
+    "😀","😃","😄","😁","😆","🤣","😂","🙂","😊","😇",
+    "😍","🤩","😘","😋","😛","😜","🤪","😎","🤗","🤔",
+    "😐","😶","😏","😒","🙄","😬","😮","😯","😴","🤤",
+    "😢","😭","😤","😡","🤬","🤯","😱","😨","😰","😥",
+    "💀","💩","👍","👎","👏","🙌","💪","🤝","🙏","❤️",
+    "🧡","💛","💚","💙","💜","🖤","💔","❣️","💕","💯",
+    "🔥","⭐","🎉","🎊","🌸","🌺","🌻","🌹","🍀","☀️",
+    "✅","❌","❓","❗","🔔","💤","💢","👋","💌","💬"
+};
+
+// ================================================================
+ContactItemWidget::ContactItemWidget(const Contact& c, QWidget* parent) 
+    : QWidget(parent), m_contactId(c.id)
+{
+    setFixedHeight(68);
+    setCursor(Qt::PointingHandCursor);
+    
+    auto* row = new QHBoxLayout(this);
+    row->setContentsMargins(14, 10, 14, 10);
+    row->setSpacing(12);
+    
+    // Avatar
+    QString avLetter = c.name.left(1);
+    if(avLetter.isEmpty()) avLetter = "?";
+    QColor avBg = c.name.startsWith("AI") ? QColor("#4A90D9") : QColor("#1a237e");
+    
+    auto* av = new QLabel(avLetter);
+    av->setFixedSize(46, 46);
+    av->setAlignment(Qt::AlignCenter);
+    av->setStyleSheet(QString(
+        "QLabel { background: %1; color: white; border-radius: 23px; "
+        "font-size: 18px; font-weight: bold; min-width: 46px; min-height: 46px; }"
+    ).arg(avBg.name()));
+    row->addWidget(av);
+    
+    // Info
+    auto* info = new QVBoxLayout;
+    info->setSpacing(3);
+    
+    auto* nameLabel = new QLabel(c.name);
+    nameLabel->setStyleSheet("font-size: 15px; color: #111; font-weight: 500; border: none;");
+    info->addWidget(nameLabel);
+    
+    auto* statusLabel = new QLabel(c.isOnline ? "在线" : "离线");
+    statusLabel->setStyleSheet(QString(
+        "font-size: 12px; color: %1; border: none;"
+    ).arg(c.isOnline ? "#07C160" : "#999"));
+    info->addWidget(statusLabel);
+    
+    row->addLayout(info, 1);
+}
+
+void ContactItemWidget::mousePressEvent(QMouseEvent* event) {
+    Q_UNUSED(event);
+    emit clicked();
+}
+
+// ================================================================
+MessageBubbleWidget::MessageBubbleWidget(const ChatMessage& msg, int myId, QWidget* parent) 
+    : QWidget(parent)
+{
+    bool isMe = (msg.senderId == myId);
+    
+    auto* row = new QHBoxLayout(this);
+    row->setContentsMargins(0, 0, 0, 0);
+    row->setSpacing(12);
+    
+    // Avatar
+    QString avLetter = isMe ? "我" : msg.senderName.left(1);
+    if(avLetter.isEmpty()) avLetter = "?";
+    QColor avBg = isMe ? QColor("#07C160") : QColor("#7986CB");
+    
+    auto* av = new QLabel(avLetter);
+    av->setFixedSize(40, 40);
+    av->setAlignment(Qt::AlignCenter);
+    av->setStyleSheet(QString(
+        "QLabel { background: %1; color: white; border-radius: 20px; "
+        "font-size: 16px; font-weight: bold; min-width: 40px; min-height: 40px; "
+        "box-shadow: 0 1px 2px rgba(0,0,0,0.1); }"
+    ).arg(avBg.name()));
+    
+    // Bubble
+    auto* bubbleContainer = new QWidget;
+    auto* bubbleLayout = new QVBoxLayout(bubbleContainer);
+    bubbleLayout->setContentsMargins(0, 0, 0, 0);
+    bubbleLayout->setSpacing(4);
+    
+    auto* bubble = new QLabel(msg.content);
+    bubble->setWordWrap(true);
+    bubble->setStyleSheet(QString(
+        "QLabel { background: %1; border: 1px solid %2; "
+        "border-radius: %3; padding: 12px 16px; font-size: 14px; line-height: 1.6; "
+        "color: #333; max-width: 300px; }"
+    ).arg(
+        isMe ? "#E8F4FC" : "white",
+        isMe ? "#E8F4FC" : "#E5E5E5",
+        isMe ? "18px 18px 4px 18px" : "18px 18px 18px 4px"
+    ));
+    bubbleLayout->addWidget(bubble);
+    
+    if (!msg.timestamp.isEmpty()) {
+        auto* timeLabel = new QLabel(msg.timestamp);
+        timeLabel->setStyleSheet("font-size: 10px; color: #999; border: none;");
+        timeLabel->setAlignment(isMe ? Qt::AlignRight : Qt::AlignLeft);
+        bubbleLayout->addWidget(timeLabel);
+    }
+    
+    if(isMe) {
+        row->addStretch();
+        row->addWidget(bubbleContainer);
+        row->addWidget(av);
+    } else {
+        row->addWidget(av);
+        row->addWidget(bubbleContainer);
+        row->addStretch();
+    }
+}
+
+// ================================================================
 ChatPage::ChatPage(QWidget* parent) : QWidget(parent) {
     setupUi();
 }
 
-void ChatPage::loadData() {
+void ChatPage::setupUi() {
+    auto* root = new QHBoxLayout(this);
+    root->setContentsMargins(0, 0, 0, 0);
+    root->setSpacing(0);
+
+    // ---- Left: contact list ----
+    auto* left = new QWidget;
+    left->setFixedWidth(260);
+    left->setStyleSheet("background: #F2F2F2;");
+    auto* ll = new QVBoxLayout(left);
+    ll->setContentsMargins(0, 0, 0, 0);
+    ll->setSpacing(0);
+
+    auto* searchBarW = new QWidget;
+    searchBarW->setFixedHeight(50);
+    searchBarW->setStyleSheet("background: #ECECEC;");
+    auto* sl = new QHBoxLayout(searchBarW);
+    sl->setContentsMargins(16, 10, 16, 10);
+    
+    auto* searchBtn = new QPushButton("  🔍  搜索");
+    searchBtn->setFixedHeight(34);
+    searchBtn->setStyleSheet(
+        "QPushButton { background: white; border: 1px solid #DDD; border-radius: 4px; "
+        "color: #AAA; font-size: 13px; text-align: left; padding-left: 10px; }"
+        "QPushButton:hover { background: #F5F5F5; }"
+    );
+    connect(searchBtn, &QPushButton::clicked, this, &ChatPage::onAddFriend);
+    sl->addWidget(searchBtn);
+    ll->addWidget(searchBarW);
+
+    m_contactScroll = new QScrollArea;
+    m_contactScroll->setWidgetResizable(true);
+    m_contactScroll->setStyleSheet("QScrollArea { border: none; background: #F2F2F2; }");
+    auto* cw = new QWidget;
+    cw->setStyleSheet("background: #F2F2F2;");
+    m_contactLayout = new QVBoxLayout(cw);
+    m_contactLayout->setContentsMargins(0, 0, 0, 0);
+    m_contactLayout->setSpacing(0);
+    m_contactLayout->addStretch();
+    m_contactScroll->setWidget(cw);
+    ll->addWidget(m_contactScroll, 1);
+    root->addWidget(left);
+
+    // ---- Right: chat ----
+    auto* right = new QWidget;
+    auto* rl = new QVBoxLayout(right);
+    rl->setContentsMargins(0, 0, 0, 0);
+    rl->setSpacing(0);
+
+    auto* titleBar = new QWidget;
+    titleBar->setFixedHeight(50);
+    titleBar->setStyleSheet("background: #ECECEC; border-bottom: 1px solid #D8D8D8;");
+    auto* tl = new QHBoxLayout(titleBar);
+    tl->setContentsMargins(16, 0, 16, 0);
+    m_chatTitle = new QLabel("选择联系人");
+    m_chatTitle->setStyleSheet("font-size: 16px; font-weight: bold; color: #111; border: none;");
+    tl->addWidget(m_chatTitle);
+    tl->addStretch();
+    rl->addWidget(titleBar);
+
+    m_msgScroll = new QScrollArea;
+    m_msgScroll->setWidgetResizable(true);
+    m_msgScroll->setStyleSheet("QScrollArea { border: none; background: #F0F0F0; }");
+    m_msgWidget = new QWidget;
+    m_msgWidget->setStyleSheet("background: #F0F0F0;");
+    m_msgLayout = new QVBoxLayout(m_msgWidget);
+    m_msgLayout->setContentsMargins(14, 10, 14, 10);
+    m_msgLayout->setSpacing(0);
+    m_msgLayout->addStretch();
+    m_msgScroll->setWidget(m_msgWidget);
+    rl->addWidget(m_msgScroll, 1);
+
+    auto* inputBar = new QWidget;
+    inputBar->setFixedHeight(142);
+    inputBar->setStyleSheet("background: #F5F5F5; border-top: 1px solid #D8D8D8;");
+    auto* il = new QVBoxLayout(inputBar);
+    il->setContentsMargins(14, 6, 14, 10);
+    il->setSpacing(6);
+    
+    auto* toolRow = new QHBoxLayout;
+    toolRow->setSpacing(4);
+    
+    auto makeToolBtn = [](const QString& icon) -> QPushButton* {
+        auto* b = new QPushButton(icon);
+        b->setFixedSize(32, 32);
+        b->setStyleSheet(
+            "QPushButton { font-size: 18px; border: none; background: transparent; }"
+            "QPushButton:hover { background: #DDD; border-radius: 4px; }"
+        );
+        return b;
+    };
+    
+    auto* emojiBtn = makeToolBtn("😊");
+    auto* imgBtn = makeToolBtn("🖼");
+    toolRow->addWidget(emojiBtn);
+    toolRow->addWidget(imgBtn);
+    toolRow->addStretch();
+    il->addLayout(toolRow);
+    
+    auto* sendRow = new QHBoxLayout;
+    sendRow->setSpacing(10);
+    
+    m_inputEdit = new QLineEdit;
+    m_inputEdit->setStyleSheet(
+        "QLineEdit { background: white; border: 1px solid #DDD; border-radius: 4px; "
+        "padding: 8px 12px; font-size: 14px; color: #333; }"
+        "QLineEdit:focus { border-color: #07C160; }"
+    );
+    m_inputEdit->setFixedHeight(34);
+    sendRow->addWidget(m_inputEdit, 1);
+    
+    m_sendBtn = new QPushButton("发送");
+    m_sendBtn->setFixedSize(66, 34);
+    m_sendBtn->setStyleSheet(
+        "QPushButton { background: #07C160; color: white; border: none; border-radius: 4px; "
+        "font-size: 13px; font-weight: bold; }"
+        "QPushButton:hover { background: #06AD56; }"
+        "QPushButton:disabled { background: #BDBDBD; }"
+    );
+    sendRow->addWidget(m_sendBtn);
+    il->addLayout(sendRow);
+    rl->addWidget(inputBar);
+    root->addWidget(right, 1);
+
+    connect(m_sendBtn, &QPushButton::clicked, this, &ChatPage::onSendMessage);
+    connect(m_inputEdit, &QLineEdit::returnPressed, this, &ChatPage::onSendMessage);
+    connect(emojiBtn, &QPushButton::clicked, this, &ChatPage::showEmojiPopup);
+    connect(imgBtn, &QPushButton::clicked, this, &ChatPage::onSendImage);
+}
+
+// ================================================================
+void ChatPage::populateContacts() {
+    while(m_contactLayout->count() > 1) {
+        auto* item = m_contactLayout->takeAt(0);
+        if(item->widget()) item->widget()->deleteLater();
+        delete item;
+    }
+    
+    for(const auto& c : m_contacts) {
+        auto* item = new ContactItemWidget(c);
+        connect(item, &ContactItemWidget::clicked, this, &ChatPage::onContactClicked);
+        m_contactLayout->insertWidget(m_contactLayout->count() - 1, item);
+    }
+}
+
+void ChatPage::onContactClicked() {
+    auto* item = qobject_cast<ContactItemWidget*>(sender());
+    if(!item) return;
+    
+    int id = item->contactId();
+    for(const auto& c : m_contacts) {
+        if(c.id == id) {
+            m_currentContactId = id;
+            m_chatTitle->setText(c.name);
+            clearMessages();
+            loadMessageHistory(id);
+            return;
+        }
+    }
+}
+
+// ================================================================
+void ChatPage::clearMessages() {
+    while(m_msgLayout->count() > 1) {
+        auto* item = m_msgLayout->takeAt(0);
+        if(item->widget()) item->widget()->deleteLater();
+        delete item;
+    }
+}
+
+void ChatPage::addMessageBubble(const ChatMessage& msg) {
+    int myId = TcpClient::instance().currentUserId();
+    auto* bubble = new MessageBubbleWidget(msg, myId);
+    m_msgLayout->insertWidget(m_msgLayout->count() - 1, bubble);
+    
+    QTimer::singleShot(30, [this](){
+        m_msgScroll->verticalScrollBar()->setValue(m_msgScroll->verticalScrollBar()->maximum());
+    });
+}
+
+void ChatPage::displayMessages() {
+    clearMessages();
+    if(m_currentContactId < 0) return;
+    
+    for(const auto& m : m_conversations.value(m_currentContactId)) {
+        addMessageBubble(m);
+    }
+}
+
+// ================================================================
+void ChatPage::loadData(bool force) {
+    if(!force && !m_contacts.isEmpty()) return;
+    
     TcpClient::instance().send(
-        Message(Protocol::MessageType::GET_CONTACTS_REQUEST, 0, QJsonObject{}),
-        [this](const Message& response) {
-            QMetaObject::invokeMethod(this, [this, response]() {
-                QJsonObject resp = response.payload();
-                if (resp["code"].toInt() != 0) return;
-
+        Message(Protocol::MessageType::GET_CONTACTS_REQUEST, 0, QJsonObject()),
+        [this](const Message& resp) {
+            QMetaObject::invokeMethod(this, [this, resp](){
+                auto r = resp.payload();
+                if(r["code"].toInt() != 0) return;
+                
+                // 正确解析数据
+                QJsonArray arr;
+                if (r.contains("data")) {
+                    auto dataObj = r["data"].toObject();
+                    if (dataObj.contains("contacts")) {
+                        arr = dataObj["contacts"].toArray();
+                    }
+                } else if (r.contains("contacts")) {
+                    arr = r["contacts"].toArray();
+                }
+                
                 m_contacts.clear();
-                QJsonObject data = resp["data"].toObject();
-
-                // AI bot always first
-                ChatContact ai;
-                ai.userId = -1;
-                ai.nickname = "AI助手";
-                ai.username = "AI助手";
-                ai.role = "ai";
-                ai.online = true;
-                m_contacts.append(ai);
-
-                // Counselors from server
-                QJsonArray counselors = data["counselors"].toArray();
-                for (const auto& c : counselors) {
-                    QJsonObject o = c.toObject();
-                    ChatContact ct;
-                    ct.userId = o["userId"].toInt();
-                    ct.username = o["username"].toString();
-                    ct.nickname = o["nickname"].toString();
-                    ct.role = o["role"].toString();
-                    ct.online = o["isOnline"].toBool();
-                    m_contacts.append(ct);
+                for(const auto& v : arr) {
+                    auto o = v.toObject();
+                    Contact c;
+                    c.id = o["userId"].toInt();
+                    c.name = o["nickname"].toString();
+                    if(c.name.isEmpty()) c.name = o["username"].toString();
+                    c.role = o["role"].toString();
+                    c.isOnline = o["isOnline"].toBool();
+                    m_contacts.append(c);
                 }
-
+                
                 populateContacts();
-                if (!m_contacts.isEmpty()) {
-                    m_contactList->setCurrentRow(0);
-                    onContactSelected(0);
-                }
             }, Qt::QueuedConnection);
         }
     );
@@ -60,213 +372,87 @@ void ChatPage::loadData() {
 void ChatPage::loadMessageHistory(int contactId) {
     TcpClient::instance().send(
         Message(Protocol::MessageType::GET_MESSAGE_HISTORY_REQUEST, 0,
-                QJsonObject{{"otherUserId", contactId}}),
-        [this, contactId](const Message& response) {
-            QMetaObject::invokeMethod(this, [this, contactId, response]() {
-                QJsonObject resp = response.payload();
-                if (resp["code"].toInt() != 0) return;
-
-                QJsonObject data = resp["data"].toObject();
-                QJsonArray msgs = data["messages"].toArray();
-                QVector<ChatMessage> messages;
-                for (const auto& m : msgs) {
-                    QJsonObject o = m.toObject();
-                    ChatMessage msg;
-                    msg.messageId = o["id"].toInt();
-                    msg.senderId = o["senderId"].toInt();
-                    msg.senderName = o["senderName"].toString();
-                    msg.content = o["content"].toString();
-                    msg.timestamp = o["createdAt"].toString();
-                    msg.isRead = o["isRead"].toBool();
-                    messages.append(msg);
+            QJsonObject{{"otherUserId", contactId}, {"page", 1}, {"pageSize", 50}}),
+        [this, contactId](const Message& resp) {
+            QMetaObject::invokeMethod(this, [this, contactId, resp](){
+                auto r = resp.payload();
+                if(r["code"].toInt() != 0) return;
+                
+                // 正确解析数据
+                QJsonArray msgs;
+                if (r.contains("data")) {
+                    auto dataObj = r["data"].toObject();
+                    msgs = dataObj["messages"].toArray();
+                } else if (r.contains("messages")) {
+                    msgs = r["messages"].toArray();
                 }
-                m_conversations[contactId] = messages;
-                displayMessages();
+                
+                QVector<ChatMessage> vec;
+                for(int i = msgs.size() - 1; i >= 0; --i) {
+                    auto o = msgs[i].toObject();
+                    ChatMessage m;
+                    m.messageId = o["id"].toInt();
+                    m.senderId = o["senderId"].toInt();
+                    m.senderName = o["senderName"].toString();
+                    m.content = o["content"].toString();
+                    m.msgType = o["msgType"].toString();
+                    
+                    auto dt = QDateTime::fromString(o["createdAt"].toString(), "yyyy-MM-dd hh:mm:ss");
+                    m.timestamp = dt.isValid() ? dt.toString("hh:mm") : "";
+                    
+                    vec.prepend(m);
+                }
+                
+                m_conversations[contactId] = vec;
+                if(contactId == m_currentContactId) displayMessages();
             }, Qt::QueuedConnection);
         }
     );
 }
 
-void ChatPage::setupUi() {
-    auto* mainLayout = new QHBoxLayout(this);
-    mainLayout->setContentsMargins(0, 0, 0, 0);
-    mainLayout->setSpacing(0);
-
-    auto* splitter = new QSplitter(Qt::Horizontal);
-
-    // Left: Contact list
-    auto* contactWidget = new QWidget();
-    contactWidget->setMinimumWidth(220);
-    contactWidget->setMaximumWidth(300);
-    auto* contactLayout = new QVBoxLayout(contactWidget);
-    contactLayout->setContentsMargins(10, 10, 10, 10);
-
-    auto* contactTitle = new QLabel("联系人");
-    contactTitle->setStyleSheet("font-size: 16px; font-weight: bold; color: #1a237e; padding: 5px;");
-    contactLayout->addWidget(contactTitle);
-
-    m_contactList = new QListWidget();
-    m_contactList->setStyleSheet(
-        "QListWidget { border: 1px solid #ddd; border-radius: 4px; } "
-        "QListWidget::item { padding: 10px; border-bottom: 1px solid #f0f0f0; } "
-        "QListWidget::item:selected { background-color: #e3f2fd; color: #1a237e; font-weight: bold; } "
-        "QListWidget::item:hover { background-color: #f5f5f5; }"
-    );
-    contactLayout->addWidget(m_contactList);
-
-    connect(m_contactList, &QListWidget::currentRowChanged, this, &ChatPage::onContactSelected);
-    splitter->addWidget(contactWidget);
-
-    // Right: Chat area
-    auto* chatWidget = new QWidget();
-    auto* chatLayout = new QVBoxLayout(chatWidget);
-    chatLayout->setContentsMargins(10, 10, 10, 10);
-    chatLayout->setSpacing(10);
-
-    m_messageArea = new QTextEdit();
-    m_messageArea->setReadOnly(true);
-    m_messageArea->setStyleSheet(
-        "QTextEdit { border: 1px solid #ddd; border-radius: 4px; "
-        "background-color: #fafafa; padding: 10px; font-size: 13px; }"
-    );
-    chatLayout->addWidget(m_messageArea, 1);
-
-    auto* inputLayout = new QHBoxLayout();
-    inputLayout->setSpacing(8);
-
-    m_inputEdit = new QLineEdit();
-    m_inputEdit->setPlaceholderText("输入消息...");
-    m_inputEdit->setMaxLength(2000);
-    m_inputEdit->setStyleSheet(
-        "QLineEdit { border: 1px solid #ddd; border-radius: 4px; padding: 8px 12px; font-size: 13px; }"
-        "QLineEdit:focus { border-color: #1a237e; }"
-    );
-    inputLayout->addWidget(m_inputEdit, 1);
-
-    m_sendButton = new QPushButton("发送");
-    m_sendButton->setFixedSize(80, 36);
-    m_sendButton->setStyleSheet(
-        "QPushButton { background-color: #1a237e; color: white; font-size: 13px; "
-        "border-radius: 4px; font-weight: bold; } "
-        "QPushButton:hover { background-color: #283593; } "
-        "QPushButton:disabled { background-color: #ccc; }"
-    );
-    inputLayout->addWidget(m_sendButton);
-
-    chatLayout->addLayout(inputLayout);
-
-    connect(m_sendButton, &QPushButton::clicked, this, &ChatPage::onSendMessage);
-    connect(m_inputEdit, &QLineEdit::returnPressed, this, &ChatPage::onSendMessage);
-
-    splitter->addWidget(chatWidget);
-    splitter->setStretchFactor(0, 0);
-    splitter->setStretchFactor(1, 1);
-
-    mainLayout->addWidget(splitter);
-}
-
-void ChatPage::populateContacts() {
-    m_contactList->clear();
-    for (const auto& c : m_contacts) {
-        QString roleText;
-        if (c.role == "ai") roleText = "AI";
-        else if (c.role == "counselor") roleText = "咨询师";
-        else roleText = "用户";
-
-        QString display = QString("%1 [%2]")
-            .arg(c.nickname.isEmpty() ? c.username : c.nickname)
-            .arg(roleText);
-
-        if (c.unreadCount > 0) display += QString(" (%1)").arg(c.unreadCount);
-
-        auto* item = new QListWidgetItem(display);
-        item->setForeground(c.online ? QColor(76, 175, 80) : QColor(158, 158, 158));
-        item->setData(Qt::UserRole, c.userId);
-        m_contactList->addItem(item);
-    }
-}
-
-void ChatPage::onContactSelected(int row) {
-    if (row < 0 || row >= m_contacts.size()) return;
-
-    const auto& contact = m_contacts[row];
-    m_currentContactId = contact.userId;
-    m_currentContactName = contact.nickname.isEmpty() ? contact.username : contact.nickname;
-
-    for (auto& c : m_contacts) {
-        if (c.userId == contact.userId) { c.unreadCount = 0; break; }
-    }
-    populateContacts();
-    m_contactList->setCurrentRow(row);
-
-    loadMessageHistory(m_currentContactId);
-}
-
-void ChatPage::displayMessages() {
-    m_messageArea->clear();
-    if (m_currentContactId < 0) return;
-    const auto& messages = m_conversations.value(m_currentContactId);
-    for (const auto& msg : messages) appendMessage(msg);
-}
-
-void ChatPage::appendMessage(const ChatMessage& msg) {
-    int myId = TcpClient::instance().currentUserId();
-    bool isMe = (msg.senderId == myId);
-    QString html = QString(
-        "<div style='text-align: %1; margin: 8px 0;'>"
-        "<span style='font-size: 11px; color: #999;'>%2 %3</span><br>"
-        "<span style='background-color: %4; color: %5; padding: 8px 12px; "
-        "border-radius: 8px; display: inline-block; max-width: 70%%;'>%6</span></div>")
-        .arg(isMe ? "right" : "left",
-             msg.senderName.toHtmlEscaped(),
-             msg.timestamp.toHtmlEscaped(),
-             isMe ? "#1a237e" : "#e0e0e0",
-             isMe ? "white" : "#333",
-             msg.content.toHtmlEscaped());
-    m_messageArea->append(html);
-}
-
 void ChatPage::onSendMessage() {
-    const QString text = m_inputEdit->text().trimmed();
-    if (text.isEmpty() || text.length() > 2000 || m_currentContactId < 0) return;
-
-    int contactId = m_currentContactId;
-    Protocol::MessageType msgType = (contactId == -1)
-        ? Protocol::MessageType::AI_CHAT_REQUEST
-        : Protocol::MessageType::SEND_MESSAGE;
-
+    auto text = m_inputEdit->text().trimmed();
+    if(text.isEmpty() || m_contacts.isEmpty()) return;
+    
+    int cid = m_currentContactId;
+    auto mtype = (cid == -1) ? Protocol::MessageType::AI_CHAT_REQUEST : Protocol::MessageType::SEND_MESSAGE;
+    
     TcpClient::instance().send(
-        Message(msgType, 0,
-            QJsonObject{{"receiverId", contactId}, {"content", text}}),
-        [this, text, contactId](const Message& response) {
-            QMetaObject::invokeMethod(this, [this, text, contactId, response]() {
-                QJsonObject resp = response.payload();
-                if (resp["code"].toInt() != 0) return;
-
-                // Add user message
-                ChatMessage myMsg;
-                myMsg.senderId = TcpClient::instance().currentUserId();
-                myMsg.senderName = TcpClient::instance().currentUsername();
-                myMsg.content = text;
-                myMsg.timestamp = QDateTime::currentDateTime().toString("hh:mm");
-                myMsg.isRead = true;
-                m_conversations[contactId].append(myMsg);
-                appendMessage(myMsg);
+        Message(mtype, 0, QJsonObject{{"receiverId", cid}, {"content", text}, {"msgType", "text"}}),
+        [this, text, cid](const Message& resp) {
+            QMetaObject::invokeMethod(this, [this, text, cid, resp](){
+                if(resp.payload()["code"].toInt() != 0) return;
+                
+                ChatMessage my;
+                my.senderId = TcpClient::instance().currentUserId();
+                my.senderName = TcpClient::instance().currentUsername();
+                my.content = text;
+                my.msgType = "text";
+                my.timestamp = QDateTime::currentDateTime().toString("hh:mm");
+                
+                m_conversations[cid].append(my);
+                if(cid == m_currentContactId) addMessageBubble(my);
+                
                 m_inputEdit->clear();
-
-                // AI response
-                if (contactId == -1) {
-                    QJsonObject d = resp["data"].toObject();
-                    QString aiText = d["content"].toString();
-                    if (!aiText.isEmpty()) {
-                        ChatMessage aiMsg;
-                        aiMsg.senderId = -1;
-                        aiMsg.senderName = "AI助手";
-                        aiMsg.content = aiText;
-                        aiMsg.timestamp = QDateTime::currentDateTime().toString("hh:mm");
-                        aiMsg.isRead = true;
-                        m_conversations[contactId].append(aiMsg);
-                        appendMessage(aiMsg);
+                
+                if(cid == -1) {
+                    QString aiText;
+                    if(resp.payload().contains("data")) {
+                        aiText = resp.payload()["data"].toObject()["content"].toString();
+                    } else {
+                        aiText = resp.payload()["content"].toString();
+                    }
+                    
+                    if(!aiText.isEmpty()) {
+                        ChatMessage ai;
+                        ai.senderId = -1;
+                        ai.senderName = "AI助手";
+                        ai.content = aiText;
+                        ai.msgType = "text";
+                        ai.timestamp = QDateTime::currentDateTime().toString("hh:mm");
+                        
+                        m_conversations[cid].append(ai);
+                        if(cid == m_currentContactId) addMessageBubble(ai);
                     }
                 }
             }, Qt::QueuedConnection);
@@ -274,54 +460,189 @@ void ChatPage::onSendMessage() {
     );
 }
 
-int ChatPage::messageCount() const {
-    if (m_currentContactId < 0) return 0;
-    return m_conversations.value(m_currentContactId).size();
-}
-
-ChatMessage ChatPage::getMessage(int index) const {
-    if (m_currentContactId < 0) return {};
-    const auto& msgs = m_conversations.value(m_currentContactId);
-    if (index < 0 || index >= msgs.size()) return {};
-    return msgs[index];
-}
-
-int ChatPage::getUnreadCount(int contactId) const {
-    for (const auto& c : m_contacts) {
-        if (c.userId == contactId) return c.unreadCount;
-    }
-    return 0;
-}
-
 void ChatPage::handleIncomingMessage(const QJsonObject& data) {
-    QMetaObject::invokeMethod(this, [this, data]() {
-        ChatMessage msg;
-        msg.messageId = data["msgId"].toInt();
-        msg.senderId = data["senderId"].toInt();
-        msg.senderName = data["senderName"].toString();
-        msg.content = data["content"].toString();
-        msg.timestamp = data["timestamp"].toString();
-        msg.isRead = false;
-
-        int senderId = msg.senderId;
-        m_conversations[senderId].append(msg);
-
-        for (auto& c : m_contacts) {
-            if (c.userId == senderId) { c.unreadCount++; break; }
-        }
-        populateContacts();
-
-        if (m_currentContactId == senderId) appendMessage(msg);
-    }, Qt::QueuedConnection);
+    int sid = data["senderId"].toInt();
+    if(sid == TcpClient::instance().currentUserId()) return;
+    
+    ChatMessage m;
+    m.senderId = sid;
+    m.senderName = data["senderName"].toString();
+    m.content = data["content"].toString();
+    m.msgType = data["msgType"].toString();
+    m.timestamp = QDateTime::currentDateTime().toString("hh:mm");
+    
+    m_conversations[sid].append(m);
+    if(m_currentContactId == sid) {
+        QMetaObject::invokeMethod(this, [this, m](){
+            addMessageBubble(m);
+        }, Qt::QueuedConnection);
+    }
 }
 
 void ChatPage::handleOnlineStatusUpdate(const QJsonObject& data) {
-    QMetaObject::invokeMethod(this, [this, data]() {
-        int userId = data["userId"].toInt();
-        bool online = data["isOnline"].toBool();
-        for (auto& c : m_contacts) {
-            if (c.userId == userId) { c.online = online; break; }
+    int uid = data["userId"].toInt();
+    bool on = data["isOnline"].toBool();
+    
+    for(auto& c : m_contacts) {
+        if(c.id == uid) {
+            c.isOnline = on;
+            break;
         }
-        populateContacts();
-    }, Qt::QueuedConnection);
+    }
+    populateContacts();
+}
+
+// ================================================================
+void ChatPage::onAddFriend() {
+    auto* dlg = new QDialog(this);
+    dlg->setWindowTitle("添加朋友");
+    dlg->resize(380, 360);
+    auto* l = new QVBoxLayout(dlg);
+    l->setContentsMargins(20, 20, 20, 20);
+    l->setSpacing(12);
+    
+    auto* edit = new QLineEdit;
+    edit->setPlaceholderText("昵称/用户名");
+    edit->setStyleSheet("padding: 10px; border: 1px solid #DDD; border-radius: 6px; font-size: 14px;");
+    l->addWidget(edit);
+    
+    auto* s = new QPushButton("搜索");
+    s->setStyleSheet(
+        "QPushButton { background: #07C160; color: white; padding: 10px; "
+        "border-radius: 6px; font-size: 14px; font-weight: bold; border: none; } "
+        "QPushButton:hover { background: #06AD56; }"
+    );
+    l->addWidget(s);
+    
+    auto* lst = new QListWidget;
+    lst->setStyleSheet(
+        "QListWidget { border: 1px solid #EEE; border-radius: 6px; }"
+        "QListWidget::item { padding: 10px; }"
+    );
+    l->addWidget(lst);
+    
+    auto* a = new QPushButton("添加到通讯录");
+    a->setEnabled(false);
+    a->setStyleSheet(
+        "QPushButton { background: #07C160; color: white; padding: 10px; border-radius: 6px; "
+        "font-size: 14px; font-weight: bold; border: none; }"
+        "QPushButton:hover { background: #06AD56; }"
+        "QPushButton:disabled { background: #BDBDBD; }"
+    );
+    l->addWidget(a);
+    
+    connect(lst, &QListWidget::itemSelectionChanged, [lst, a](){
+        a->setEnabled(!lst->selectedItems().isEmpty());
+    });
+    
+    connect(s, &QPushButton::clicked, [this, edit, lst](){
+        auto kw = edit->text().trimmed();
+        if(kw.isEmpty()) return;
+        
+        TcpClient::instance().send(
+            Message(Protocol::MessageType::SEARCH_USERS_REQUEST, 0, QJsonObject{{"keyword", kw}}),
+            [lst](const Message& r) {
+                auto payload = r.payload();
+                QJsonArray arr;
+                if(payload.contains("data")) {
+                    arr = payload["data"].toObject()["users"].toArray();
+                } else if (payload.contains("users")) {
+                    arr = payload["users"].toArray();
+                }
+                
+                lst->clear();
+                for(const auto& v : arr) {
+                    auto o = v.toObject();
+                    auto* it = new QListWidgetItem(
+                        QString("%1 [%2]").arg(o["nickname"].toString(), o["role"].toString())
+                    );
+                    it->setData(Qt::UserRole, o["userId"].toInt());
+                    lst->addItem(it);
+                }
+            }
+        );
+    });
+    
+    connect(a, &QPushButton::clicked, [this, lst, dlg](){
+        auto items = lst->selectedItems();
+        if(items.isEmpty()) return;
+        
+        TcpClient::instance().send(
+            Message(Protocol::MessageType::ADD_CONTACT_REQUEST, 0,
+                QJsonObject{{"contactId", items.first()->data(Qt::UserRole).toInt()}}),
+            [dlg](const Message& r) {
+                if(r.payload()["code"].toInt() == 0) {
+                    QMessageBox::information(nullptr, "", "已发送");
+                    dlg->close();
+                } else {
+                    QMessageBox::warning(nullptr, "", r.payload()["message"].toString());
+                }
+            }
+        );
+    });
+    
+    dlg->exec();
+    dlg->deleteLater();
+}
+
+void ChatPage::onSendImage() {
+    auto path = QFileDialog::getOpenFileName(this, "", "", "Images (*.png *.jpg *.jpeg *.gif *.bmp)");
+    if(path.isEmpty() || m_currentContactId < 0) return;
+    
+    QFile f(path);
+    if(!f.open(QIODevice::ReadOnly)) return;
+    
+    auto b64 = QString("data:image/%1;base64,%2")
+        .arg(path.split('.').last(), QString::fromLatin1(f.readAll().toBase64()));
+    
+    int cid = m_currentContactId;
+    TcpClient::instance().send(
+        Message(Protocol::MessageType::SEND_MESSAGE, 0,
+            QJsonObject{{"receiverId", cid}, {"content", b64}, {"msgType", "image"}}),
+        [this, b64, cid](const Message& r) {
+            QMetaObject::invokeMethod(this, [this, b64, cid, r](){
+                if(r.payload()["code"].toInt() != 0) return;
+                
+                ChatMessage m;
+                m.senderId = TcpClient::instance().currentUserId();
+                m.senderName = TcpClient::instance().currentUsername();
+                m.content = b64;
+                m.msgType = "image";
+                m.timestamp = QDateTime::currentDateTime().toString("hh:mm");
+                
+                m_conversations[cid].append(m);
+                if(cid == m_currentContactId) addMessageBubble(m);
+            }, Qt::QueuedConnection);
+        }
+    );
+}
+
+void ChatPage::showEmojiPopup() {
+    auto* dlg = new QDialog(this, Qt::Popup | Qt::FramelessWindowHint);
+    dlg->setAttribute(Qt::WA_DeleteOnClose);
+    
+    auto* g = new QGridLayout(dlg);
+    g->setSpacing(2);
+    g->setContentsMargins(6, 6, 6, 6);
+    
+    for(int i = 0; i < EMOJI_S.size(); ++i) {
+        auto* b = new QPushButton(EMOJI_S[i]);
+        b->setFixedSize(34, 34);
+        b->setStyleSheet(
+            "QPushButton { font-size: 20px; border: none; background: transparent; }"
+            "QPushButton:hover { background: #E0E0E0; border-radius: 4px; }"
+        );
+        
+        QString e = EMOJI_S[i];
+        connect(b, &QPushButton::clicked, dlg, [this, dlg, e](){
+            m_inputEdit->insert(e);
+            dlg->close();
+        });
+        
+        g->addWidget(b, i / 10, i % 10);
+    }
+    
+    dlg->adjustSize();
+    dlg->move(mapToGlobal(QPoint(60, height() - 190)));
+    dlg->show();
 }

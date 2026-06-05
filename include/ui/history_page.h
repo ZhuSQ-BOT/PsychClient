@@ -47,11 +47,11 @@ private:
 
     QVector<AssessmentRecord> m_records;
 
-    QLabel* m_titleLabel;
-    QLabel* m_statsLabel;
-    QTableWidget* m_recordTable;
-    QChartView* m_chartView;
-    QChart* m_chart;
+    QLabel* m_titleLabel = nullptr;
+    QLabel* m_statsLabel = nullptr;
+    QTableWidget* m_recordTable = nullptr;
+    QChartView* m_chartView = nullptr;
+    QChart* m_chart = nullptr;
 };
 
 #endif // HISTORY_PAGE_H

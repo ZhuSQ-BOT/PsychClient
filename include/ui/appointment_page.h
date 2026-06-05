@@ -82,23 +82,23 @@ private:
     int m_currentCounselorIndex = -1;
     int m_nextAppointmentId = 100;
 
-    QStackedWidget* m_viewStack;
+    QStackedWidget* m_viewStack = nullptr;
 
     // Counselor list view
-    QListWidget* m_counselorList;
-    QPushButton* m_myAppointmentsButton;
+    QListWidget* m_counselorList = nullptr;
+    QPushButton* m_myAppointmentsButton = nullptr;
 
     // Booking view
-    QLabel* m_counselorInfoLabel;
-    QDateTimeEdit* m_dateTimeEdit;
-    QTextEdit* m_notesEdit;
-    QPushButton* m_bookButton;
-    QPushButton* m_backButton;
+    QLabel* m_counselorInfoLabel = nullptr;
+    QDateTimeEdit* m_dateTimeEdit = nullptr;
+    QTextEdit* m_notesEdit = nullptr;
+    QPushButton* m_bookButton = nullptr;
+    QPushButton* m_backButton = nullptr;
 
     // My appointments view
-    QTableWidget* m_appointmentTable;
-    QPushButton* m_cancelButton;
-    QPushButton* m_backFromAppointmentsButton;
+    QTableWidget* m_appointmentTable = nullptr;
+    QPushButton* m_cancelButton = nullptr;
+    QPushButton* m_backFromAppointmentsButton = nullptr;
 };
 
 #endif // APPOINTMENT_PAGE_H

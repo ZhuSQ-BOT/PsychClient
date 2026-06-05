@@ -85,19 +85,19 @@ private:
 
     int m_currentResourceIndex = -1;
 
-    QStackedWidget* m_viewStack;
+    QStackedWidget* m_viewStack = nullptr;
 
     // List view
-    QComboBox* m_categoryFilter;
-    QLineEdit* m_searchEdit;
-    QListWidget* m_resourceList;
+    QComboBox* m_categoryFilter = nullptr;
+    QLineEdit* m_searchEdit = nullptr;
+    QListWidget* m_resourceList = nullptr;
 
     // Detail view
-    QLabel* m_detailTitleLabel;
-    QLabel* m_viewCountLabel;
-    QTextEdit* m_detailView;
-    QPushButton* m_bookmarkButton;
-    QPushButton* m_backButton;
+    QLabel* m_detailTitleLabel = nullptr;
+    QLabel* m_viewCountLabel = nullptr;
+    QTextEdit* m_detailView = nullptr;
+    QPushButton* m_bookmarkButton = nullptr;
+    QPushButton* m_backButton = nullptr;
 };
 
 #endif // RESOURCE_PAGE_H

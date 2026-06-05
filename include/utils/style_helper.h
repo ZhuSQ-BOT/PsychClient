@@ -1,3 +1,4 @@
+
 #ifndef STYLE_HELPER_H
 #define STYLE_HELPER_H
 
@@ -47,6 +48,12 @@ public:
     
     // 表格样式
     static QString tableStyle();
+    
+    // 聊天界面样式
+    static QString chatPageStyle();
+    static QString contactListStyle();
+    static QString messageAreaStyle();
+    static QString chatInputStyle();
     
     // 获取颜色的CSS字符串
     static QString colorToCss(const QColor& color);

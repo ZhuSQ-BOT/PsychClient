@@ -33,14 +33,16 @@ void TcpClient::connectToServer(const QString& host, int port) {
     m_host = host;
     m_port = port;
 
-    // 避免在 ConnectingState 或 ConnectedState 时重复调用 connectToHost
+    // 只要不是已连接状态，都尝试重连
     QAbstractSocket::SocketState state = m_socket->state();
     if (state == QAbstractSocket::ConnectedState) {
         emit connected();  // 已经连接，直接通知
         return;
     }
+    
+    // 如果正在连接，先断开再连接
     if (state == QAbstractSocket::ConnectingState) {
-        return;  // 正在连接中，忽略重复请求
+        m_socket->abort();
     }
 
     m_socket->connectToHost(host, port);
@@ -159,10 +161,13 @@ void TcpClient::registerPushHandler(Protocol::MessageType type, std::function<vo
 }
 
 void TcpClient::clearSession() {
+    m_heartbeatTimer->stop();
+    m_reconnectTimer->stop();
     m_userId = -1;
     m_username.clear();
     m_nickname.clear();
     m_token.clear();
     m_role.clear();
     m_callbacks.clear();
+    m_pushHandlers.clear();
 }

@@ -81,28 +81,28 @@ private:
     UserProfile m_profile;
     bool m_notifyEnabled = true;
 
-    QStackedWidget* m_viewStack;
+    QStackedWidget* m_viewStack = nullptr;
 
     // Profile view (index 0)
-    QLabel* m_usernameLabel;
-    QLabel* m_roleLabel;
-    QLabel* m_joinDateLabel;
-    QLabel* m_statsLabel;
-    QLabel* m_bioDisplay;
-    QPushButton* m_editButton;
-    QPushButton* m_changePasswordButton;
-    QPushButton* m_logoutButton;
-    QCheckBox* m_notifyCheckBox;
-    QLineEdit* m_oldPasswordEdit;
-    QLineEdit* m_newPasswordEdit;
+    QLabel* m_usernameLabel = nullptr;
+    QLabel* m_roleLabel = nullptr;
+    QLabel* m_joinDateLabel = nullptr;
+    QLabel* m_statsLabel = nullptr;
+    QLabel* m_bioDisplay = nullptr;
+    QPushButton* m_editButton = nullptr;
+    QPushButton* m_changePasswordButton = nullptr;
+    QPushButton* m_logoutButton = nullptr;
+    QCheckBox* m_notifyCheckBox = nullptr;
+    QLineEdit* m_oldPasswordEdit = nullptr;
+    QLineEdit* m_newPasswordEdit = nullptr;
 
     // Edit view (index 1)
-    QLineEdit* m_nicknameEdit;
-    QLineEdit* m_phoneEdit;
-    QLineEdit* m_emailEdit;
-    QTextEdit* m_bioEdit;
-    QPushButton* m_saveButton;
-    QPushButton* m_cancelButton;
+    QLineEdit* m_nicknameEdit = nullptr;
+    QLineEdit* m_phoneEdit = nullptr;
+    QLineEdit* m_emailEdit = nullptr;
+    QTextEdit* m_bioEdit = nullptr;
+    QPushButton* m_saveButton = nullptr;
+    QPushButton* m_cancelButton = nullptr;
 };
 
 #endif // PROFILE_PAGE_H

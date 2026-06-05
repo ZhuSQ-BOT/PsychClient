@@ -62,29 +62,29 @@ private:
     void loadMyTasks();
 
     // UI
-    QVBoxLayout* m_mainLayout;
-    QLabel* m_titleLabel;
-    QTabWidget* m_tabWidget;
+    QVBoxLayout* m_mainLayout = nullptr;
+    QLabel* m_titleLabel = nullptr;
+    QTabWidget* m_tabWidget = nullptr;
 
     // Tab 1: 预约管理
-    QWidget* m_appointmentTab;
-    QTableWidget* m_appointmentTable;
-    QPushButton* m_refreshApptBtn;
+    QWidget* m_appointmentTab = nullptr;
+    QTableWidget* m_appointmentTable = nullptr;
+    QPushButton* m_refreshApptBtn = nullptr;
 
     // Tab 2: 发布任务
-    QWidget* m_publishTab;
-    QComboBox* m_scaleCombo;
-    QLineEdit* m_taskTitleEdit;
-    QTextEdit* m_taskDescEdit;
-    QComboBox* m_targetCombo;
-    QDateTimeEdit* m_dueDateEdit;
-    QPushButton* m_publishBtn;
+    QWidget* m_publishTab = nullptr;
+    QComboBox* m_scaleCombo = nullptr;
+    QLineEdit* m_taskTitleEdit = nullptr;
+    QTextEdit* m_taskDescEdit = nullptr;
+    QComboBox* m_targetCombo = nullptr;
+    QDateTimeEdit* m_dueDateEdit = nullptr;
+    QPushButton* m_publishBtn = nullptr;
     QList<qint64> m_selectedUserIds;
 
     // Tab 3: 我的任务
-    QWidget* m_myTasksTab;
-    QTableWidget* m_taskTable;
-    QPushButton* m_refreshTasksBtn;
+    QWidget* m_myTasksTab = nullptr;
+    QTableWidget* m_taskTable = nullptr;
+    QPushButton* m_refreshTasksBtn = nullptr;
 };
 
 #endif // COUNSELOR_PAGE_H

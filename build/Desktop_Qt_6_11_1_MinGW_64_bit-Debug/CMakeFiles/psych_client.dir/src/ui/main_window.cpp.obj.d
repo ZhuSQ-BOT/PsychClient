@@ -463,13 +463,24 @@ CMakeFiles/psych_client.dir/src/ui/main_window.cpp.obj: \
  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qrubberband.h \
  C:/APP/QT/6.11.1/mingw_64/include/QtGui/QColor \
  C:/graduat_design/client/include/ui/chat_page.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QScrollArea \
+ C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qscrollarea.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtCore/QMap \
+ C:/graduat_design/client/include/protocol.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtCore/QString \
+ C:/APP/QT/6.11.1/mingw_64/include/QtCore/QJsonObject \
+ C:/APP/QT/6.11.1/mingw_64/include/QtCore/qjsonobject.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtCore/QJsonDocument \
+ C:/APP/QT/6.11.1/mingw_64/include/QtCore/QByteArray \
+ C:/APP/QT/6.11.1/mingw_64/include/QtCore/QDataStream \
+ C:/graduat_design/client/include/message.h \
+ C:/graduat_design/client/include/protocol.h \
+ C:/graduat_design/client/include/ui/forum_page.h \
  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QListWidget \
  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qlistwidget.h \
  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qlistview.h \
  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QTextEdit \
  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qtextedit.h \
- C:/APP/QT/6.11.1/mingw_64/include/QtCore/QMap \
- C:/graduat_design/client/include/ui/forum_page.h \
  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QComboBox \
  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qcombobox.h \
  C:/graduat_design/client/include/ui/appointment_page.h \
@@ -483,8 +494,6 @@ CMakeFiles/psych_client.dir/src/ui/main_window.cpp.obj: \
  C:/graduat_design/client/include/ui/counselor_page.h \
  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QHeaderView \
  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qheaderview.h \
- C:/APP/QT/6.11.1/mingw_64/include/QtCore/QJsonObject \
- C:/APP/QT/6.11.1/mingw_64/include/QtCore/qjsonobject.h \
  C:/APP/QT/6.11.1/mingw_64/include/QtCore/QDateTime \
  C:/graduat_design/client/include/network/tcp_client.h \
  C:/APP/QT/6.11.1/mingw_64/include/QtCore/QObject \
@@ -498,13 +507,6 @@ CMakeFiles/psych_client.dir/src/ui/main_window.cpp.obj: \
  C:/APP/QT/6.11.1/mingw_64/include/QtCore/QTimer \
  C:/APP/QT/6.11.1/mingw_64/include/QtCore/qtimer.h \
  C:/APP/QT/6.11.1/mingw_64/include/QtCore/QHash \
- C:/graduat_design/client/include/message.h \
- C:/APP/QT/6.11.1/mingw_64/include/QtCore/QJsonDocument \
- C:/APP/QT/6.11.1/mingw_64/include/QtCore/QByteArray \
- C:/APP/QT/6.11.1/mingw_64/include/QtCore/QDataStream \
- C:/graduat_design/client/include/protocol.h \
- C:/APP/QT/6.11.1/mingw_64/include/QtCore/QString \
  C:/graduat_design/client/include/ui/admin_page.h \
  C:/graduat_design/client/include/utils/auth_manager.h \
- C:/graduat_design/client/include/utils/style_helper.h \
- C:/graduat_design/client/include/protocol.h
+ C:/graduat_design/client/include/utils/style_helper.h

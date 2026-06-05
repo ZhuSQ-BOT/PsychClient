@@ -131,29 +131,29 @@ private:
     QVector<ContentReport*> m_filteredReports;
     QVector<SystemLog*> m_filteredLogs;
 
-    QTabWidget* m_tabWidget;
+    QTabWidget* m_tabWidget = nullptr;
 
     // Dashboard tab
-    QLabel* m_totalUsersLabel;
-    QLabel* m_activeUsersLabel;
-    QLabel* m_totalAssessmentsLabel;
-    QLabel* m_pendingReportsLabel;
+    QLabel* m_totalUsersLabel = nullptr;
+    QLabel* m_activeUsersLabel = nullptr;
+    QLabel* m_totalAssessmentsLabel = nullptr;
+    QLabel* m_pendingReportsLabel = nullptr;
 
     // User management tab
-    QComboBox* m_userRoleFilter;
-    QComboBox* m_userStatusFilter;
-    QTableWidget* m_userTable;
-    QPushButton* m_banButton;
-    QPushButton* m_unbanButton;
+    QComboBox* m_userRoleFilter = nullptr;
+    QComboBox* m_userStatusFilter = nullptr;
+    QTableWidget* m_userTable = nullptr;
+    QPushButton* m_banButton = nullptr;
+    QPushButton* m_unbanButton = nullptr;
 
     // Content moderation tab
-    QTableWidget* m_reportTable;
-    QPushButton* m_resolveButton;
-    QPushButton* m_dismissButton;
+    QTableWidget* m_reportTable = nullptr;
+    QPushButton* m_resolveButton = nullptr;
+    QPushButton* m_dismissButton = nullptr;
 
     // System logs tab
-    QComboBox* m_logLevelFilter;
-    QTableWidget* m_logTable;
+    QComboBox* m_logLevelFilter = nullptr;
+    QTableWidget* m_logTable = nullptr;
 };
 
 #endif // ADMIN_PAGE_H

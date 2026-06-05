@@ -71,26 +71,26 @@ private:
     qint64 m_startedAt = 0;
 
     // UI
-    QLabel* m_titleLabel;
-    QLabel* m_progressLabel;
-    QProgressBar* m_progressBar;
-    QLabel* m_questionLabel;
-    QWidget* m_optionsContainer;
-    QVBoxLayout* m_optionsLayout;
+    QLabel* m_titleLabel = nullptr;
+    QLabel* m_progressLabel = nullptr;
+    QProgressBar* m_progressBar = nullptr;
+    QLabel* m_questionLabel = nullptr;
+    QWidget* m_optionsContainer = nullptr;
+    QVBoxLayout* m_optionsLayout = nullptr;
     QList<QWidget*> m_optionButtons;
     QList<QLabel*> m_optionLabels;
     QList<QRadioButton*> m_optionRadioButtons;
-    QButtonGroup* m_optionGroup;
-    QPushButton* m_nextButton;
-    QPushButton* m_cancelButton;
-    QPushButton* m_toolBtn;
-    QWidget* m_resultWidget;
-    QLabel* m_resultLabel;
-    QPushButton* m_retryButton;
+    QButtonGroup* m_optionGroup = nullptr;
+    QPushButton* m_nextButton = nullptr;
+    QPushButton* m_cancelButton = nullptr;
+    QPushButton* m_toolBtn = nullptr;
+    QWidget* m_resultWidget = nullptr;
+    QLabel* m_resultLabel = nullptr;
+    QPushButton* m_retryButton = nullptr;
     
     // Scale selection
-    QWidget* m_scaleSelectionWidget;
-    QVBoxLayout* m_scaleSelectionLayout;
+    QWidget* m_scaleSelectionWidget = nullptr;
+    QVBoxLayout* m_scaleSelectionLayout = nullptr;
     QJsonArray m_availableScales;
 };
 

@@ -1,3 +1,4 @@
+
 #include "utils/style_helper.h"
 
 // 温暖柔和主题配色定义
@@ -200,6 +201,70 @@ QString StyleHelper::tableStyle() {
         "}"
         "QTableWidget::item:selected {"
         "    background-color: #F3E8F7;"
+        "}"
+    ).arg(ROUNDED_RADIUS_MEDIUM);
+}
+
+QString StyleHelper::chatPageStyle() {
+    return QString(
+        "QWidget {"
+        "    background-color: #FFF5F5;"
+        "}"
+    );
+}
+
+QString StyleHelper::contactListStyle() {
+    return QString(
+        "QListWidget {"
+        "    background-color: #FFFAFA;"
+        "    border: 1px solid #E8D5E8;"
+        "    border-radius: %1px;"
+        "    outline: none;"
+        "}"
+        "QListWidget::item {"
+        "    padding: 12px;"
+        "    border-bottom: 1px solid #E8D5E8;"
+        "    color: #5D4E6D;"
+        "}"
+        "QListWidget::item:selected {"
+        "    background-color: rgba(255, 182, 193, 0.2);"
+        "    color: #5D4E6D;"
+        "}"
+        "QListWidget::item:hover {"
+        "    background-color: rgba(255, 182, 193, 0.1);"
+        "}"
+    ).arg(ROUNDED_RADIUS_MEDIUM);
+}
+
+QString StyleHelper::messageAreaStyle() {
+    return QString(
+        "QTextEdit {"
+        "    background-color: #FFFAFA;"
+        "    border: 1px solid #E8D5E8;"
+        "    border-radius: %1px;"
+        "    padding: 10px;"
+        "    color: #5D4E6D;"
+        "    font-size: 14px;"
+        "}"
+    ).arg(ROUNDED_RADIUS_MEDIUM);
+}
+
+QString StyleHelper::chatInputStyle() {
+    return QString(
+        "QLineEdit {"
+        "    background-color: #FFFAFA;"
+        "    border: 2px solid #E8D5E8;"
+        "    border-radius: %1px;"
+        "    padding: 12px 16px;"
+        "    color: #5D4E6D;"
+        "    font-size: 14px;"
+        "}"
+        "QLineEdit:focus {"
+        "    border-color: #FFB6C1;"
+        "    outline: none;"
+        "}"
+        "QLineEdit::placeholder {"
+        "    color: #8B7B9A;"
         "}"
     ).arg(ROUNDED_RADIUS_MEDIUM);
 }

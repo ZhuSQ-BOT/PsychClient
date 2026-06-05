@@ -97,27 +97,27 @@ private:
     int m_currentPostIndex = -1;
 
     // List view widgets
-    QStackedWidget* m_viewStack;
-    QListWidget* m_postList;
-    QComboBox* m_categoryFilter;
-    QPushButton* m_newPostButton;
+    QStackedWidget* m_viewStack = nullptr;
+    QListWidget* m_postList = nullptr;
+    QComboBox* m_categoryFilter = nullptr;
+    QPushButton* m_newPostButton = nullptr;
 
     // Create post widgets
-    QLineEdit* m_titleEdit;
-    QTextEdit* m_contentEdit;
-    QComboBox* m_categoryEdit;
-    QPushButton* m_submitPostButton;
-    QPushButton* m_cancelPostButton;
-    QWidget* m_createPostWidget;
+    QLineEdit* m_titleEdit = nullptr;
+    QTextEdit* m_contentEdit = nullptr;
+    QComboBox* m_categoryEdit = nullptr;
+    QPushButton* m_submitPostButton = nullptr;
+    QPushButton* m_cancelPostButton = nullptr;
+    QWidget* m_createPostWidget = nullptr;
 
     // Detail view widgets
-    QTextEdit* m_detailView;
-    QListWidget* m_replyList;
-    QLineEdit* m_replyEdit;
-    QPushButton* m_replyButton;
-    QPushButton* m_likeButton;
-    QPushButton* m_backButton;
-    QLabel* m_likeCountLabel;
+    QTextEdit* m_detailView = nullptr;
+    QListWidget* m_replyList = nullptr;
+    QLineEdit* m_replyEdit = nullptr;
+    QPushButton* m_replyButton = nullptr;
+    QPushButton* m_likeButton = nullptr;
+    QPushButton* m_backButton = nullptr;
+    QLabel* m_likeCountLabel = nullptr;
 };
 
 #endif // FORUM_PAGE_H

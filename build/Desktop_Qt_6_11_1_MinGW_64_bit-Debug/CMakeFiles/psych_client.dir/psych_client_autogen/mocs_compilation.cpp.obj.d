@@ -493,7 +493,10 @@ CMakeFiles/psych_client.dir/psych_client_autogen/mocs_compilation.cpp.obj: \
  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qprogressbar.h \
  C:\graduat_design\client\build\Desktop_Qt_6_11_1_MinGW_64_bit-Debug\psych_client_autogen\JCP2AIONHY/moc_chat_page.cpp \
  C:/graduat_design/client/include/ui/chat_page.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QScrollArea \
+ C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qscrollarea.h \
  C:/APP/QT/6.11.1/mingw_64/include/QtCore/QMap \
+ C:/graduat_design/client/include/protocol.h \
  C:\graduat_design\client\build\Desktop_Qt_6_11_1_MinGW_64_bit-Debug\psych_client_autogen\JCP2AIONHY/moc_counselor_page.cpp \
  C:/graduat_design/client/include/ui/counselor_page.h \
  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QHeaderView \
@@ -583,7 +586,6 @@ CMakeFiles/psych_client.dir/psych_client_autogen/mocs_compilation.cpp.obj: \
  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QGraphicsView \
  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qgraphicsview.h \
  C:/APP/QT/6.11.1/mingw_64/include/QtGui/qpainter.h \
- C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qscrollarea.h \
  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qgraphicsscene.h \
  C:/APP/QT/6.11.1/mingw_64/include/QtCharts/QBarSeries \
  C:/APP/QT/6.11.1/mingw_64/include/QtCharts/qbarseries.h \
@@ -596,6 +598,5 @@ CMakeFiles/psych_client.dir/psych_client_autogen/mocs_compilation.cpp.obj: \
  C:/APP/QT/6.11.1/mingw_64/include/QtCharts/qbarcategoryaxis.h \
  C:/APP/QT/6.11.1/mingw_64/include/QtCharts/QValueAxis \
  C:/APP/QT/6.11.1/mingw_64/include/QtCharts/qvalueaxis.h \
- C:/graduat_design/client/include/protocol.h \
  C:\graduat_design\client\build\Desktop_Qt_6_11_1_MinGW_64_bit-Debug\psych_client_autogen\KLZYWGTNTX/moc_auth_manager.cpp \
  C:/graduat_design/client/include/utils/auth_manager.h

@@ -384,47 +384,52 @@ CMakeFiles/psych_client.dir/src/ui/chat_page.cpp.obj: \
  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qsizepolicy.h \
  C:/APP/QT/6.11.1/mingw_64/include/QtGui/qcursor.h \
  C:/APP/QT/6.11.1/mingw_64/include/QtGui/qbitmap.h \
- C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QListWidget \
- C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qlistwidget.h \
- C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qlistview.h \
- C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qabstractitemview.h \
- C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qabstractscrollarea.h \
- C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qframe.h \
- C:/APP/QT/6.11.1/mingw_64/include/QtCore/qabstractitemmodel.h \
- C:/APP/QT/6.11.1/mingw_64/include/QtCore/qitemselectionmodel.h \
- C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qabstractitemdelegate.h \
- C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qstyleoption.h \
- C:/APP/QT/6.11.1/mingw_64/include/QtCore/qlocale.h \
- C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qabstractspinbox.h \
- C:/APP/QT/6.11.1/mingw_64/include/QtGui/qvalidator.h \
- C:/APP/QT/6.11.1/mingw_64/include/QtCore/qregularexpression.h \
- C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qslider.h \
- C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qabstractslider.h \
- C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qstyle.h \
- C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qtabbar.h \
- C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qtabwidget.h \
- C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qrubberband.h \
- C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QTextEdit \
- C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qtextedit.h \
- C:/APP/QT/6.11.1/mingw_64/include/QtGui/qtextdocument.h \
- C:/APP/QT/6.11.1/mingw_64/include/QtCore/qurl.h \
- C:/APP/QT/6.11.1/mingw_64/include/QtGui/qtextoption.h \
- C:/APP/QT/6.11.1/mingw_64/include/QtGui/qtextcursor.h \
- C:/APP/QT/6.11.1/mingw_64/include/QtGui/qtextformat.h \
- C:/APP/QT/6.11.1/mingw_64/include/QtGui/qpen.h \
- C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QLineEdit \
- C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qlineedit.h \
  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QPushButton \
  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qpushbutton.h \
  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qabstractbutton.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QLineEdit \
+ C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qlineedit.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qframe.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtGui/qtextcursor.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtGui/qtextdocument.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtCore/qurl.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtGui/qtextformat.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtGui/qpen.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtGui/qtextoption.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QLabel \
+ C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qlabel.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtGui/qpicture.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtCore/qiodevice.h \
  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QVBoxLayout \
  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qboxlayout.h \
  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qlayout.h \
  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qlayoutitem.h \
  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qgridlayout.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QScrollArea \
+ C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qscrollarea.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qabstractscrollarea.h \
  C:/APP/QT/6.11.1/mingw_64/include/QtCore/QVector \
  C:/APP/QT/6.11.1/mingw_64/include/QtCore/qvector.h \
  C:/APP/QT/6.11.1/mingw_64/include/QtCore/QMap \
+ C:/graduat_design/client/include/protocol.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtCore/QString \
+ C:/APP/QT/6.11.1/mingw_64/include/QtCore/QJsonObject \
+ C:/APP/QT/6.11.1/mingw_64/include/QtCore/qjsonobject.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtCore/qjsonvalue.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtCore/qcborvalue.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtCore/qcborcommon.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtCore/qdatetime.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtCore/qcalendar.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtCore/qlocale.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtCore/qregularexpression.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtCore/quuid.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtCore/qjsondocument.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtCore/qjsonparseerror.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtCore/QJsonDocument \
+ C:/APP/QT/6.11.1/mingw_64/include/QtCore/QByteArray \
+ C:/APP/QT/6.11.1/mingw_64/include/QtCore/QDataStream \
+ C:/graduat_design/client/include/message.h \
+ C:/graduat_design/client/include/protocol.h \
  C:/graduat_design/client/include/network/tcp_client.h \
  C:/APP/QT/6.11.1/mingw_64/include/QtCore/QObject \
  C:/APP/QT/6.11.1/mingw_64/include/QtNetwork/QTcpSocket \
@@ -433,7 +438,6 @@ CMakeFiles/psych_client.dir/src/ui/chat_page.cpp.obj: \
  C:/APP/QT/6.11.1/mingw_64/include/QtNetwork/qtnetwork-config.h \
  C:/APP/QT/6.11.1/mingw_64/include/QtNetwork/qtnetworkexports.h \
  C:/APP/QT/6.11.1/mingw_64/include/QtNetwork/qabstractsocket.h \
- C:/APP/QT/6.11.1/mingw_64/include/QtCore/qiodevice.h \
  C:/APP/QT/6.11.1/mingw_64/include/QtNetwork/qhostaddress.h \
  C:/APP/QT/6.11.1/mingw_64/include/QtCore/QTimer \
  C:/APP/QT/6.11.1/mingw_64/include/QtCore/qtimer.h \
@@ -442,31 +446,90 @@ CMakeFiles/psych_client.dir/src/ui/chat_page.cpp.obj: \
  C:/APP/QT/6.11.1/mingw_64/include/QtCore/qeventloop.h \
  C:/APP/QT/6.11.1/mingw_64/include/QtCore/qdeadlinetimer.h \
  C:/APP/QT/6.11.1/mingw_64/include/QtCore/QHash \
- C:/graduat_design/client/include/message.h \
- C:/APP/QT/6.11.1/mingw_64/include/QtCore/QJsonObject \
- C:/APP/QT/6.11.1/mingw_64/include/QtCore/qjsonobject.h \
- C:/APP/QT/6.11.1/mingw_64/include/QtCore/qjsonvalue.h \
- C:/APP/QT/6.11.1/mingw_64/include/QtCore/qcborvalue.h \
- C:/APP/QT/6.11.1/mingw_64/include/QtCore/qcborcommon.h \
- C:/APP/QT/6.11.1/mingw_64/include/QtCore/qdatetime.h \
- C:/APP/QT/6.11.1/mingw_64/include/QtCore/qcalendar.h \
- C:/APP/QT/6.11.1/mingw_64/include/QtCore/quuid.h \
- C:/APP/QT/6.11.1/mingw_64/include/QtCore/qjsondocument.h \
- C:/APP/QT/6.11.1/mingw_64/include/QtCore/qjsonparseerror.h \
- C:/APP/QT/6.11.1/mingw_64/include/QtCore/QJsonDocument \
- C:/APP/QT/6.11.1/mingw_64/include/QtCore/QByteArray \
- C:/APP/QT/6.11.1/mingw_64/include/QtCore/QDataStream \
- C:/graduat_design/client/include/protocol.h \
- C:/APP/QT/6.11.1/mingw_64/include/QtCore/QString \
- C:/graduat_design/client/include/protocol.h \
  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QHBoxLayout \
- C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QSplitter \
- C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qsplitter.h \
- C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QLabel \
- C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qlabel.h \
- C:/APP/QT/6.11.1/mingw_64/include/QtGui/qpicture.h \
- C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QGroupBox \
- C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qgroupbox.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QScrollBar \
+ C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qscrollbar.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qabstractslider.h \
  C:/APP/QT/6.11.1/mingw_64/include/QtCore/QDateTime \
+ C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QFileDialog \
+ C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qfiledialog.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtCore/qdir.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtCore/qdirlisting.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtCore/qfiledevice.h \
+ C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/filesystem \
+ C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/fs_fwd.h \
+ C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/fs_path.h \
+ C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/locale \
+ C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/locale_facets.h \
+ C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/cwctype \
+ C:/APP/QT/Tools/mingw1310_64/x86_64-w64-mingw32/include/wctype.h \
+ C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/x86_64-w64-mingw32/bits/ctype_base.h \
+ C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/x86_64-w64-mingw32/bits/ctype_inline.h \
+ C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/locale_facets.tcc \
+ C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/locale_facets_nonio.h \
+ C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/x86_64-w64-mingw32/bits/time_members.h \
+ C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/x86_64-w64-mingw32/bits/messages_members.h \
+ C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/codecvt.h \
+ C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/locale_facets_nonio.tcc \
+ C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/locale_conv.h \
+ C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/iomanip \
+ C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/quoted_string.h \
+ C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/sstream \
+ C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/istream \
+ C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/ios \
+ C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/basic_ios.h \
+ C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/basic_ios.tcc \
+ C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/ostream \
+ C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/ostream.tcc \
+ C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/istream.tcc \
+ C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/sstream.tcc \
+ C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/codecvt \
+ C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/fs_dir.h \
+ C:/APP/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/fs_ops.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtCore/qfile.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtCore/qfileinfo.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtCore/qtimezone.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qdialog.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QMessageBox \
+ C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qmessagebox.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qdialogbuttonbox.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtGui/QMouseEvent \
+ C:/APP/QT/6.11.1/mingw_64/include/QtGui/qevent.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtCore/qcoreevent.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtGui/qeventpoint.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtGui/qvector2d.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtGui/qvectornd.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtGui/qpointingdevice.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtGui/qinputdevice.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtGui/qscreen.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtCore/QList \
+ C:/APP/QT/6.11.1/mingw_64/include/QtCore/QObject \
+ C:/APP/QT/6.11.1/mingw_64/include/QtCore/QRect \
+ C:/APP/QT/6.11.1/mingw_64/include/QtCore/QSize \
+ C:/APP/QT/6.11.1/mingw_64/include/QtCore/QSizeF \
+ C:/APP/QT/6.11.1/mingw_64/include/QtGui/QTransform \
+ C:/APP/QT/6.11.1/mingw_64/include/QtCore/qnativeinterface.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtGui/qscreen_platform.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtGui/qguiapplication.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtCore/qcoreapplication.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtCore/qcoreapplication_platform.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtGui/qinputmethod.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtGui/qguiapplication_platform.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QGridLayout \
+ C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QListWidget \
+ C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qlistwidget.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qlistview.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qabstractitemview.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtCore/qabstractitemmodel.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtCore/qitemselectionmodel.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qabstractitemdelegate.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qstyleoption.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qabstractspinbox.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtGui/qvalidator.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qslider.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qstyle.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qtabbar.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qtabwidget.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qrubberband.h \
  C:/APP/QT/6.11.1/mingw_64/include/QtCore/QJsonArray \
  C:/APP/QT/6.11.1/mingw_64/include/QtCore/qjsonarray.h

@@ -2,77 +2,97 @@
 #define CHAT_PAGE_H
 
 #include <QWidget>
-#include <QListWidget>
-#include <QTextEdit>
-#include <QLineEdit>
 #include <QPushButton>
+#include <QLineEdit>
+#include <QLabel>
 #include <QVBoxLayout>
+#include <QScrollArea>
 #include <QVector>
 #include <QMap>
+#include <QWidget>
+#include "protocol.h"
+#include "message.h"
 
-struct ChatContact {
-    int userId;
-    QString username;
+struct Contact {
+    int id = 0;
+    QString name;
     QString nickname;
     QString role;
-    bool online;
-    int unreadCount;
+    bool isOnline = false;
 };
 
 struct ChatMessage {
-    int messageId;
-    int senderId;
+    int messageId = 0;
+    int senderId = 0;
     QString senderName;
     QString content;
+    QString msgType = "text";
     QString timestamp;
-    bool isRead;
+    bool isRead = false;
+};
+
+class ContactItemWidget : public QWidget {
+    Q_OBJECT
+public:
+    explicit ContactItemWidget(const Contact& c, QWidget* parent = nullptr);
+    int contactId() const { return m_contactId; }
+signals:
+    void clicked();
+protected:
+    void mousePressEvent(QMouseEvent* event) override;
+private:
+    int m_contactId;
+};
+
+class MessageBubbleWidget : public QWidget {
+    Q_OBJECT
+public:
+    explicit MessageBubbleWidget(const ChatMessage& msg, int myId, QWidget* parent = nullptr);
 };
 
 class ChatPage : public QWidget {
     Q_OBJECT
-
 public:
     explicit ChatPage(QWidget* parent = nullptr);
-    ~ChatPage() override = default;
-
-    void loadData();
-
-    // 处理服务器推送的消息和在线状态更新（由 MainWindow 推送注册调用）
+    void loadData(bool forceReload = false);
     void handleIncomingMessage(const QJsonObject& data);
     void handleOnlineStatusUpdate(const QJsonObject& data);
 
-    QListWidget* contactList() const { return m_contactList; }
-    QTextEdit* messageArea() const { return m_messageArea; }
-    QLineEdit* inputEdit() const { return m_inputEdit; }
-    QPushButton* sendButton() const { return m_sendButton; }
-
-    int currentContactId() const { return m_currentContactId; }
-    QString currentContactName() const { return m_currentContactName; }
-    int contactCount() const { return m_contacts.size(); }
-    int messageCount() const;
-    ChatMessage getMessage(int index) const;
-    int getUnreadCount(int contactId) const;
-
 private slots:
-    void onContactSelected(int row);
+    void onContactClicked();
     void onSendMessage();
+    void onAddFriend();
+    void onSendImage();
 
 private:
     void setupUi();
     void populateContacts();
+    void clearMessages();
+    void addMessageBubble(const ChatMessage& msg);
     void displayMessages();
-    void appendMessage(const ChatMessage& msg);
     void loadMessageHistory(int contactId);
+    void showEmojiPopup();
 
-    QVector<ChatContact> m_contacts;
+    // --- Contact list ---
+    QScrollArea* m_contactScroll = nullptr;
+    QVBoxLayout* m_contactLayout = nullptr;
+
+    // --- Chat header ---
+    QLabel* m_chatTitle = nullptr;
+
+    // --- Messages ---
+    QScrollArea* m_msgScroll = nullptr;
+    QVBoxLayout* m_msgLayout = nullptr;
+    QWidget* m_msgWidget = nullptr;
+
+    // --- Input ---
+    QLineEdit* m_inputEdit = nullptr;
+    QPushButton* m_sendBtn = nullptr;
+
+    // --- Data ---
+    QVector<Contact> m_contacts;
     QMap<int, QVector<ChatMessage>> m_conversations;
     int m_currentContactId = -1;
-    QString m_currentContactName;
-
-    QListWidget* m_contactList;
-    QTextEdit* m_messageArea;
-    QLineEdit* m_inputEdit;
-    QPushButton* m_sendButton;
 };
 
-#endif // CHAT_PAGE_H
+#endif

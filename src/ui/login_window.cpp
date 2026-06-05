@@ -304,11 +304,17 @@ void LoginWindow::onConnected() {
     m_connectBtn->setEnabled(false);
 }
 
-void LoginWindow::onDisconnected() {
+void LoginWindow::resetConnectionUI() {
     m_isConnected = false;
-    m_connectionStatusLabel->setText("已断开");
+    m_connectionStatusLabel->setText("未连接");
     m_connectionStatusLabel->setStyleSheet("color: #F8B4B4; font-size: 12px;");
     m_connectBtn->setEnabled(true);
+    m_serverHostEdit->setEnabled(true);
+    m_serverPortEdit->setEnabled(true);
+}
+
+void LoginWindow::onDisconnected() {
+    resetConnectionUI();
 }
 
 void LoginWindow::onLogin() {

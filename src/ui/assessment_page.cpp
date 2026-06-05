@@ -21,8 +21,10 @@ AssessmentPage::AssessmentPage(QWidget* parent) : QWidget(parent),
 }
 
 void AssessmentPage::loadData() {
-    qDebug() << "[AssessmentPage] loadData called, connected:" << TcpClient::instance().isConnected();
-    
+    // Hide scale manager button for regular users
+    QString role = TcpClient::instance().currentRole();
+    m_toolBtn->setVisible(role == "admin" || role == "counselor");
+
     if (!TcpClient::instance().isConnected()) {
         m_titleLabel->setText("未连接到服务器");
         return;

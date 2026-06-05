@@ -34,6 +34,7 @@ private:
     void setupLoginTab();
     void setupRegisterTab();
     void showError(const QString& msg);
+    void resetConnectionUI();
 
     QStackedWidget* m_stackedWidget;
 
