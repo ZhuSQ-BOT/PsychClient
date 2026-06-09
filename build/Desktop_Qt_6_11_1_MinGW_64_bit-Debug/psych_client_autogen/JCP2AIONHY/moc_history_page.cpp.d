@@ -1,5 +1,6 @@
 C:/graduat_design/client/build/Desktop_Qt_6_11_1_MinGW_64_bit-Debug/psych_client_autogen/JCP2AIONHY/moc_history_page.cpp: C:/graduat_design/client/include/ui/history_page.h \
   C:/graduat_design/client/build/Desktop_Qt_6_11_1_MinGW_64_bit-Debug/psych_client_autogen/moc_predefs.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtCore/QJsonObject \
   C:/APP/QT/6.11.1/mingw_64/include/QtCore/QVector \
   C:/APP/QT/6.11.1/mingw_64/include/QtCore/q17memory.h \
   C:/APP/QT/6.11.1/mingw_64/include/QtCore/q20bit.h \
@@ -26,6 +27,9 @@ C:/graduat_design/client/build/Desktop_Qt_6_11_1_MinGW_64_bit-Debug/psych_client
   C:/APP/QT/6.11.1/mingw_64/include/QtCore/qbytearrayalgorithms.h \
   C:/APP/QT/6.11.1/mingw_64/include/QtCore/qbytearraylist.h \
   C:/APP/QT/6.11.1/mingw_64/include/QtCore/qbytearrayview.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtCore/qcalendar.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtCore/qcborcommon.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtCore/qcborvalue.h \
   C:/APP/QT/6.11.1/mingw_64/include/QtCore/qchar.h \
   C:/APP/QT/6.11.1/mingw_64/include/QtCore/qcheckedint_impl.h \
   C:/APP/QT/6.11.1/mingw_64/include/QtCore/qcompare.h \
@@ -40,6 +44,7 @@ C:/graduat_design/client/build/Desktop_Qt_6_11_1_MinGW_64_bit-Debug/psych_client
   C:/APP/QT/6.11.1/mingw_64/include/QtCore/qcontiguouscache.h \
   C:/APP/QT/6.11.1/mingw_64/include/QtCore/qdarwinhelpers.h \
   C:/APP/QT/6.11.1/mingw_64/include/QtCore/qdatastream.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtCore/qdatetime.h \
   C:/APP/QT/6.11.1/mingw_64/include/QtCore/qdebug.h \
   C:/APP/QT/6.11.1/mingw_64/include/QtCore/qendian.h \
   C:/APP/QT/6.11.1/mingw_64/include/QtCore/qexceptionhandling.h \
@@ -58,6 +63,10 @@ C:/graduat_design/client/build/Desktop_Qt_6_11_1_MinGW_64_bit-Debug/psych_client
   C:/APP/QT/6.11.1/mingw_64/include/QtCore/qitemselectionmodel.h \
   C:/APP/QT/6.11.1/mingw_64/include/QtCore/qiterable.h \
   C:/APP/QT/6.11.1/mingw_64/include/QtCore/qiterator.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtCore/qjsondocument.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtCore/qjsonobject.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtCore/qjsonparseerror.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtCore/qjsonvalue.h \
   C:/APP/QT/6.11.1/mingw_64/include/QtCore/qlatin1stringview.h \
   C:/APP/QT/6.11.1/mingw_64/include/QtCore/qline.h \
   C:/APP/QT/6.11.1/mingw_64/include/QtCore/qlist.h \
@@ -130,6 +139,7 @@ C:/graduat_design/client/build/Desktop_Qt_6_11_1_MinGW_64_bit-Debug/psych_client
   C:/APP/QT/6.11.1/mingw_64/include/QtCore/qtypes.h \
   C:/APP/QT/6.11.1/mingw_64/include/QtCore/qurl.h \
   C:/APP/QT/6.11.1/mingw_64/include/QtCore/qutf8stringview.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtCore/quuid.h \
   C:/APP/QT/6.11.1/mingw_64/include/QtCore/qvariant.h \
   C:/APP/QT/6.11.1/mingw_64/include/QtCore/qvarlengtharray.h \
   C:/APP/QT/6.11.1/mingw_64/include/QtCore/qvector.h \
@@ -166,6 +176,7 @@ C:/graduat_design/client/build/Desktop_Qt_6_11_1_MinGW_64_bit-Debug/psych_client
   C:/APP/QT/6.11.1/mingw_64/include/QtGui/qvalidator.h \
   C:/APP/QT/6.11.1/mingw_64/include/QtGui/qwindowdefs.h \
   C:/APP/QT/6.11.1/mingw_64/include/QtGui/qwindowdefs_win.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QDialog \
   C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QLabel \
   C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QTableWidget \
   C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QVBoxLayout \
@@ -176,6 +187,7 @@ C:/graduat_design/client/build/Desktop_Qt_6_11_1_MinGW_64_bit-Debug/psych_client
   C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qabstractslider.h \
   C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qabstractspinbox.h \
   C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qboxlayout.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qdialog.h \
   C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qframe.h \
   C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qgridlayout.h \
   C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qlabel.h \

@@ -63,6 +63,14 @@ MainWindow::MainWindow(QWidget* parent) : QMainWindow(parent) {
             }
         });
 
+    tcp.registerPushHandler(Protocol::MessageType::AI_CHAT_RESPONSE,
+        [this](const Message& msg) {
+            QMetaObject::invokeMethod(this, [this, msg]() {
+                if (m_chatPage)
+                    static_cast<ChatPage*>(m_chatPage)->handleAiChatResponse(msg.payload());
+            }, Qt::QueuedConnection);
+        });
+
     // Handle unexpected disconnection (server down)
     connect(&tcp, &TcpClient::disconnected, this, [this]() {
         if (!TcpClient::instance().isConnected() && TcpClient::instance().currentToken().isEmpty()) {
@@ -84,6 +92,7 @@ MainWindow::~MainWindow() {
     tcp.registerPushHandler(Protocol::MessageType::ONLINE_STATUS_UPDATE, nullptr);
     tcp.registerPushHandler(Protocol::MessageType::FRIEND_REQUEST_NOTIFY, nullptr);
     tcp.registerPushHandler(Protocol::MessageType::ERROR_RESPONSE, nullptr);
+    tcp.registerPushHandler(Protocol::MessageType::AI_CHAT_RESPONSE, nullptr);
 }
 
 void MainWindow::setupUi() {
@@ -289,6 +298,11 @@ void MainWindow::setupPages() {
     connect(static_cast<ProfilePage*>(m_profilePage),
             &ProfilePage::logoutRequested,
             this, &MainWindow::onLogout);
+
+    // Connect AssessmentPage AI chat signal
+    connect(static_cast<AssessmentPage*>(m_assessmentPage),
+            &AssessmentPage::requestAiChat,
+            this, &MainWindow::onAssessmentRequestAiChat);
 }
 
 void MainWindow::switchPage(int index) {
@@ -373,5 +387,20 @@ void MainWindow::onLogout() {
 
         auto* loginWindow = new LoginWindow();
         loginWindow->show();
+    }
+}
+
+void MainWindow::onAssessmentRequestAiChat(const QString& context) {
+    // Switch to chat page (index 2)
+    m_contentStack->setCurrentIndex(2);
+    
+    // Update sidebar button states
+    for (int i = 0; i < m_navButtons.size(); ++i) {
+        m_navButtons[i]->setChecked(i == 2);
+    }
+    
+    // Pass context to chat page
+    if (m_chatPage) {
+        static_cast<ChatPage*>(m_chatPage)->setAssessmentContext(context);
     }
 }

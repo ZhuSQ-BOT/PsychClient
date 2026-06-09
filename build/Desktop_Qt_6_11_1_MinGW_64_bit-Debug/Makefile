@@ -490,6 +490,30 @@ src/ui/resource_page.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\psych_client.dir\build.make CMakeFiles/psych_client.dir/src/ui/resource_page.cpp.s
 .PHONY : src/ui/resource_page.cpp.s
 
+src/ui/scale_card_widget.obj: src/ui/scale_card_widget.cpp.obj
+.PHONY : src/ui/scale_card_widget.obj
+
+# target to build an object file
+src/ui/scale_card_widget.cpp.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\psych_client.dir\build.make CMakeFiles/psych_client.dir/src/ui/scale_card_widget.cpp.obj
+.PHONY : src/ui/scale_card_widget.cpp.obj
+
+src/ui/scale_card_widget.i: src/ui/scale_card_widget.cpp.i
+.PHONY : src/ui/scale_card_widget.i
+
+# target to preprocess a source file
+src/ui/scale_card_widget.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\psych_client.dir\build.make CMakeFiles/psych_client.dir/src/ui/scale_card_widget.cpp.i
+.PHONY : src/ui/scale_card_widget.cpp.i
+
+src/ui/scale_card_widget.s: src/ui/scale_card_widget.cpp.s
+.PHONY : src/ui/scale_card_widget.s
+
+# target to generate assembly for a file
+src/ui/scale_card_widget.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\psych_client.dir\build.make CMakeFiles/psych_client.dir/src/ui/scale_card_widget.cpp.s
+.PHONY : src/ui/scale_card_widget.cpp.s
+
 src/ui/scale_editor_dialog.obj: src/ui/scale_editor_dialog.cpp.obj
 .PHONY : src/ui/scale_editor_dialog.obj
 
@@ -663,6 +687,9 @@ help:
 	@echo ... src/ui/resource_page.obj
 	@echo ... src/ui/resource_page.i
 	@echo ... src/ui/resource_page.s
+	@echo ... src/ui/scale_card_widget.obj
+	@echo ... src/ui/scale_card_widget.i
+	@echo ... src/ui/scale_card_widget.s
 	@echo ... src/ui/scale_editor_dialog.obj
 	@echo ... src/ui/scale_editor_dialog.i
 	@echo ... src/ui/scale_editor_dialog.s

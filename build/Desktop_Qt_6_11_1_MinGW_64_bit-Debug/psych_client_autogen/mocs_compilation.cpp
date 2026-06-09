@@ -11,6 +11,7 @@
 #include "JCP2AIONHY/moc_main_window.cpp"
 #include "JCP2AIONHY/moc_profile_page.cpp"
 #include "JCP2AIONHY/moc_resource_page.cpp"
+#include "JCP2AIONHY/moc_scale_card_widget.cpp"
 #include "JCP2AIONHY/moc_scale_editor_dialog.cpp"
 #include "JCP2AIONHY/moc_scale_manager_dialog.cpp"
 #include "JCP2AIONHY/moc_task_detail_dialog.cpp"

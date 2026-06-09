@@ -3,14 +3,24 @@
 #include "network/tcp_client.h"
 #include "utils/style_helper.h"
 #include <QHBoxLayout>
+#include <QGridLayout>
 #include <QGroupBox>
 #include <QJsonArray>
 #include <QJsonObject>
 #include <QDateTime>
+#include <QGraphicsDropShadowEffect>
+#include <QtCharts/QChart>
+#include <QtCharts/QBarSeries>
+#include <QtCharts/QBarSet>
+#include <QtCharts/QBarCategoryAxis>
+#include <QtCharts/QValueAxis>
 
 AssessmentPage::AssessmentPage(QWidget* parent) : QWidget(parent),
     m_scaleSelectionWidget(nullptr),
-    m_scaleSelectionLayout(nullptr) {
+    m_scaleSelectionLayout(nullptr),
+    m_categoryTabWidget(nullptr),
+    m_categoryTabLayout(nullptr),
+    m_currentCategory("") {
     setupUi();
     m_answers.clear();
     m_currentIndex = 0;
@@ -74,81 +84,288 @@ void AssessmentPage::showScaleSelection(const QJsonArray& scales) {
     m_cancelButton->setVisible(false);
     m_progressLabel->setVisible(false);
     m_resultWidget->setVisible(false);
+    m_progressBar->setVisible(false);
 
-    if (!m_scaleSelectionWidget) {
-        m_scaleSelectionWidget = new QWidget(this);
-        m_scaleSelectionLayout = new QVBoxLayout(m_scaleSelectionWidget);
-        m_scaleSelectionLayout->setSpacing(15);
-        m_scaleSelectionLayout->setContentsMargins(0, 0, 0, 0);
-
-        auto* titleLabel = new QLabel("请选择要进行的测评量表：");
-        titleLabel->setStyleSheet(
-            "font-size: 20px; font-weight: bold; color: #1a237e; margin-bottom: 20px;"
-        );
-        m_scaleSelectionLayout->addWidget(titleLabel);
-
-        auto* descLabel = new QLabel("  选择一个量表开始您的心理测评之旅");
-        descLabel->setStyleSheet("font-size: 14px; color: #666; margin-bottom: 25px;");
-        m_scaleSelectionLayout->addWidget(descLabel);
-
-        m_scaleSelectionLayout->addStretch();
+    // ===== 分类标签栏 =====
+    if (!m_categoryTabWidget) {
+        m_categoryTabWidget = new QWidget(this);
+        m_categoryTabLayout = new QHBoxLayout(m_categoryTabWidget);
+        m_categoryTabLayout->setContentsMargins(0, 0, 0, 20);
+        m_categoryTabLayout->setSpacing(12);
 
         auto* mainLayout = qobject_cast<QVBoxLayout*>(layout());
         if (mainLayout) {
-            mainLayout->insertWidget(1, m_scaleSelectionWidget);
+            mainLayout->insertWidget(1, m_categoryTabWidget);
         }
     }
+    updateCategoryTabs();
+    m_categoryTabWidget->setVisible(true);
+    // ===== 分类标签栏结束 =====
 
-    // Remove old cards (keep title[0], desc[1], stretch[2])
-    while (m_scaleSelectionLayout->count() > 3) {
-        QLayoutItem* child = m_scaleSelectionLayout->takeAt(3);
-        if (child) {
+    // ===== 量表选择网格区域 =====
+    if (!m_scaleSelectionWidget) {
+        m_scaleSelectionWidget = new QWidget(this);
+        auto* outerLayout = new QVBoxLayout(m_scaleSelectionWidget);
+        outerLayout->setContentsMargins(0, 0, 0, 0);
+        outerLayout->setSpacing(0);
+
+        auto* mainLayout = qobject_cast<QVBoxLayout*>(layout());
+        if (mainLayout) {
+            mainLayout->insertWidget(2, m_scaleSelectionWidget);
+        }
+
+        // 创建滚动区域
+        m_scaleCardsScrollArea = new QScrollArea();
+        m_scaleCardsScrollArea->setWidgetResizable(true);
+        m_scaleCardsScrollArea->setFrameShape(QFrame::NoFrame);
+        m_scaleCardsScrollArea->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
+        m_scaleCardsScrollArea->setStyleSheet(
+            "QScrollArea { border: none; background: transparent; }"
+            "QScrollBar:vertical { width: 6px; background: #F0ECF8; border-radius: 3px; }"
+            "QScrollBar::handle:vertical { background: #C8B8E0; border-radius: 3px; min-height: 30px; }"
+            "QScrollBar::handle:vertical:hover { background: #9B8BBE; }"
+            "QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical { height: 0px; }"
+        );
+
+        // 网格容器
+        m_scaleCardsContainer = new QWidget();
+        m_scaleCardsLayout = new QGridLayout(m_scaleCardsContainer);
+        m_scaleCardsLayout->setContentsMargins(0, 0, 0, 0);
+        m_scaleCardsLayout->setSpacing(16);
+        m_scaleCardsLayout->setColumnStretch(0, 1);
+        m_scaleCardsLayout->setColumnStretch(1, 1);
+
+        m_scaleCardsScrollArea->setWidget(m_scaleCardsContainer);
+        outerLayout->addWidget(m_scaleCardsScrollArea);
+    }
+
+    // 清空旧卡片
+    if (m_scaleCardsLayout) {
+        QLayoutItem* child;
+        while ((child = m_scaleCardsLayout->takeAt(0)) != nullptr) {
             if (child->widget()) delete child->widget();
             delete child;
         }
     }
 
-    for (int i = 0; i < scales.size(); ++i) {
-        QJsonObject scale = scales[i].toObject();
+    // 旧分类映射到4个功能类型（兼容历史数据）
+    QMap<QString, QString> legacyCategoryMap;
+    legacyCategoryMap["personality"] = "人格测量";
+    legacyCategoryMap["stress"] = "症状筛查";
+    legacyCategoryMap["情绪"] = "症状筛查";
+    legacyCategoryMap["人格"] = "人格测量";
+    legacyCategoryMap["压力"] = "症状筛查";
+
+    // 按功能类型筛选
+    QString currentCategory = m_currentCategory.isEmpty() ? "全部" : m_currentCategory;
+    QJsonArray filteredScales;
+
+    if (currentCategory == "全部" || currentCategory.isEmpty()) {
+        filteredScales = scales;
+    } else {
+        for (const auto& scaleValue : scales) {
+            QJsonObject scale = scaleValue.toObject();
+            QString rawCat = scale["category"].toString("症状筛查");
+            QString mappedCat = legacyCategoryMap.value(rawCat, rawCat);
+            // 不在4个分类中的，默认归为"症状筛查"
+            QStringList validCats = {"症状筛查", "诊断辅助", "人格测量", "发展评估", "职业测评"};
+            if (!validCats.contains(mappedCat)) mappedCat = "症状筛查";
+            if (mappedCat == currentCategory) {
+                filteredScales.append(scale);
+            }
+        }
+    }
+
+    // 分类颜色映射（功能类型）
+    QMap<QString, QString> categoryColors;
+    categoryColors["症状筛查"] = "#E3F2FD";
+    categoryColors["诊断辅助"] = "#F3E5F5";
+    categoryColors["人格测量"] = "#E8F5E9";
+    categoryColors["发展评估"] = "#FFF3E0";
+    categoryColors["职业测评"] = "#FCE4EC";
+
+    QMap<QString, QString> categoryTextColors;
+    categoryTextColors["症状筛查"] = "#1565C0";
+    categoryTextColors["诊断辅助"] = "#6A1B9A";
+    categoryTextColors["人格测量"] = "#2E7D32";
+    categoryTextColors["发展评估"] = "#E65100";
+    categoryTextColors["职业测评"] = "#C2185B";
+
+    QMap<QString, QString> categoryIcons;
+    categoryIcons["症状筛查"] = "🔍";
+    categoryIcons["诊断辅助"] = "🩺";
+    categoryIcons["人格测量"] = "🧩";
+    categoryIcons["发展评估"] = "📈";
+    categoryIcons["职业测评"] = "💼";
+
+    // 创建网格卡片
+    int row = 0, col = 0;
+    for (int i = 0; i < filteredScales.size(); ++i) {
+        QJsonObject scale = filteredScales[i].toObject();
         int scaleId = scale["id"].toInt();
+        QString rawCategory = scale["category"].toString("症状筛查");
+        // 旧分类映射
+        QString category = legacyCategoryMap.value(rawCategory, rawCategory);
+        // 如果映射后还是不在4个分类中，默认归为"症状筛查"
+        if (!categoryColors.contains(category)) {
+            category = "症状筛查";
+        }
+        QString bgColor = categoryColors.value(category, "#E3F2FD");
+        QString textColor = categoryTextColors.value(category, "#1565C0");
+        QString icon = categoryIcons.value(category, "🔍");
 
         auto* cardWidget = new QWidget();
         cardWidget->setCursor(Qt::PointingHandCursor);
         cardWidget->setProperty("scaleId", scaleId);
-        cardWidget->setStyleSheet(
-            "QWidget { background: #FFFFFF; border: 2px solid #1a237e; border-radius: 12px; }"
-        );
+        cardWidget->setStyleSheet(QString(
+            "QWidget {"
+            "  background: %1;"
+            "  border: none;"
+            "  border-radius: 16px;"
+            "}"
+            "QWidget:hover {"
+            "  background: %2;"
+            "}"
+        ).arg(bgColor, bgColor));
         cardWidget->installEventFilter(this);
+        cardWidget->setMinimumHeight(140);
+
+        // 添加阴影效果
+        auto* shadowEffect = new QGraphicsDropShadowEffect(cardWidget);
+        shadowEffect->setBlurRadius(20);
+        shadowEffect->setColor(QColor(0, 0, 0, 25));
+        shadowEffect->setOffset(0, 4);
+        cardWidget->setGraphicsEffect(shadowEffect);
 
         auto* cardLayout = new QVBoxLayout(cardWidget);
-        cardLayout->setContentsMargins(16, 14, 16, 14);
+        cardLayout->setContentsMargins(20, 18, 20, 18);
         cardLayout->setSpacing(8);
 
+        // 顶部行：图标 + 分类标签
+        auto* topLayout = new QHBoxLayout();
+        topLayout->setSpacing(8);
+
+        auto* iconLabel = new QLabel(icon);
+        iconLabel->setStyleSheet("font-size: 28px;");
+        topLayout->addWidget(iconLabel);
+
+        topLayout->addStretch();
+
+        auto* catTag = new QLabel(category);
+        catTag->setStyleSheet(QString(
+            "font-size: 11px; font-weight: 600; color: %1;"
+            "background: rgba(255,255,255,0.85);"
+            "padding: 4px 12px; border-radius: 10px;"
+        ).arg(textColor));
+        topLayout->addWidget(catTag);
+
+        cardLayout->addLayout(topLayout);
+
+        // 标题
         auto* nameLabel = new QLabel(scale["name"].toString());
-        nameLabel->setStyleSheet("font-size: 16px; font-weight: bold; color: #1a237e;");
+        nameLabel->setStyleSheet(QString(
+            "font-size: 17px; font-weight: 700; color: %1;"
+        ).arg(textColor));
         cardLayout->addWidget(nameLabel);
 
-        auto* metaLabel = new QLabel(
-            QString("%1 题  |  %2 分")
-            .arg(scale["questionCount"].toInt())
-            .arg(scale["maxScore"].toInt())
-        );
-        metaLabel->setStyleSheet("font-size: 13px; color: #555;");
-        cardLayout->addWidget(metaLabel);
-
+        // 描述
         QString desc = scale["description"].toString();
-        QString shortDesc = desc.left(60);
-        if (desc.length() > 60) shortDesc += "...";
+        QString shortDesc = desc.left(45);
+        if (desc.length() > 45) shortDesc += "...";
         auto* descLabel = new QLabel(shortDesc);
-        descLabel->setStyleSheet("font-size: 12px; color: #777;");
+        descLabel->setStyleSheet("font-size: 12px; color: #666; line-height: 1.4;");
         descLabel->setWordWrap(true);
         cardLayout->addWidget(descLabel);
 
-        m_scaleSelectionLayout->insertWidget(3 + i, cardWidget);
+        cardLayout->addStretch();
+
+        // 底部行：题目数量
+        auto* bottomLayout = new QHBoxLayout();
+        auto* metaLabel = new QLabel(
+            QString("%1 题  ·  %2 分钟")
+            .arg(scale["questionCount"].toInt())
+            .arg(scale["timeMinutes"].toInt())
+        );
+        metaLabel->setStyleSheet("font-size: 11px; color: #888;");
+        bottomLayout->addWidget(metaLabel);
+        bottomLayout->addStretch();
+        cardLayout->addLayout(bottomLayout);
+
+        m_scaleCardsLayout->addWidget(cardWidget, row, col);
+
+        col++;
+        if (col >= 2) {
+            col = 0;
+            row++;
+        }
     }
 
     m_scaleSelectionWidget->setVisible(true);
     m_titleLabel->setText("心理测评");
+}
+
+void AssessmentPage::onCategoryTabClicked(const QString& category) {
+    m_currentCategory = (category == "全部") ? "" : category;
+    showScaleSelection(m_availableScales);
+}
+
+void AssessmentPage::updateCategoryTabs() {
+    // 清空现有标签
+    QLayoutItem* child;
+    while ((child = m_categoryTabLayout->takeAt(0)) != nullptr) {
+        delete child->widget();
+        delete child;
+    }
+
+    // 固定显示5个功能类型分类 + 全部
+    QStringList orderedCategories;
+    orderedCategories << "全部"
+                      << "症状筛查"
+                      << "诊断辅助"
+                      << "人格测量"
+                      << "发展评估"
+                      << "职业测评";
+
+    for (const QString& category : orderedCategories) {
+        auto* tabBtn = new QPushButton(category);
+        tabBtn->setCheckable(true);
+        bool isChecked = (m_currentCategory.isEmpty() && category == "全部") || m_currentCategory == category;
+        tabBtn->setChecked(isChecked);
+        tabBtn->setStyleSheet(
+            "QPushButton {"
+            "  background: #FFFFFF;"
+            "  color: #7C6B9E;"
+            "  border: 1.5px solid #E8E4F0;"
+            "  border-radius: 22px;"
+            "  padding: 9px 22px;"
+            "  font-size: 13px;"
+            "  font-weight: 500;"
+            "}"
+            "QPushButton:checked {"
+            "  background: qlineargradient(x1:0, y1:0, x2:1, y2:0, stop:0 #7C6B9E, stop:1 #9B8BBE);"
+            "  color: white;"
+            "  border: 1.5px solid #7C6B9E;"
+            "  font-weight: 600;"
+            "}"
+            "QPushButton:hover {"
+            "  background: #F8F6FC;"
+            "  border: 1.5px solid #B8A9D4;"
+            "}"
+            "QPushButton:checked:hover {"
+            "  background: qlineargradient(x1:0, y1:0, x2:1, y2:0, stop:0 #6A5A8A, stop:1 #8A7AAE);"
+            "  border: 1.5px solid #6A5A8A;"
+            "}"
+        );
+
+        QString categoryCopy = category;
+        connect(tabBtn, &QPushButton::clicked, this, [this, categoryCopy]() {
+            onCategoryTabClicked(categoryCopy);
+        });
+
+        m_categoryTabLayout->addWidget(tabBtn);
+    }
+
+    m_categoryTabLayout->addStretch();
 }
 
 bool AssessmentPage::eventFilter(QObject* obj, QEvent* event) {
@@ -178,11 +395,55 @@ bool AssessmentPage::eventFilter(QObject* obj, QEvent* event) {
                 m_nextButton->setEnabled(true);
                 // Highlight selected
                 for (int i = 0; i < m_optionButtons.size(); ++i) {
-                    m_optionButtons[i]->setStyleSheet(
-                        i == idx
-                        ? "QWidget { background: rgba(26,35,126,0.08); border: 2px solid #1a237e; border-radius: 12px; }"
-                        : "QWidget { background: transparent; border: 2px solid #E8D5E8; border-radius: 12px; }"
-                    );
+                    auto* prefix = m_optionButtons[i]->findChild<QLabel*>("prefixLabel");
+                    auto* text = m_optionButtons[i]->findChild<QLabel*>("optionText");
+                    if (i == idx) {
+                        m_optionButtons[i]->setStyleSheet(
+                            "QWidget#optionWidget {"
+                            "    background: qlineargradient(x1:0, y1:0, x2:1, y2:0,"
+                            "        stop:0 #7C6B9E, stop:1 #9B8BBE);"
+                            "    border: 1.5px solid #7C6B9E;"
+                            "    border-radius: 12px;"
+                            "}"
+                            "QWidget#optionWidget:hover {"
+                            "    background: qlineargradient(x1:0, y1:0, x2:1, y2:0,"
+                            "        stop:0 #6A5A8A, stop:1 #8A7AAE);"
+                            "    border-color: #6A5A8A;"
+                            "}"
+                        );
+                        if (prefix) {
+                            prefix->setStyleSheet(
+                                "font-size: 14px; font-weight: 600; color: #7C6B9E;"
+                                "background: #FFFFFF;"
+                                "border-radius: 8px;"
+                            );
+                        }
+                        if (text) {
+                            text->setStyleSheet("font-size: 14px; color: #FFFFFF; font-weight: 500;");
+                        }
+                    } else {
+                        m_optionButtons[i]->setStyleSheet(
+                            "QWidget#optionWidget {"
+                            "    background: #FFFFFF;"
+                            "    border: 1.5px solid #E8E4F0;"
+                            "    border-radius: 12px;"
+                            "}"
+                            "QWidget#optionWidget:hover {"
+                            "    background: #F8F6FC;"
+                            "    border-color: #B8A9D4;"
+                            "}"
+                        );
+                        if (prefix) {
+                            prefix->setStyleSheet(
+                                "font-size: 14px; font-weight: 600; color: #7C6B9E;"
+                                "background: #F0ECF8;"
+                                "border-radius: 8px;"
+                            );
+                        }
+                        if (text) {
+                            text->setStyleSheet("font-size: 14px; color: #4A3F6B; font-weight: 500;");
+                        }
+                    }
                 }
                 return true;
             }
@@ -211,6 +472,10 @@ void AssessmentPage::loadScaleDetail(int scaleId) {
                     QJsonObject scale = data["scale"].toObject();
                     self->m_titleLabel->setText(scale["name"].toString());
 
+                    // 显示进度标签和进度条
+                    self->m_progressLabel->setVisible(true);
+                    self->m_progressBar->setVisible(true);
+
                     QJsonArray questions = scale["questions"].toArray();
 
                     self->m_questions.clear();
@@ -219,6 +484,13 @@ void AssessmentPage::loadScaleDetail(int scaleId) {
                         Question question;
                         question.id = qObj["id"].toInt();
                         question.text = qObj["content"].toString();
+
+                        // Parse dimension from scoring_rules
+                        QJsonObject scoringRules = qObj["scoring_rules"].toObject();
+                        question.dimension = scoringRules["dimension"].toString();
+                        if (question.dimension.isEmpty()) {
+                            question.dimension = "总分";
+                        }
 
                         QJsonArray options = qObj["options"].toArray();
                         for (const auto& opt : options) {
@@ -247,13 +519,15 @@ void AssessmentPage::setupUi() {
     auto* mainLayout = new QVBoxLayout(this);
     mainLayout->setContentsMargins(40, 30, 40, 30);
     mainLayout->setSpacing(20);
-    setStyleSheet("background-color: #FFF5F5;");
+    setStyleSheet(
+        "background-color: #F5F3FF;"
+    );
 
     auto* titleBarLayout = new QHBoxLayout();
 
     m_titleLabel = new QLabel("心理测评");
     m_titleLabel->setStyleSheet(
-        "font-size: 24px; font-weight: 600; color: #5D4E6D;"
+        "font-size: 26px; font-weight: 700; color: #4A3F6B;"
     );
     titleBarLayout->addWidget(m_titleLabel);
     titleBarLayout->addStretch();
@@ -263,97 +537,123 @@ void AssessmentPage::setupUi() {
     m_toolBtn->setCursor(Qt::PointingHandCursor);
     m_toolBtn->setStyleSheet(
         "QPushButton {"
-        "    background: #1a237e; color: white;"
-        "    font-size: 13px; font-weight: bold;"
-        "    border: none; border-radius: 8px;"
+        "    background: qlineargradient(x1:0, y1:0, x2:1, y2:0, stop:0 #7C6B9E, stop:1 #9B8BBE);"
+        "    color: white;"
+        "    font-size: 13px; font-weight: 600;"
+        "    border: none; border-radius: 10px;"
         "}"
-        "QPushButton:hover { background: #283593; }"
+        "QPushButton:hover {"
+        "    background: qlineargradient(x1:0, y1:0, x2:1, y2:0, stop:0 #6A5A8A, stop:1 #8A7AAE);"
+        "}"
     );
     titleBarLayout->addWidget(m_toolBtn);
 
     mainLayout->addLayout(titleBarLayout);
 
     m_progressLabel = new QLabel();
-    m_progressLabel->setStyleSheet("font-size: 13px; color: #8B7B9A;");
+    m_progressLabel->setStyleSheet(
+        "font-size: 13px; font-weight: 500; color: #8B7B9A;"
+        "background: rgba(139,123,154,0.08);"
+        "padding: 6px 14px; border-radius: 12px;"
+    );
     mainLayout->addWidget(m_progressLabel);
 
     m_progressBar = new QProgressBar();
-    m_progressBar->setStyleSheet(StyleHelper::progressBarStyle());
+    m_progressBar->setStyleSheet(
+        "QProgressBar {"
+        "    border: none;"
+        "    border-radius: 4px;"
+        "    background: #E8E4F0;"
+        "    height: 8px;"
+        "    text-align: center;"
+        "}"
+        "QProgressBar::chunk {"
+        "    background: qlineargradient(x1:0, y1:0, x2:1, y2:0,"
+        "        stop:0 #7C6B9E, stop:0.5 #9B8BBE, stop:1 #B8A9D4);"
+        "    border-radius: 4px;"
+        "}"
+    );
     m_progressBar->setFixedHeight(8);
+    m_progressBar->setTextVisible(false);
     mainLayout->addWidget(m_progressBar);
 
     m_questionLabel = new QLabel();
     m_questionLabel->setWordWrap(true);
     m_questionLabel->setStyleSheet(
-        "font-size: 16px; color: #5D4E6D; padding: 25px;"
-        "background: #FFFAFA;"
-        "border: 1px solid #E8D5E8;"
+        "font-size: 17px; font-weight: 500; color: #3D3452;"
+        "background: #FFFFFF;"
+        "border: 1px solid #E8E4F0;"
         "border-radius: 16px;"
-        "line-height: 1.6;"
+        "padding: 28px 32px;"
+        "line-height: 1.7;"
     );
     mainLayout->addWidget(m_questionLabel);
 
     auto* optionsGroup = new QWidget();
     optionsGroup->setStyleSheet(
-        "background: #FFFAFA;"
-        "border: 1px solid #E8D5E8;"
+        "background: #FFFFFF;"
+        "border: 1px solid #E8E4F0;"
         "border-radius: 16px;"
-        "padding: 20px;"
     );
     m_optionsLayout = new QVBoxLayout(optionsGroup);
-    m_optionsLayout->setSpacing(12);
+    m_optionsLayout->setContentsMargins(24, 24, 24, 24);
+    m_optionsLayout->setSpacing(10);
 
     auto* optionsTitle = new QLabel("请选择最符合您近两周情况的选项：");
-    optionsTitle->setStyleSheet("font-size: 14px; color: #8B7B9A; margin-bottom: 10px;");
+    optionsTitle->setStyleSheet(
+        "font-size: 13px; color: #8B7B9A; font-weight: 500;"
+        "margin-bottom: 4px;"
+    );
     m_optionsLayout->addWidget(optionsTitle);
 
     m_optionGroup = new QButtonGroup(this);
+    QStringList optionPrefixes = {"A", "B", "C", "D"};
     for (int i = 0; i < 4; ++i) {
         auto* optionWidget = new QWidget();
+        optionWidget->setMinimumHeight(52);
         optionWidget->setStyleSheet(
-            "QWidget {"
-            "    background: transparent;"
-            "    border: 2px solid #E8D5E8;"
+            "QWidget#optionWidget {"
+            "    background: #FFFFFF;"
+            "    border: 1.5px solid #E8E4F0;"
             "    border-radius: 12px;"
-            "    padding: 15px 20px;"
             "}"
-            "QWidget:hover {"
-            "    border-color: #FFB6C1;"
-            "    background: rgba(255, 182, 193, 0.05);"
+            "QWidget#optionWidget:hover {"
+            "    background: #F8F6FC;"
+            "    border-color: #B8A9D4;"
             "}"
         );
+        optionWidget->setObjectName("optionWidget");
 
         auto* optionLayout = new QHBoxLayout(optionWidget);
-        optionLayout->setContentsMargins(0, 0, 0, 0);
-        optionLayout->setSpacing(15);
+        optionLayout->setContentsMargins(16, 10, 16, 10);
+        optionLayout->setSpacing(14);
+
+        // 字母指示器（替代radio button）
+        auto* prefixLabel = new QLabel(optionPrefixes[i]);
+        prefixLabel->setFixedSize(28, 28);
+        prefixLabel->setAlignment(Qt::AlignCenter);
+        prefixLabel->setStyleSheet(
+            "font-size: 13px; font-weight: 600; color: #7C6B9E;"
+            "background: #F0ECF8;"
+            "border-radius: 8px;"
+        );
+        prefixLabel->setObjectName("prefixLabel");
 
         auto* radio = new QRadioButton();
         radio->setStyleSheet(
-            "QRadioButton::indicator {"
-            "    width: 20px;"
-            "    height: 20px;"
-            "    border: 2px solid #E8D5E8;"
-            "    border-radius: 10px;"
-            "    background: white;"
-            "}"
-            "QRadioButton::indicator::checked {"
-            "    background: #FFB6C1;"
-            "    border-color: #FFB6C1;"
-            "}"
-            "QRadioButton {"
-            "    font-size: 14px;"
-            "    color: #5D4E6D;"
-            "    padding: 0;"
-            "}"
+            "QRadioButton::indicator { width: 0px; height: 0px; }"
+            "QRadioButton { spacing: 0px; }"
         );
         radio->setSizePolicy(QSizePolicy::Fixed, QSizePolicy::Fixed);
 
         auto* label = new QLabel();
-        label->setStyleSheet("font-size: 14px; color: #5D4E6D;");
+        label->setStyleSheet("font-size: 14px; color: #4A3F6B; font-weight: 500;");
         label->setWordWrap(true);
+        label->setObjectName("optionText");
 
-        optionLayout->addWidget(radio);
+        optionLayout->addWidget(prefixLabel);
         optionLayout->addWidget(label, 1);
+        // radio button用于按钮组逻辑，不加入可见layout
 
         optionWidget->setCursor(Qt::PointingHandCursor);
         optionWidget->installEventFilter(this);
@@ -370,11 +670,55 @@ void AssessmentPage::setupUi() {
         m_selectedAnswer = id;
         m_nextButton->setEnabled(true);
         for (int i = 0; i < m_optionButtons.size(); ++i) {
-            m_optionButtons[i]->setStyleSheet(
-                i == id
-                ? "QWidget { background: rgba(26,35,126,0.08); border: 2px solid #1a237e; border-radius: 10px; }"
-                : "QWidget { background: transparent; border: 2px solid #ddd; border-radius: 10px; }"
-            );
+            auto* prefix = m_optionButtons[i]->findChild<QLabel*>("prefixLabel");
+            auto* text = m_optionButtons[i]->findChild<QLabel*>("optionText");
+            if (i == id) {
+                m_optionButtons[i]->setStyleSheet(
+                    "QWidget#optionWidget {"
+                    "    background: qlineargradient(x1:0, y1:0, x2:1, y2:0,"
+                    "        stop:0 #7C6B9E, stop:1 #9B8BBE);"
+                    "    border: 1.5px solid #7C6B9E;"
+                    "    border-radius: 12px;"
+                    "}"
+                    "QWidget#optionWidget:hover {"
+                    "    background: qlineargradient(x1:0, y1:0, x2:1, y2:0,"
+                    "        stop:0 #6A5A8A, stop:1 #8A7AAE);"
+                    "    border-color: #6A5A8A;"
+                    "}"
+                );
+                if (prefix) {
+                    prefix->setStyleSheet(
+                        "font-size: 14px; font-weight: 600; color: #7C6B9E;"
+                        "background: #FFFFFF;"
+                        "border-radius: 8px;"
+                    );
+                }
+                if (text) {
+                    text->setStyleSheet("font-size: 14px; color: #FFFFFF; font-weight: 500;");
+                }
+            } else {
+                m_optionButtons[i]->setStyleSheet(
+                    "QWidget#optionWidget {"
+                    "    background: #FFFFFF;"
+                    "    border: 1.5px solid #E8E4F0;"
+                    "    border-radius: 12px;"
+                    "}"
+                    "QWidget#optionWidget:hover {"
+                    "    background: #F8F6FC;"
+                    "    border-color: #B8A9D4;"
+                    "}"
+                );
+                if (prefix) {
+                    prefix->setStyleSheet(
+                        "font-size: 14px; font-weight: 600; color: #7C6B9E;"
+                        "background: #F0ECF8;"
+                        "border-radius: 8px;"
+                    );
+                }
+                if (text) {
+                    text->setStyleSheet("font-size: 14px; color: #4A3F6B; font-weight: 500;");
+                }
+            }
         }
     });
 
@@ -385,19 +729,20 @@ void AssessmentPage::setupUi() {
     btnLayout->setSpacing(15);
 
     m_cancelButton = new QPushButton("返回");
-    m_cancelButton->setFixedSize(120, 42);
+    m_cancelButton->setFixedSize(120, 44);
     m_cancelButton->setStyleSheet(
         "QPushButton {"
-        "    background: transparent;"
-        "    border: 2px solid #E8D5E8;"
-        "    color: #8B7B9A;"
+        "    background: #FFFFFF;"
+        "    border: 1.5px solid #E8E4F0;"
+        "    color: #7C6B9E;"
         "    font-size: 14px;"
-        "    font-weight: 500;"
+        "    font-weight: 600;"
         "    border-radius: 12px;"
         "}"
         "QPushButton:hover {"
-        "    border-color: #8B7B9A;"
-        "    color: #5D4E6D;"
+        "    border-color: #7C6B9E;"
+        "    background: #F8F6FC;"
+        "    color: #4A3F6B;"
         "}"
     );
     btnLayout->addWidget(m_cancelButton);
@@ -405,26 +750,29 @@ void AssessmentPage::setupUi() {
     btnLayout->addStretch();
 
     m_nextButton = new QPushButton("下一题");
-    m_nextButton->setFixedSize(120, 42);
+    m_nextButton->setFixedSize(120, 44);
     m_nextButton->setEnabled(false);
     m_nextButton->setStyleSheet(
         "QPushButton {"
-        "    background: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 #FFB6C1, stop:1 #FFC0CB);"
-        "    color: #5D4E6D;"
+        "    background: qlineargradient(x1:0, y1:0, x2:1, y2:0,"
+        "        stop:0 #7C6B9E, stop:1 #9B8BBE);"
+        "    color: #FFFFFF;"
         "    font-size: 14px;"
-        "    font-weight: 500;"
+        "    font-weight: 600;"
         "    border: none;"
         "    border-radius: 12px;"
         "}"
         "QPushButton:hover {"
-        "    box-shadow: 0 4px 12px rgba(255, 182, 193, 0.4);"
+        "    background: qlineargradient(x1:0, y1:0, x2:1, y2:0,"
+        "        stop:0 #6A5A8A, stop:1 #8A7AAE);"
         "}"
         "QPushButton:disabled {"
-        "    background: #E8D5E8;"
-        "    color: #8B7B9A;"
+        "    background: #E8E4F0;"
+        "    color: #A89BBE;"
         "}"
         "QPushButton:pressed {"
-        "    transform: scale(0.98);"
+        "    background: qlineargradient(x1:0, y1:0, x2:1, y2:0,"
+        "        stop:0 #5A4A7A, stop:1 #7A6A9E);"
         "}"
     );
     btnLayout->addWidget(m_nextButton);
@@ -438,17 +786,16 @@ void AssessmentPage::setupUi() {
     m_resultWidget = new QWidget();
     m_resultWidget->setVisible(false);
     m_resultWidget->setStyleSheet(
-        "background: #FFFAFA;"
-        "border: 1px solid #E8D5E8;"
-        "border-radius: 16px;"
-        "padding: 30px;"
+        "background: #FFFFFF;"
+        "border: 1px solid #E8E4F0;"
+        "border-radius: 20px;"
     );
     auto* resultLayout = new QVBoxLayout(m_resultWidget);
-    resultLayout->setContentsMargins(0, 0, 0, 0);
+    resultLayout->setContentsMargins(36, 32, 36, 32);
     resultLayout->setSpacing(20);
 
     auto* resultIcon = new QLabel("🎉");
-    resultIcon->setStyleSheet("font-size: 48px; text-align: center;");
+    resultIcon->setStyleSheet("font-size: 52px; text-align: center;");
     resultIcon->setAlignment(Qt::AlignCenter);
     resultLayout->addWidget(resultIcon);
 
@@ -456,21 +803,45 @@ void AssessmentPage::setupUi() {
     m_resultLabel->setWordWrap(true);
     m_resultLabel->setAlignment(Qt::AlignCenter);
     m_resultLabel->setStyleSheet(
-        "font-size: 15px; color: #5D4E6D; line-height: 1.8;"
+        "font-size: 15px; color: #4A3F6B; line-height: 1.8;"
     );
     resultLayout->addWidget(m_resultLabel);
 
-    auto* tipLabel = new QLabel("💡 温馨提示：此结果仅供参考，如有需要请咨询专业心理咨询师");
-    tipLabel->setStyleSheet("font-size: 12px; color: #8B7B9A; text-align: center;");
+    // 维度分析图表
+    m_resultChartView = new QChartView();
+    m_resultChartView->setFixedHeight(280);
+    m_resultChartView->setRenderHint(QPainter::Antialiasing);
+    m_resultChartView->setVisible(false);
+    m_resultChartView->setStyleSheet("background: transparent; border: none;");
+    resultLayout->addWidget(m_resultChartView);
+
+    auto* tipLabel = new QLabel("💡 此结果仅供参考，如有需要请咨询专业心理咨询师");
+    tipLabel->setStyleSheet(
+        "font-size: 12px; color: #8B7B9A; text-align: center;"
+        "background: #F8F6FC;"
+        "padding: 10px 16px;"
+        "border-radius: 8px;"
+    );
     tipLabel->setAlignment(Qt::AlignCenter);
     resultLayout->addWidget(tipLabel);
 
     m_retryButton = new QPushButton("返回量表列表");
-    m_retryButton->setFixedSize(180, 44);
+    m_retryButton->setFixedSize(180, 46);
     m_retryButton->setCursor(Qt::PointingHandCursor);
     m_retryButton->setStyleSheet(
-        "QPushButton { background: #1a237e; color: white; font-size: 15px; font-weight: bold; border: none; border-radius: 8px; }"
-        "QPushButton:hover { background: #283593; }"
+        "QPushButton {"
+        "    background: qlineargradient(x1:0, y1:0, x2:1, y2:0,"
+        "        stop:0 #7C6B9E, stop:1 #9B8BBE);"
+        "    color: #FFFFFF;"
+        "    font-size: 15px;"
+        "    font-weight: 600;"
+        "    border: none;"
+        "    border-radius: 12px;"
+        "}"
+        "QPushButton:hover {"
+        "    background: qlineargradient(x1:0, y1:0, x2:1, y2:0,"
+        "        stop:0 #6A5A8A, stop:1 #8A7AAE);"
+        "}"
     );
     QPalette pal = m_retryButton->palette();
     pal.setColor(QPalette::ButtonText, Qt::white);
@@ -478,6 +849,33 @@ void AssessmentPage::setupUi() {
     resultLayout->addWidget(m_retryButton, 0, Qt::AlignCenter);
 
     connect(m_retryButton, &QPushButton::clicked, this, &AssessmentPage::resetAssessment);
+
+    // AI Chat button
+    m_aiChatButton = new QPushButton("💬 和AI聊聊");
+    m_aiChatButton->setFixedSize(180, 46);
+    m_aiChatButton->setCursor(Qt::PointingHandCursor);
+    m_aiChatButton->setStyleSheet(
+        "QPushButton {"
+        "    background: #FFFFFF;"
+        "    color: #7C6B9E;"
+        "    font-size: 15px;"
+        "    font-weight: 600;"
+        "    border: 2px solid #7C6B9E;"
+        "    border-radius: 12px;"
+        "}"
+        "QPushButton:hover {"
+        "    background: #F8F6FC;"
+        "    border-color: #9B8BBE;"
+        "}"
+    );
+    resultLayout->addWidget(m_aiChatButton, 0, Qt::AlignCenter);
+    resultLayout->addSpacing(10);
+
+    connect(m_aiChatButton, &QPushButton::clicked, this, [this]() {
+        if (!m_resultLabel->text().isEmpty()) {
+            emit requestAiChat(m_resultLabel->text());
+        }
+    });
 
     mainLayout->addWidget(m_resultWidget);
     mainLayout->addStretch();
@@ -497,15 +895,38 @@ void AssessmentPage::displayQuestion() {
     m_progressBar->setMaximum(m_questions.size());
     m_progressBar->setValue(m_currentIndex + 1);
 
-    m_questionLabel->setText(QString("%1. %2").arg(q.id).arg(q.text));
+    m_questionLabel->setText(
+        QString("<span style='font-size: 22px; font-weight: 700; color: #7C6B9E;'>%1</span>"
+                "<span style='font-size: 17px; font-weight: 500; color: #3D3452;'> %2</span>")
+        .arg(m_currentIndex + 1).arg(q.text)
+    );
 
     for (int i = 0; i < m_optionButtons.size(); ++i) {
         m_optionButtons[i]->setVisible(false);
         m_optionRadioButtons[i]->setChecked(false);
+        auto* prefix = m_optionButtons[i]->findChild<QLabel*>("prefixLabel");
+        auto* text = m_optionButtons[i]->findChild<QLabel*>("optionText");
         m_optionButtons[i]->setStyleSheet(
-            "QWidget { background: transparent; border: 2px solid #ddd; border-radius: 10px; }"
-            "QWidget:hover { background: rgba(26,35,126,0.05); border-color: #1a237e; }"
+            "QWidget#optionWidget {"
+            "    background: #FFFFFF;"
+            "    border: 1.5px solid #E8E4F0;"
+            "    border-radius: 12px;"
+            "}"
+            "QWidget#optionWidget:hover {"
+            "    background: #F8F6FC;"
+            "    border-color: #B8A9D4;"
+            "}"
         );
+        if (prefix) {
+            prefix->setStyleSheet(
+                "font-size: 14px; font-weight: 600; color: #7C6B9E;"
+                "background: #F0ECF8;"
+                "border-radius: 8px;"
+            );
+        }
+        if (text) {
+            text->setStyleSheet("font-size: 14px; color: #4A3F6B; font-weight: 500;");
+        }
     }
 
     for (int i = 0; i < q.options.size() && i < m_optionButtons.size(); ++i) {
@@ -628,14 +1049,73 @@ void AssessmentPage::submitAssessment() {
                     .arg(textColor)
                 );
                 m_resultLabel->setText(
-                    QString("<div style='font-size: 20px; font-weight: 600; margin-bottom: 15px;'>测评完成！</div>"
-                            "<div style='margin-bottom: 10px;'>您的总分：<span style='font-weight: 600; font-size: 24px;'>%1</span> 分</div>"
-                            "<div style='margin-bottom: 10px;'>严重程度：<span style='font-weight: 600;'>%2</span></div>"
-                            "<div style='margin-bottom: 15px; padding: 10px; background-color: %3; border-radius: 5px; color: #333;'>"
+                    QString("<div style='font-size: 24px; font-weight: 700; margin-bottom: 18px; color: #4A3F6B;'>🎉 测评完成！</div>"
+                            "<div style='margin-bottom: 12px; font-size: 15px; color: #666;'>您的测评结果</div>"
+                            "<div style='margin-bottom: 16px;'>"
+                            "<span style='font-size: 42px; font-weight: 700; color: %1;'>%2</span>"
+                            "<span style='font-size: 16px; color: #888;'> 分</span></div>"
+                            "<div style='display: inline-block; padding: 8px 20px; background: %3; border-radius: 20px; font-weight: 600; color: %1; margin-bottom: 20px;'>"
                             "%4</div>"
-                            "<div style='font-size: 13px; opacity: 0.8;'>继续关注自己的心理健康，您做得很棒！</div>")
-                        .arg(totalScore).arg(severity).arg(bgColor).arg(interpretation)
+                            "<div style='background: #F8F6FC; padding: 18px 22px; border-radius: 12px; margin-bottom: 20px; text-align: left; color: #4A3F6B; line-height: 1.7;'>"
+                            "%5</div>"
+                            "<div style='font-size: 13px; color: #9B8BBE;'>继续关注自己的心理健康，您做得很棒！</div>")
+                        .arg(textColor).arg(totalScore).arg(bgColor).arg(severity).arg(interpretation)
                 );
+
+                // 计算各维度得分并显示图表
+                this->m_dimensionScores.clear();
+                QMap<QString, int> dimCounts;
+                for (int i = 0; i < this->m_questions.size(); ++i) {
+                    QString dim = this->m_questions[i].dimension;
+                    if (dim.isEmpty()) dim = "总分";
+                    this->m_dimensionScores[dim] += this->m_answers[i];
+                    dimCounts[dim]++;
+                }
+
+                // 创建维度得分柱状图
+                if (this->m_dimensionScores.size() > 1) {
+                    auto* chart = new QChart();
+                    chart->setTitle("各维度得分分析");
+                    chart->setTitleFont(QFont("Microsoft YaHei", 14, QFont::Bold));
+                    chart->setAnimationOptions(QChart::SeriesAnimations);
+                    chart->setBackgroundVisible(false);
+
+                    auto* series = new QBarSeries();
+                    series->setBarWidth(0.6);
+
+                    auto* barSet = new QBarSet("得分");
+                    QStringList categories;
+                    for (auto it = this->m_dimensionScores.begin(); it != this->m_dimensionScores.end(); ++it) {
+                        *barSet << it.value();
+                        categories << it.key();
+                    }
+                    series->append(barSet);
+                    chart->addSeries(series);
+
+                    auto* axisX = new QBarCategoryAxis();
+                    axisX->append(categories);
+                    axisX->setLabelsFont(QFont("Microsoft YaHei", 10));
+                    chart->addAxis(axisX, Qt::AlignBottom);
+                    series->attachAxis(axisX);
+
+                    auto* axisY = new QValueAxis();
+                    axisY->setLabelsFont(QFont("Microsoft YaHei", 10));
+                    int maxScore = 0;
+                    for (int v : this->m_dimensionScores.values()) {
+                        if (v > maxScore) maxScore = v;
+                    }
+                    axisY->setRange(0, maxScore * 1.2);
+                    axisY->setLabelFormat("%d");
+                    chart->addAxis(axisY, Qt::AlignLeft);
+                    series->attachAxis(axisY);
+
+                    chart->legend()->setVisible(false);
+
+                    this->m_resultChartView->setChart(chart);
+                    this->m_resultChartView->setVisible(true);
+                } else {
+                    this->m_resultChartView->setVisible(false);
+                }
 
                 m_questionLabel->setVisible(false);
                 m_optionsContainer->setVisible(false);
@@ -658,15 +1138,16 @@ void AssessmentPage::resetAssessment() {
     m_completed = false;
     m_answers.fill(-1);
 
-    m_questionLabel->setVisible(true);
-    m_optionsContainer->setVisible(true);
-    m_nextButton->setVisible(true);
-    m_cancelButton->setVisible(true);
-    m_progressBar->setVisible(true);
+    // 先隐藏所有答题相关控件
+    m_questionLabel->setVisible(false);
+    m_optionsContainer->setVisible(false);
+    m_nextButton->setVisible(false);
+    m_cancelButton->setVisible(false);
+    m_progressBar->setVisible(false);
     m_resultWidget->setVisible(false);
     m_progressLabel->setVisible(false);
 
-    // Go back to scale selection
+    // 返回量表选择界面
     if (m_scaleSelectionWidget && !m_availableScales.isEmpty()) {
         showScaleSelection(m_availableScales);
     } else {

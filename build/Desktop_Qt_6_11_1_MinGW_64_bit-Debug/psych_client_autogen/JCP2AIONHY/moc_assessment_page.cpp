@@ -40,19 +40,31 @@ template <> constexpr inline auto AssessmentPage::qt_create_metaobjectdata<qt_me
     namespace QMC = QtMocConstants;
     QtMocHelpers::StringRefStorage qt_stringData {
         "AssessmentPage",
-        "onNextClicked",
+        "requestAiChat",
         "",
+        "context",
+        "onNextClicked",
         "onCancelClicked",
-        "onOpenScaleManager"
+        "onOpenScaleManager",
+        "onCategoryTabClicked",
+        "category"
     };
 
     QtMocHelpers::UintData qt_methods {
+        // Signal 'requestAiChat'
+        QtMocHelpers::SignalData<void(const QString &)>(1, 2, QMC::AccessPublic, QMetaType::Void, {{
+            { QMetaType::QString, 3 },
+        }}),
         // Slot 'onNextClicked'
-        QtMocHelpers::SlotData<void()>(1, 2, QMC::AccessPrivate, QMetaType::Void),
-        // Slot 'onCancelClicked'
-        QtMocHelpers::SlotData<void()>(3, 2, QMC::AccessPrivate, QMetaType::Void),
-        // Slot 'onOpenScaleManager'
         QtMocHelpers::SlotData<void()>(4, 2, QMC::AccessPrivate, QMetaType::Void),
+        // Slot 'onCancelClicked'
+        QtMocHelpers::SlotData<void()>(5, 2, QMC::AccessPrivate, QMetaType::Void),
+        // Slot 'onOpenScaleManager'
+        QtMocHelpers::SlotData<void()>(6, 2, QMC::AccessPrivate, QMetaType::Void),
+        // Slot 'onCategoryTabClicked'
+        QtMocHelpers::SlotData<void(const QString &)>(7, 2, QMC::AccessPrivate, QMetaType::Void, {{
+            { QMetaType::QString, 8 },
+        }}),
     };
     QtMocHelpers::UintData qt_properties {
     };
@@ -76,13 +88,18 @@ void AssessmentPage::qt_static_metacall(QObject *_o, QMetaObject::Call _c, int _
     auto *_t = static_cast<AssessmentPage *>(_o);
     if (_c == QMetaObject::InvokeMetaMethod) {
         switch (_id) {
-        case 0: _t->onNextClicked(); break;
-        case 1: _t->onCancelClicked(); break;
-        case 2: _t->onOpenScaleManager(); break;
+        case 0: _t->requestAiChat((*reinterpret_cast<std::add_pointer_t<QString>>(_a[1]))); break;
+        case 1: _t->onNextClicked(); break;
+        case 2: _t->onCancelClicked(); break;
+        case 3: _t->onOpenScaleManager(); break;
+        case 4: _t->onCategoryTabClicked((*reinterpret_cast<std::add_pointer_t<QString>>(_a[1]))); break;
         default: ;
         }
     }
-    (void)_a;
+    if (_c == QMetaObject::IndexOfMethod) {
+        if (QtMocHelpers::indexOfMethod<void (AssessmentPage::*)(const QString & )>(_a, &AssessmentPage::requestAiChat, 0))
+            return;
+    }
 }
 
 const QMetaObject *AssessmentPage::metaObject() const
@@ -104,15 +121,21 @@ int AssessmentPage::qt_metacall(QMetaObject::Call _c, int _id, void **_a)
     if (_id < 0)
         return _id;
     if (_c == QMetaObject::InvokeMetaMethod) {
-        if (_id < 3)
+        if (_id < 5)
             qt_static_metacall(this, _c, _id, _a);
-        _id -= 3;
+        _id -= 5;
     }
     if (_c == QMetaObject::RegisterMethodArgumentMetaType) {
-        if (_id < 3)
+        if (_id < 5)
             *reinterpret_cast<QMetaType *>(_a[0]) = QMetaType();
-        _id -= 3;
+        _id -= 5;
     }
     return _id;
+}
+
+// SIGNAL 0
+void AssessmentPage::requestAiChat(const QString & _t1)
+{
+    QMetaObject::activate<void>(this, &staticMetaObject, 0, nullptr, _t1);
 }
 QT_WARNING_POP

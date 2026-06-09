@@ -26,6 +26,7 @@ set(SOURCES
     src/ui/main_window.cpp
     src/ui/profile_page.cpp
     src/ui/resource_page.cpp
+    src/ui/scale_card_widget.cpp
     src/ui/scale_editor_dialog.cpp
     src/ui/scale_manager_dialog.cpp
     src/ui/task_detail_dialog.cpp
@@ -48,6 +49,7 @@ set(HEADERS
     include/ui/main_window.h
     include/ui/profile_page.h
     include/ui/resource_page.h
+    include/ui/scale_card_widget.h
     include/ui/scale_editor_dialog.h
     include/ui/scale_manager_dialog.h
     include/ui/task_detail_dialog.h

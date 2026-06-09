@@ -34,7 +34,7 @@ void ResourcePage::setupListView() {
     layout->setSpacing(8);
 
     auto* titleLabel = new QLabel("资源中心");
-    titleLabel->setStyleSheet("font-size: 18px; font-weight: bold; color: #1a237e;");
+    titleLabel->setStyleSheet("font-size: 18px; font-weight: bold; color: #7C6B9E;");
     layout->addWidget(titleLabel);
 
     auto* descLabel = new QLabel("浏览心理健康资源，包括科普文章、放松音频和教学视频");
@@ -49,25 +49,25 @@ void ResourcePage::setupListView() {
     m_categoryFilter->addItem("视频");
     m_categoryFilter->addItem("文档");
     m_categoryFilter->setStyleSheet(
-        "QComboBox { padding: 6px 10px; border: 1px solid #ddd; border-radius: 4px; }"
+        "QComboBox { padding: 6px 10px; border: 1px solid #E8E2F4; border-radius: 4px; }"
     );
     filterLayout->addWidget(m_categoryFilter);
 
     m_searchEdit = new QLineEdit();
     m_searchEdit->setPlaceholderText("搜索资源...");
     m_searchEdit->setStyleSheet(
-        "QLineEdit { padding: 6px 10px; border: 1px solid #ddd; border-radius: 4px; }"
-        "QLineEdit:focus { border-color: #1a237e; }"
+        "QLineEdit { padding: 6px 10px; border: 1px solid #E8E2F4; border-radius: 4px; }"
+        "QLineEdit:focus { border-color: #7C6B9E; }"
     );
     filterLayout->addWidget(m_searchEdit);
     layout->addLayout(filterLayout);
 
     m_resourceList = new QListWidget();
     m_resourceList->setStyleSheet(
-        "QListWidget { border: 1px solid #ddd; border-radius: 4px; }"
-        "QListWidget::item { padding: 12px; border-bottom: 1px solid #f0f0f0; }"
-        "QListWidget::item:selected { background-color: #e3f2fd; }"
-        "QListWidget::item:hover { background-color: #f5f5f5; }"
+        "QListWidget { border: 1px solid #E8E2F4; border-radius: 4px; }"
+        "QListWidget::item { padding: 12px; border-bottom: 1px solid #F0ECF8; }"
+        "QListWidget::item:selected { background-color: #F0ECF8; }"
+        "QListWidget::item:hover { background-color: #FAF9FE; }"
     );
     layout->addWidget(m_resourceList);
 
@@ -90,25 +90,25 @@ void ResourcePage::setupDetailView() {
     auto* topBar = new QHBoxLayout();
     m_backButton = new QPushButton("< 返回列表");
     m_backButton->setStyleSheet(
-        "QPushButton { padding: 6px 12px; border: 1px solid #ddd; border-radius: 4px; color: #1a237e; }"
-        "QPushButton:hover { background-color: #e3f2fd; }"
+        "QPushButton { padding: 6px 12px; border: 1px solid #E8E2F4; border-radius: 4px; color: #7C6B9E; }"
+        "QPushButton:hover { background-color: #F0ECF8; }"
     );
     topBar->addWidget(m_backButton);
     topBar->addStretch();
 
     m_bookmarkButton = new QPushButton("收藏");
     m_bookmarkButton->setStyleSheet(
-        "QPushButton { padding: 6px 12px; border: 1px solid #1a237e; border-radius: 4px; "
-        "color: #1a237e; font-weight: bold; }"
-        "QPushButton:hover { background-color: #e3f2fd; }"
+        "QPushButton { padding: 6px 12px; border: 1px solid #7C6B9E; border-radius: 4px; "
+        "color: #7C6B9E; font-weight: bold; }"
+        "QPushButton:hover { background-color: #F0ECF8; }"
     );
     topBar->addWidget(m_bookmarkButton);
     layout->addLayout(topBar);
 
     m_detailTitleLabel = new QLabel();
     m_detailTitleLabel->setStyleSheet(
-        "font-size: 16px; font-weight: bold; color: #1a237e; padding: 8px; "
-        "background-color: #e3f2fd; border-radius: 4px;"
+        "font-size: 16px; font-weight: bold; color: #7C6B9E; padding: 8px; "
+        "background-color: #F0ECF8; border-radius: 4px;"
     );
     m_detailTitleLabel->setWordWrap(true);
     layout->addWidget(m_detailTitleLabel);
@@ -120,7 +120,7 @@ void ResourcePage::setupDetailView() {
     m_detailView = new QTextEdit();
     m_detailView->setReadOnly(true);
     m_detailView->setStyleSheet(
-        "QTextEdit { padding: 10px; border: 1px solid #ddd; border-radius: 4px; font-size: 14px; }"
+        "QTextEdit { padding: 10px; border: 1px solid #E8E2F4; border-radius: 4px; font-size: 14px; }"
     );
     layout->addWidget(m_detailView, 1);
 
@@ -180,9 +180,10 @@ void ResourcePage::loadData() {
     );
 }
 
-void ResourcePage::handleResourcesResponse(const QJsonObject& data) {
+void ResourcePage::handleResourcesResponse(const QJsonObject& resp) {
     m_resources.clear();
-    QJsonArray resources = data["resources"].toArray();
+    QJsonObject dataObj = resp.contains("data") ? resp["data"].toObject() : resp;
+    QJsonArray resources = dataObj["resources"].toArray();
     for (const auto& v : resources) {
         QJsonObject r = v.toObject();
         Resource res;
@@ -232,6 +233,15 @@ void ResourcePage::populateResources() {
     m_resourceList->clear();
     m_filteredResources.clear();
 
+    if (m_resources.isEmpty()) {
+        auto* emptyItem = new QListWidgetItem("📂 暂无资源数据");
+        emptyItem->setFlags(Qt::NoItemFlags);
+        emptyItem->setForeground(QColor("#999"));
+        m_resourceList->addItem(emptyItem);
+        m_resourceList->blockSignals(false);
+        return;
+    }
+
     QString currentCategory = m_categoryFilter->currentText();
     QString keyword = m_searchEdit->text().trimmed();
     QString filterType = typeToApi(currentCategory);
@@ -244,10 +254,91 @@ void ResourcePage::populateResources() {
 
         if (categoryMatch && searchMatch) {
             m_filteredResources.append(&r);
-            QString typeLabel = typeToChinese(r.resourceType);
-            QString display = QString("[%1] %2\n%3")
-                                .arg(typeLabel, r.title, r.description);
-            m_resourceList->addItem(display);
+
+            // Create custom widget for resource item (WeChat Moments style)
+            auto* itemWidget = new QWidget();
+            itemWidget->setStyleSheet(
+                "QWidget {"
+                "    background: white;"
+                "    border: none;"
+                "}"
+            );
+
+            auto* mainLayout = new QVBoxLayout(itemWidget);
+            mainLayout->setContentsMargins(16, 12, 16, 12);
+            mainLayout->setSpacing(8);
+
+            // Title (bold)
+            auto* titleLabel = new QLabel(r.title.toHtmlEscaped());
+            titleLabel->setStyleSheet(
+                "font-size: 15px;"
+                "font-weight: 600;"
+                "color: #3D3452;"
+                "border: none;"
+            );
+            titleLabel->setWordWrap(true);
+            mainLayout->addWidget(titleLabel);
+
+            // Type + View count
+            auto* metaLayout = new QHBoxLayout();
+            metaLayout->setContentsMargins(0, 0, 0, 0);
+            metaLayout->setSpacing(8);
+
+            QString typeDisplay = typeToChinese(r.resourceType);
+            // Add emoji based on type
+            if (r.resourceType == "article") typeDisplay = "📄 " + typeDisplay;
+            else if (r.resourceType == "audio") typeDisplay = "🎵 " + typeDisplay;
+            else if (r.resourceType == "video") typeDisplay = "🎥 " + typeDisplay;
+            else if (r.resourceType == "document") typeDisplay = "📁 " + typeDisplay;
+
+            auto* typeLabel = new QLabel(typeDisplay);
+            typeLabel->setStyleSheet(
+                "font-size: 12px;"
+                "color: #7C6B9E;"
+                "border: none;"
+            );
+            metaLayout->addWidget(typeLabel);
+            metaLayout->addStretch();
+
+            auto* viewCountLabel = new QLabel(QString("👁 %1").arg(r.viewCount));
+            viewCountLabel->setStyleSheet(
+                "font-size: 12px;"
+                "color: #7C6B9E;"
+                "border: none;"
+            );
+            metaLayout->addWidget(viewCountLabel);
+
+            mainLayout->addLayout(metaLayout);
+
+            // Description (limited to 2 lines)
+            if (!r.description.isEmpty()) {
+                auto* descLabel = new QLabel(r.description.toHtmlEscaped());
+                descLabel->setStyleSheet(
+                    "font-size: 13px;"
+                    "color: #666;"
+                    "border: none;"
+                    "line-height: 1.5;"
+                );
+                descLabel->setWordWrap(true);
+                descLabel->setMaximumHeight(40); // ~2 lines
+                mainLayout->addWidget(descLabel);
+            }
+
+            // Separator line at bottom
+            auto* separator = new QFrame();
+            separator->setFrameShape(QFrame::HLine);
+            separator->setStyleSheet("border-top: 1px solid #F0ECF8;");
+            separator->setFixedHeight(1);
+            mainLayout->addWidget(separator);
+
+            // Add to list
+            auto* item = new QListWidgetItem();
+            m_resourceList->addItem(item);
+            m_resourceList->setItemWidget(item, itemWidget);
+            // Force layout calculation before getting size hint
+            itemWidget->adjustSize();
+            int itemHeight = qMax(itemWidget->sizeHint().height(), itemWidget->minimumSizeHint().height());
+            item->setSizeHint(QSize(m_resourceList->viewport()->width() - 4, itemHeight));
         }
     }
 

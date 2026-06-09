@@ -1,7 +1,29 @@
 C:/graduat_design/client/build/Desktop_Qt_6_11_1_MinGW_64_bit-Debug/psych_client_autogen/JCP2AIONHY/moc_assessment_page.cpp: C:/graduat_design/client/include/ui/assessment_page.h \
   C:/graduat_design/client/build/Desktop_Qt_6_11_1_MinGW_64_bit-Debug/psych_client_autogen/moc_predefs.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtCharts/QAbstractAxis \
+  C:/APP/QT/6.11.1/mingw_64/include/QtCharts/QAbstractSeries \
+  C:/APP/QT/6.11.1/mingw_64/include/QtCharts/QChart \
+  C:/APP/QT/6.11.1/mingw_64/include/QtCharts/QChartGlobal \
+  C:/APP/QT/6.11.1/mingw_64/include/QtCharts/QChartView \
+  C:/APP/QT/6.11.1/mingw_64/include/QtCharts/QLegend \
+  C:/APP/QT/6.11.1/mingw_64/include/QtCharts/qabstractaxis.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtCharts/qabstractseries.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtCharts/qchart.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtCharts/qchartglobal.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtCharts/qchartview.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtCharts/qlegend.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtCharts/qtcharts-config.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtCharts/qtchartsexports.h \
   C:/APP/QT/6.11.1/mingw_64/include/QtCore/QEvent \
   C:/APP/QT/6.11.1/mingw_64/include/QtCore/QJsonArray \
+  C:/APP/QT/6.11.1/mingw_64/include/QtCore/QList \
+  C:/APP/QT/6.11.1/mingw_64/include/QtCore/QMap \
+  C:/APP/QT/6.11.1/mingw_64/include/QtCore/QMargins \
+  C:/APP/QT/6.11.1/mingw_64/include/QtCore/QObject \
+  C:/APP/QT/6.11.1/mingw_64/include/QtCore/QRect \
+  C:/APP/QT/6.11.1/mingw_64/include/QtCore/QSize \
+  C:/APP/QT/6.11.1/mingw_64/include/QtCore/QSizeF \
+  C:/APP/QT/6.11.1/mingw_64/include/QtCore/QVariant \
   C:/APP/QT/6.11.1/mingw_64/include/QtCore/QVector \
   C:/APP/QT/6.11.1/mingw_64/include/QtCore/q17memory.h \
   C:/APP/QT/6.11.1/mingw_64/include/QtCore/q20bit.h \
@@ -44,6 +66,8 @@ C:/graduat_design/client/build/Desktop_Qt_6_11_1_MinGW_64_bit-Debug/psych_client
   C:/APP/QT/6.11.1/mingw_64/include/QtCore/qcontainerinfo.h \
   C:/APP/QT/6.11.1/mingw_64/include/QtCore/qcontainertools_impl.h \
   C:/APP/QT/6.11.1/mingw_64/include/QtCore/qcontiguouscache.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtCore/qcoreapplication.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtCore/qcoreapplication_platform.h \
   C:/APP/QT/6.11.1/mingw_64/include/QtCore/qcoreevent.h \
   C:/APP/QT/6.11.1/mingw_64/include/QtCore/qdarwinhelpers.h \
   C:/APP/QT/6.11.1/mingw_64/include/QtCore/qdatastream.h \
@@ -84,6 +108,7 @@ C:/graduat_design/client/build/Desktop_Qt_6_11_1_MinGW_64_bit-Debug/psych_client
   C:/APP/QT/6.11.1/mingw_64/include/QtCore/qmetatype.h \
   C:/APP/QT/6.11.1/mingw_64/include/QtCore/qminmax.h \
   C:/APP/QT/6.11.1/mingw_64/include/QtCore/qnamespace.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtCore/qnativeinterface.h \
   C:/APP/QT/6.11.1/mingw_64/include/QtCore/qnumeric.h \
   C:/APP/QT/6.11.1/mingw_64/include/QtCore/qobject.h \
   C:/APP/QT/6.11.1/mingw_64/include/QtCore/qobject_impl.h \
@@ -150,46 +175,74 @@ C:/graduat_design/client/build/Desktop_Qt_6_11_1_MinGW_64_bit-Debug/psych_client
   C:/APP/QT/6.11.1/mingw_64/include/QtCore/qversiontagging.h \
   C:/APP/QT/6.11.1/mingw_64/include/QtCore/qxptype_traits.h \
   C:/APP/QT/6.11.1/mingw_64/include/QtCore/qyieldcpu.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtGui/QBrush \
+  C:/APP/QT/6.11.1/mingw_64/include/QtGui/QFont \
+  C:/APP/QT/6.11.1/mingw_64/include/QtGui/QPen \
+  C:/APP/QT/6.11.1/mingw_64/include/QtGui/QTransform \
   C:/APP/QT/6.11.1/mingw_64/include/QtGui/qaction.h \
   C:/APP/QT/6.11.1/mingw_64/include/QtGui/qbitmap.h \
   C:/APP/QT/6.11.1/mingw_64/include/QtGui/qbrush.h \
   C:/APP/QT/6.11.1/mingw_64/include/QtGui/qcolor.h \
   C:/APP/QT/6.11.1/mingw_64/include/QtGui/qcursor.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtGui/qevent.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtGui/qeventpoint.h \
   C:/APP/QT/6.11.1/mingw_64/include/QtGui/qfont.h \
   C:/APP/QT/6.11.1/mingw_64/include/QtGui/qfontinfo.h \
   C:/APP/QT/6.11.1/mingw_64/include/QtGui/qfontmetrics.h \
   C:/APP/QT/6.11.1/mingw_64/include/QtGui/qfontvariableaxis.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtGui/qguiapplication.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtGui/qguiapplication_platform.h \
   C:/APP/QT/6.11.1/mingw_64/include/QtGui/qicon.h \
   C:/APP/QT/6.11.1/mingw_64/include/QtGui/qimage.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtGui/qinputdevice.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtGui/qinputmethod.h \
   C:/APP/QT/6.11.1/mingw_64/include/QtGui/qkeysequence.h \
   C:/APP/QT/6.11.1/mingw_64/include/QtGui/qpaintdevice.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtGui/qpainter.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtGui/qpainterpath.h \
   C:/APP/QT/6.11.1/mingw_64/include/QtGui/qpalette.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtGui/qpen.h \
   C:/APP/QT/6.11.1/mingw_64/include/QtGui/qpicture.h \
   C:/APP/QT/6.11.1/mingw_64/include/QtGui/qpixelformat.h \
   C:/APP/QT/6.11.1/mingw_64/include/QtGui/qpixmap.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtGui/qpointingdevice.h \
   C:/APP/QT/6.11.1/mingw_64/include/QtGui/qpolygon.h \
   C:/APP/QT/6.11.1/mingw_64/include/QtGui/qregion.h \
   C:/APP/QT/6.11.1/mingw_64/include/QtGui/qrgb.h \
   C:/APP/QT/6.11.1/mingw_64/include/QtGui/qrgba64.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtGui/qscreen.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtGui/qscreen_platform.h \
   C:/APP/QT/6.11.1/mingw_64/include/QtGui/qtextdocument.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtGui/qtextoption.h \
   C:/APP/QT/6.11.1/mingw_64/include/QtGui/qtgui-config.h \
   C:/APP/QT/6.11.1/mingw_64/include/QtGui/qtguiexports.h \
   C:/APP/QT/6.11.1/mingw_64/include/QtGui/qtguiglobal.h \
   C:/APP/QT/6.11.1/mingw_64/include/QtGui/qtransform.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtGui/qvector2d.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtGui/qvectornd.h \
   C:/APP/QT/6.11.1/mingw_64/include/QtGui/qwindowdefs.h \
   C:/APP/QT/6.11.1/mingw_64/include/QtGui/qwindowdefs_win.h \
   C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QButtonGroup \
+  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QGraphicsView \
+  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QGraphicsWidget \
   C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QHBoxLayout \
   C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QLabel \
   C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QProgressBar \
   C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QPushButton \
   C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QRadioButton \
+  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QScrollArea \
   C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QVBoxLayout \
   C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QWidget \
   C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qabstractbutton.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qabstractscrollarea.h \
   C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qboxlayout.h \
   C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qbuttongroup.h \
   C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qframe.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qgraphicsitem.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qgraphicslayoutitem.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qgraphicsscene.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qgraphicsview.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qgraphicswidget.h \
   C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qgridlayout.h \
   C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qlabel.h \
   C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qlayout.h \
@@ -197,6 +250,7 @@ C:/graduat_design/client/build/Desktop_Qt_6_11_1_MinGW_64_bit-Debug/psych_client
   C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qprogressbar.h \
   C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qpushbutton.h \
   C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qradiobutton.h \
+  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qscrollarea.h \
   C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qsizepolicy.h \
   C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qtwidgets-config.h \
   C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qtwidgetsexports.h \

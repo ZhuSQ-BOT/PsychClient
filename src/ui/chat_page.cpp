@@ -15,6 +15,7 @@
 #include <QJsonArray>
 #include <QJsonDocument>
 #include <QJsonObject>
+#include <QRegularExpression>
 
 static const QStringList EMOJI_S = {
     "😀","😃","😄","😁","😆","🤣","😂","🙂","😊","😇",
@@ -104,9 +105,9 @@ MessageBubbleWidget::MessageBubbleWidget(const ChatMessage& msg, int myId, QWidg
     bubbleLayout->setContentsMargins(0, 0, 0, 0);
     bubbleLayout->setSpacing(4);
     
-    auto* bubble = new QLabel(msg.content);
-    bubble->setWordWrap(true);
-    bubble->setStyleSheet(QString(
+    m_contentLabel = new QLabel(msg.content);
+    m_contentLabel->setWordWrap(true);
+    m_contentLabel->setStyleSheet(QString(
         "QLabel { background: %1; border: 1px solid %2; "
         "border-radius: %3; padding: 12px 16px; font-size: 14px; line-height: 1.6; "
         "color: #333; max-width: 300px; }"
@@ -115,7 +116,7 @@ MessageBubbleWidget::MessageBubbleWidget(const ChatMessage& msg, int myId, QWidg
         isMe ? "#E8F4FC" : "#E5E5E5",
         isMe ? "18px 18px 4px 18px" : "18px 18px 18px 4px"
     ));
-    bubbleLayout->addWidget(bubble);
+    bubbleLayout->addWidget(m_contentLabel);
     
     if (!msg.timestamp.isEmpty()) {
         auto* timeLabel = new QLabel(msg.timestamp);
@@ -135,8 +136,17 @@ MessageBubbleWidget::MessageBubbleWidget(const ChatMessage& msg, int myId, QWidg
     }
 }
 
+void MessageBubbleWidget::updateContent(const QString& content) {
+    if(m_contentLabel) {
+        m_contentLabel->setText(content);
+    }
+}
+
 // ================================================================
 ChatPage::ChatPage(QWidget* parent) : QWidget(parent) {
+    m_typingTimer = new QTimer(this);
+    m_typingTimer->setInterval(500);
+    connect(m_typingTimer, &QTimer::timeout, this, &ChatPage::updateTypingAnimation);
     setupUi();
 }
 
@@ -294,6 +304,11 @@ void ChatPage::onContactClicked() {
         if(c.id == id) {
             m_currentContactId = id;
             m_chatTitle->setText(c.name);
+            
+            // 隐藏思考动画
+            hideTypingIndicator();
+            m_isWaitingForAi = false;
+            
             clearMessages();
             loadMessageHistory(id);
             return;
@@ -322,7 +337,8 @@ void ChatPage::addMessageBubble(const ChatMessage& msg) {
 
 void ChatPage::displayMessages() {
     clearMessages();
-    if(m_currentContactId < 0) return;
+    // 只有在选择了一个联系人后才显示消息（-1表示AI助手，也是有效的）
+    if(!m_conversations.contains(m_currentContactId)) return;
     
     for(const auto& m : m_conversations.value(m_currentContactId)) {
         addMessageBubble(m);
@@ -410,54 +426,95 @@ void ChatPage::loadMessageHistory(int contactId) {
     );
 }
 
+void ChatPage::setAssessmentContext(const QString& context) {
+    const int AI_USER_ID = 0;
+
+    // Ensure AI contact exists
+    bool hasAi = false;
+    for (const auto& c : m_contacts) {
+        if (c.id == AI_USER_ID) { hasAi = true; break; }
+    }
+    if (!hasAi) {
+        Contact ai;
+        ai.id = AI_USER_ID;
+        ai.name = "心灵伙伴(AI)";
+        ai.nickname = "心灵伙伴(AI)";
+        ai.role = "ai";
+        ai.isOnline = true;
+        m_contacts.append(ai);
+        populateContacts();
+    }
+
+    // Switch to AI contact
+    m_currentContactId = AI_USER_ID;
+    m_chatTitle->setText("心灵伙伴(AI)");
+
+    // Clear messages and add system hint
+    clearMessages();
+
+    // Add a system/info message showing assessment result
+    ChatMessage sysMsg;
+    sysMsg.senderId = AI_USER_ID;
+    sysMsg.senderName = "心灵伙伴(AI)";
+    // Strip HTML tags for plain text summary
+    QString plainContext = context;
+    plainContext.replace(QRegularExpression("<[^>]*>"), "");
+    sysMsg.content = "📋 我刚完成了心理测评，结果如下：\n" + plainContext.left(300);
+    if (plainContext.length() > 300) sysMsg.content += "...";
+    sysMsg.msgType = "text";
+    sysMsg.timestamp = QDateTime::currentDateTime().toString("hh:mm");
+    m_conversations[AI_USER_ID].append(sysMsg);
+    addMessageBubble(sysMsg);
+
+    // Add AI welcome message
+    ChatMessage aiMsg;
+    aiMsg.senderId = AI_USER_ID;
+    aiMsg.senderName = "心灵伙伴(AI)";
+    aiMsg.content = "你好！我看到你刚完成了心理测评。如果你愿意，可以和我聊聊你的感受。我在这里倾听，也会根据你的情况提供一些建议。😊";
+    aiMsg.msgType = "text";
+    aiMsg.timestamp = QDateTime::currentDateTime().toString("hh:mm");
+    m_conversations[AI_USER_ID].append(aiMsg);
+    addMessageBubble(aiMsg);
+}
+
 void ChatPage::onSendMessage() {
     auto text = m_inputEdit->text().trimmed();
     if(text.isEmpty() || m_contacts.isEmpty()) return;
-    
     int cid = m_currentContactId;
-    auto mtype = (cid == -1) ? Protocol::MessageType::AI_CHAT_REQUEST : Protocol::MessageType::SEND_MESSAGE;
-    
+    const int AI_USER_ID = 0;
+    auto mtype = (cid == AI_USER_ID) ? Protocol::MessageType::AI_CHAT_REQUEST : Protocol::MessageType::SEND_MESSAGE;
+
     TcpClient::instance().send(
         Message(mtype, 0, QJsonObject{{"receiverId", cid}, {"content", text}, {"msgType", "text"}}),
         [this, text, cid](const Message& resp) {
             QMetaObject::invokeMethod(this, [this, text, cid, resp](){
-                if(resp.payload()["code"].toInt() != 0) return;
-                
+                if (resp.payload()["code"].toInt() != 0) return;
+
+                // Add user message
                 ChatMessage my;
                 my.senderId = TcpClient::instance().currentUserId();
                 my.senderName = TcpClient::instance().currentUsername();
-                my.content = text;
-                my.msgType = "text";
+                my.content = text; my.msgType = "text";
                 my.timestamp = QDateTime::currentDateTime().toString("hh:mm");
-                
                 m_conversations[cid].append(my);
-                if(cid == m_currentContactId) addMessageBubble(my);
-                
+                if (cid == m_currentContactId) addMessageBubble(my);
                 m_inputEdit->clear();
-                
-                if(cid == -1) {
-                    QString aiText;
-                    if(resp.payload().contains("data")) {
-                        aiText = resp.payload()["data"].toObject()["content"].toString();
-                    } else {
-                        aiText = resp.payload()["content"].toString();
-                    }
-                    
-                    if(!aiText.isEmpty()) {
+
+                // AI response from direct callback
+                if (cid == 0) {
+                    QJsonObject d = resp.payload()["data"].toObject();
+                    QString aiText = d["content"].toString();
+                    if (!aiText.isEmpty()) {
                         ChatMessage ai;
-                        ai.senderId = -1;
-                        ai.senderName = "AI助手";
-                        ai.content = aiText;
-                        ai.msgType = "text";
+                        ai.senderId = 0; ai.senderName = "AI助手";
+                        ai.content = aiText; ai.msgType = "text";
                         ai.timestamp = QDateTime::currentDateTime().toString("hh:mm");
-                        
                         m_conversations[cid].append(ai);
-                        if(cid == m_currentContactId) addMessageBubble(ai);
+                        if (cid == m_currentContactId) addMessageBubble(ai);
                     }
                 }
             }, Qt::QueuedConnection);
-        }
-    );
+        });
 }
 
 void ChatPage::handleIncomingMessage(const QJsonObject& data) {
@@ -490,6 +547,74 @@ void ChatPage::handleOnlineStatusUpdate(const QJsonObject& data) {
         }
     }
     populateContacts();
+}
+
+void ChatPage::handleAiChatResponse(const QJsonObject& data) {
+    // AI response is handled by onSendMessage's seq-based callback.
+    // This push handler serves as a backup in case the seq-based response was missed.
+    QJsonObject inner = data.contains("data") ? data["data"].toObject() : data;
+    QString content = inner["content"].toString();
+    if (content.isEmpty()) return;
+
+    const int AI_USER_ID = 0;
+    // Don't duplicate if already added by seq callback
+    if (m_conversations.contains(AI_USER_ID)) {
+        const auto& msgs = m_conversations[AI_USER_ID];
+        if (!msgs.isEmpty() && msgs.last().content == content) return;
+    }
+
+    ChatMessage ai;
+    ai.senderId = AI_USER_ID;
+    ai.senderName = "心灵伙伴(AI)";
+    ai.content = content; ai.msgType = "text";
+    ai.timestamp = QDateTime::currentDateTime().toString("hh:mm");
+
+    m_conversations[AI_USER_ID].append(ai);
+    if (m_currentContactId == AI_USER_ID) addMessageBubble(ai);
+}
+
+void ChatPage::showTypingIndicator() {
+    if(m_typingIndicator) return;
+    
+    // 创建消息气泡（和正常消息一样的结构）
+    const int AI_USER_ID = 0;
+    m_typingIndicator = new MessageBubbleWidget(ChatMessage{0, AI_USER_ID, "心灵伙伴(AI)", "...", "text", ""}, 
+                                               TcpClient::instance().currentUserId());
+    
+    // 添加到消息布局
+    m_msgLayout->insertWidget(m_msgLayout->count() - 1, m_typingIndicator);
+    
+    // 启动动画
+    m_typingDotCount = 0;
+    m_typingTimer->start();
+    
+    // 滚动到底部
+    QTimer::singleShot(30, [this](){
+        m_msgScroll->verticalScrollBar()->setValue(m_msgScroll->verticalScrollBar()->maximum());
+    });
+}
+
+void ChatPage::hideTypingIndicator() {
+    m_typingTimer->stop();
+    if(m_typingIndicator) {
+        // 从布局中移除并删除
+        m_msgLayout->removeWidget(m_typingIndicator);
+        m_typingIndicator->deleteLater();
+        m_typingIndicator = nullptr;
+    }
+}
+
+void ChatPage::updateTypingAnimation() {
+    m_typingDotCount = (m_typingDotCount + 1) % 4;
+    QString dots;
+    for(int i = 0; i < m_typingDotCount; i++) {
+        dots += ".";
+    }
+    
+    // 如果有思考指示器，更新内容
+    if(m_typingIndicator) {
+        m_typingIndicator->updateContent(dots.isEmpty() ? " " : dots);
+    }
 }
 
 // ================================================================

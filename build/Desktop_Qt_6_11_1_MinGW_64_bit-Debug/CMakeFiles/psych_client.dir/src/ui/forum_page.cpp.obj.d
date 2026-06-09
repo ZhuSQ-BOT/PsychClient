@@ -468,6 +468,7 @@ CMakeFiles/psych_client.dir/src/ui/forum_page.cpp.obj: \
  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QVBoxLayout \
  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QGroupBox \
  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qgroupbox.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QFrame \
  C:/APP/QT/6.11.1/mingw_64/include/QtGui/QFont \
  C:/APP/QT/6.11.1/mingw_64/include/QtCore/QDateTime \
  C:/APP/QT/6.11.1/mingw_64/include/QtCore/QJsonArray \

@@ -5,6 +5,7 @@
 #include <QVBoxLayout>
 #include <QLabel>
 #include <QGroupBox>
+#include <QFrame>
 #include <QFont>
 #include <QDateTime>
 #include <QJsonArray>
@@ -25,8 +26,10 @@ void ForumPage::loadData() {
         [this](const Message& response) {
             QJsonObject resp = response.payload();
             if (resp["code"].toInt() == 0) {
+                // 服务端返回的结构: {code, data: {posts, page}}
+                QJsonObject dataObj = resp.contains("data") ? resp["data"].toObject() : resp;
                 m_allPosts.clear();
-                QJsonArray posts = resp["posts"].toArray();
+                QJsonArray posts = dataObj["posts"].toArray();
                 for (const auto& p : posts) {
                     QJsonObject pObj = p.toObject();
                     ForumPost post;
@@ -117,33 +120,52 @@ void ForumPage::setupListView() {
     auto* listWidget = new QWidget();
     auto* listLayout = new QVBoxLayout(listWidget);
     listLayout->setContentsMargins(0, 0, 0, 0);
-    listLayout->setSpacing(8);
+    listLayout->setSpacing(12);
 
     // Header
     auto* headerLayout = new QHBoxLayout();
     auto* titleLabel = new QLabel("社区论坛");
-    titleLabel->setStyleSheet("font-size: 18px; font-weight: bold; color: #1a237e;");
+    titleLabel->setStyleSheet("font-size: 20px; font-weight: bold; color: #7C6B9E;");
     headerLayout->addWidget(titleLabel);
 
     headerLayout->addStretch();
 
     // Category filter
     auto* filterLabel = new QLabel("分类:");
-    filterLabel->setStyleSheet("color: #666;");
+    filterLabel->setStyleSheet("color: #666; font-size: 14px;");
     headerLayout->addWidget(filterLabel);
 
     m_categoryFilter = new QComboBox();
     m_categoryFilter->setMinimumWidth(120);
     m_categoryFilter->setStyleSheet(
-        "QComboBox { padding: 5px 10px; border: 1px solid #ddd; border-radius: 4px; }"
+        "QComboBox {"
+        "    padding: 6px 12px;"
+        "    border: 2px solid #E8E2F4;"
+        "    border-radius: 8px;"
+        "    background: white;"
+        "    color: #7C6B9E;"
+        "    font-size: 13px;"
+        "}"
+        "QComboBox:hover { border-color: #7C6B9E; }"
+        "QComboBox::drop-down { border: none; }"
     );
     headerLayout->addWidget(m_categoryFilter);
 
-    m_newPostButton = new QPushButton("发布帖子");
+    m_newPostButton = new QPushButton("✏️ 发布帖子");
     m_newPostButton->setStyleSheet(
-        "QPushButton { background-color: #1a237e; color: white; padding: 8px 16px; "
-        "border-radius: 4px; font-weight: bold; }"
-        "QPushButton:hover { background-color: #283593; }"
+        "QPushButton {"
+        "    background: qlineargradient(x1:0, y1:0, x2:1, y2:0,"
+        "                  stop:0 #7C6B9E, stop:1 #9B8BBE);"
+        "    color: white;"
+        "    padding: 8px 20px;"
+        "    border-radius: 20px;"
+        "    font-weight: bold;"
+        "    font-size: 14px;"
+        "}"
+        "QPushButton:hover {"
+        "    background: qlineargradient(x1:0, y1:0, x2:1, y2:0,"
+        "                  stop:0 #9B8BBE, stop:1 #7C6B9E);"
+        "}"
     );
     headerLayout->addWidget(m_newPostButton);
 
@@ -151,13 +173,29 @@ void ForumPage::setupListView() {
 
     // Post list
     m_postList = new QListWidget();
+    m_postList->setSpacing(12);  // Spacing between items
     m_postList->setStyleSheet(
-        "QListWidget { border: 1px solid #ddd; border-radius: 4px; }"
-        "QListWidget::item { padding: 12px; border-bottom: 1px solid #f0f0f0; }"
-        "QListWidget::item:selected { background-color: #e3f2fd; }"
-        "QListWidget::item:hover { background-color: #f5f5f5; }"
+        "QListWidget {"
+        "    border: none;"
+        "    background: transparent;"
+        "    outline: none;"
+        "}"
+        "QListWidget::item {"
+        "    padding: 0px;"
+        "    margin: 0px;"
+        "    border: none;"
+        "    background: transparent;"
+        "}"
+        "QListWidget::item:selected {"
+        "    background: transparent;"
+        "    border: none;"
+        "}"
+        "QListWidget::item:hover {"
+        "    background: transparent;"
+        "    border: none;"
+        "}"
     );
-    listLayout->addWidget(m_postList);
+    listLayout->addWidget(m_postList, 1);
 
     connect(m_postList, &QListWidget::currentRowChanged, this, &ForumPage::onPostSelected);
     connect(m_newPostButton, &QPushButton::clicked, this, &ForumPage::onNewPostClicked);
@@ -170,36 +208,62 @@ void ForumPage::setupListView() {
 void ForumPage::setupCreatePostView() {
     m_createPostWidget = new QWidget();
     auto* layout = new QVBoxLayout(m_createPostWidget);
-    layout->setContentsMargins(10, 10, 10, 10);
-    layout->setSpacing(10);
+    layout->setContentsMargins(20, 20, 20, 20);
+    layout->setSpacing(16);
 
-    auto* titleLabel = new QLabel("发布新帖子");
-    titleLabel->setStyleSheet("font-size: 18px; font-weight: bold; color: #1a237e;");
+    auto* titleLabel = new QLabel("✏️ 发布新帖子");
+    titleLabel->setStyleSheet("font-size: 20px; font-weight: bold; color: #7C6B9E;");
     layout->addWidget(titleLabel);
 
     m_titleEdit = new QLineEdit();
     m_titleEdit->setPlaceholderText("帖子标题...");
     m_titleEdit->setMaxLength(100);
+    m_titleEdit->setFixedHeight(44);
     m_titleEdit->setStyleSheet(
-        "QLineEdit { padding: 8px 12px; border: 1px solid #ddd; border-radius: 4px; font-size: 14px; }"
-        "QLineEdit:focus { border-color: #1a237e; }"
+        "QLineEdit {"
+        "    padding: 8px 16px;"
+        "    border: 2px solid #E8E2F4;"
+        "    border-radius: 10px;"
+        "    font-size: 15px;"
+        "    background: white;"
+        "}"
+        "QLineEdit:focus { border-color: #7C6B9E; }"
     );
     layout->addWidget(m_titleEdit);
 
     m_contentEdit = new QTextEdit();
     m_contentEdit->setPlaceholderText("帖子内容...");
     m_contentEdit->setStyleSheet(
-        "QTextEdit { padding: 8px; border: 1px solid #ddd; border-radius: 4px; font-size: 13px; }"
-        "QTextEdit:focus { border-color: #1a237e; }"
+        "QTextEdit {"
+        "    padding: 12px 16px;"
+        "    border: 2px solid #E8E2F4;"
+        "    border-radius: 10px;"
+        "    font-size: 14px;"
+        "    background: white;"
+        "    line-height: 1.6;"
+        "}"
+        "QTextEdit:focus { border-color: #7C6B9E; }"
     );
     layout->addWidget(m_contentEdit, 1);
 
     auto* catLayout = new QHBoxLayout();
-    catLayout->addWidget(new QLabel("分类:"));
+    catLayout->addWidget(new QLabel("📂 分类:"));
+    catLayout->addSpacing(8);
     m_categoryEdit = new QComboBox();
     m_categoryEdit->addItems({"心情分享", "经验交流", "求助提问", "科普知识"});
+    m_categoryEdit->setFixedHeight(36);
     m_categoryEdit->setStyleSheet(
-        "QComboBox { padding: 5px 10px; border: 1px solid #ddd; border-radius: 4px; }"
+        "QComboBox {"
+        "    padding: 6px 12px;"
+        "    border: 2px solid #E8E2F4;"
+        "    border-radius: 8px;"
+        "    background: white;"
+        "    color: #7C6B9E;"
+        "    font-size: 13px;"
+        "    min-width: 120px;"
+        "}"
+        "QComboBox:hover { border-color: #7C6B9E; }"
+        "QComboBox::drop-down { border: none; }"
     );
     catLayout->addWidget(m_categoryEdit);
     catLayout->addStretch();
@@ -209,17 +273,36 @@ void ForumPage::setupCreatePostView() {
     btnLayout->addStretch();
 
     m_cancelPostButton = new QPushButton("取消");
+    m_cancelPostButton->setFixedSize(100, 40);
     m_cancelPostButton->setStyleSheet(
-        "QPushButton { padding: 8px 16px; border: 1px solid #ddd; border-radius: 4px; }"
-        "QPushButton:hover { background-color: #f5f5f5; }"
+        "QPushButton {"
+        "    padding: 8px 16px;"
+        "    border: 2px solid #E8E2F4;"
+        "    border-radius: 20px;"
+        "    background: white;"
+        "    color: #666;"
+        "    font-size: 14px;"
+        "}"
+        "QPushButton:hover { background-color: #f5f5f5; border-color: #ccc; }"
     );
     btnLayout->addWidget(m_cancelPostButton);
 
-    m_submitPostButton = new QPushButton("发布");
+    m_submitPostButton = new QPushButton("🚀 发布");
+    m_submitPostButton->setFixedSize(120, 40);
     m_submitPostButton->setStyleSheet(
-        "QPushButton { background-color: #1a237e; color: white; padding: 8px 16px; "
-        "border-radius: 4px; font-weight: bold; }"
-        "QPushButton:hover { background-color: #283593; }"
+        "QPushButton {"
+        "    background: qlineargradient(x1:0, y1:0, x2:1, y2:0,"
+        "                      stop:0 #7C6B9E, stop:1 #9B8BBE);"
+        "    color: white;"
+        "    padding: 8px 16px;"
+        "    border-radius: 20px;"
+        "    font-weight: bold;"
+        "    font-size: 14px;"
+        "}"
+        "QPushButton:hover {"
+        "    background: qlineargradient(x1:0, y1:0, x2:1, y2:0,"
+        "                      stop:0 #9B8BBE, stop:1 #7C6B9E);"
+        "}"
     );
     btnLayout->addWidget(m_submitPostButton);
 
@@ -236,30 +319,45 @@ void ForumPage::setupCreatePostView() {
 void ForumPage::setupDetailView() {
     auto* detailWidget = new QWidget();
     auto* layout = new QVBoxLayout(detailWidget);
-    layout->setContentsMargins(0, 0, 0, 0);
-    layout->setSpacing(10);
+    layout->setContentsMargins(20, 20, 20, 20);
+    layout->setSpacing(16);
 
     // Back + like buttons
     auto* topBar = new QHBoxLayout();
-    m_backButton = new QPushButton("< 返回列表");
+    m_backButton = new QPushButton("← 返回列表");
     m_backButton->setStyleSheet(
-        "QPushButton { padding: 6px 12px; border: 1px solid #ddd; border-radius: 4px; color: #1a237e; }"
-        "QPushButton:hover { background-color: #e3f2fd; }"
+        "QPushButton {"
+        "    padding: 8px 16px;"
+        "    border: 2px solid #E8E2F4;"
+        "    border-radius: 20px;"
+        "    color: #7C6B9E;"
+        "    background: white;"
+        "    font-size: 13px;"
+        "}"
+        "QPushButton:hover { background-color: #F8F6FC; border-color: #7C6B9E; }"
     );
     topBar->addWidget(m_backButton);
     topBar->addStretch();
 
     m_likeButton = new QPushButton("点赞");
     m_likeButton->setStyleSheet(
-        "QPushButton { padding: 6px 16px; background-color: #e3f2fd; color: #1a237e; "
-        "border: 1px solid #1a237e; border-radius: 4px; }"
-        "QPushButton:hover { background-color: #bbdefb; }"
+        "QPushButton {"
+        "    padding: 8px 20px;"
+        "    background-color: #F0ECF8;"
+        "    color: #7C6B9E;"
+        "    border: 2px solid #7C6B9E;"
+        "    border-radius: 20px;"
+        "    font-weight: bold;"
+        "    font-size: 13px;"
+        "}"
+        "QPushButton:hover { background-color: #E8E2F4; }"
     );
     topBar->addWidget(m_likeButton);
 
     m_likeCountLabel = new QLabel("0");
-    m_likeCountLabel->setStyleSheet("color: #666; font-size: 13px;");
+    m_likeCountLabel->setStyleSheet("color: #7C6B9E; font-size: 14px; font-weight: bold;");
     topBar->addWidget(m_likeCountLabel);
+    topBar->addSpacing(8);
 
     layout->addLayout(topBar);
 
@@ -267,39 +365,71 @@ void ForumPage::setupDetailView() {
     m_detailView = new QTextEdit();
     m_detailView->setReadOnly(true);
     m_detailView->setStyleSheet(
-        "QTextEdit { border: 1px solid #ddd; border-radius: 4px; "
-        "background-color: #fafafa; padding: 12px; font-size: 14px; }"
+        "QTextEdit {"
+        "    border: 2px solid #F0ECF8;"
+        "    border-radius: 12px;"
+        "    background-color: #FAF9FE;"
+        "    padding: 16px;"
+        "    font-size: 15px;"
+        "    line-height: 1.8;"
+        "}"
     );
+    m_detailView->setMinimumHeight(200);
     layout->addWidget(m_detailView, 2);
 
     // Replies section
-    auto* replyTitle = new QLabel("回复");
-    replyTitle->setStyleSheet("font-size: 14px; font-weight: bold; color: #333;");
+    auto* replyTitle = new QLabel("💬 回复");
+    replyTitle->setStyleSheet("font-size: 16px; font-weight: bold; color: #7C6B9E; margin-top: 8px;");
     layout->addWidget(replyTitle);
 
     m_replyList = new QListWidget();
     m_replyList->setStyleSheet(
-        "QListWidget { border: 1px solid #ddd; border-radius: 4px; }"
-        "QListWidget::item { padding: 8px; border-bottom: 1px solid #f0f0f0; }"
+        "QListWidget {"
+        "    border: 2px solid #F0ECF8;"
+        "    border-radius: 12px;"
+        "    background: white;"
+        "}"
+        "QListWidget::item {"
+        "    padding: 12px 16px;"
+        "    border-bottom: 1px solid #F8F6FC;"
+        "}"
+        "QListWidget::item:hover { background-color: #FAF9FE; }"
     );
     layout->addWidget(m_replyList, 1);
 
     // Reply input
     auto* replyInputLayout = new QHBoxLayout();
     m_replyEdit = new QLineEdit();
-    m_replyEdit->setPlaceholderText("写回复...");
+    m_replyEdit->setPlaceholderText("✍️ 写回复...");
     m_replyEdit->setMaxLength(500);
+    m_replyEdit->setFixedHeight(40);
     m_replyEdit->setStyleSheet(
-        "QLineEdit { padding: 8px 12px; border: 1px solid #ddd; border-radius: 4px; }"
-        "QLineEdit:focus { border-color: #1a237e; }"
+        "QLineEdit {"
+        "    padding: 8px 16px;"
+        "    border: 2px solid #E8E2F4;"
+        "    border-radius: 20px;"
+        "    font-size: 14px;"
+        "    background: white;"
+        "}"
+        "QLineEdit:focus { border-color: #7C6B9E; }"
     );
     replyInputLayout->addWidget(m_replyEdit, 1);
 
-    m_replyButton = new QPushButton("回复");
-    m_replyButton->setFixedSize(70, 36);
+    m_replyButton = new QPushButton("发送");
+    m_replyButton->setFixedSize(80, 40);
     m_replyButton->setStyleSheet(
-        "QPushButton { background-color: #1a237e; color: white; border-radius: 4px; font-weight: bold; }"
-        "QPushButton:hover { background-color: #283593; }"
+        "QPushButton {"
+        "    background: qlineargradient(x1:0, y1:0, x2:1, y2:0,"
+        "                      stop:0 #7C6B9E, stop:1 #9B8BBE);"
+        "    color: white;"
+        "    border-radius: 20px;"
+        "    font-weight: bold;"
+        "    font-size: 14px;"
+        "}"
+        "QPushButton:hover {"
+        "    background: qlineargradient(x1:0, y1:0, x2:1, y2:0,"
+        "                      stop:0 #9B8BBE, stop:1 #7C6B9E);"
+        "}"
     );
     replyInputLayout->addWidget(m_replyButton);
 
@@ -316,18 +446,169 @@ void ForumPage::setupDetailView() {
 void ForumPage::populatePosts() {
     m_postList->clear();
 
-    for (const auto& post : m_filteredPosts) {
-        QString display = QString("[%1] %2\n"
-                              "   %3 | %4 | 赞%5 回复%6")
-            .arg(categoryToChinese(post.category),
-                 post.title,
-                 post.authorName,
-                 post.timestamp,
-                 QString::number(post.likeCount),
-                 QString::number(post.replyCount));
+    if (m_filteredPosts.isEmpty()) {
+        auto* emptyItem = new QListWidgetItem("📝 暂无帖子，快来发布第一篇吧！");
+        emptyItem->setFlags(Qt::NoItemFlags);
+        emptyItem->setForeground(QColor("#999"));
+        m_postList->addItem(emptyItem);
+        return;
+    }
 
-        auto* item = new QListWidgetItem(display);
+    for (const auto& post : m_filteredPosts) {
+        // 格式化时间戳
+        QString timeStr = post.timestamp;
+        QDateTime dt = QDateTime::fromString(post.timestamp, Qt::ISODate);
+        if (dt.isValid()) {
+            if (dt.date() == QDate::currentDate()) {
+                timeStr = dt.toString("hh:mm");
+            } else if (dt.date().year() == QDate::currentDate().year()) {
+                timeStr = dt.toString("MM-dd hh:mm");
+            } else {
+                timeStr = dt.toString("yyyy-MM-dd hh:mm");
+            }
+        }
+
+        // Create custom widget for post item (WeChat Moments style)
+        auto* itemWidget = new QWidget();
+        itemWidget->setStyleSheet(
+            "QWidget {"
+            "    background: white;"
+            "    border: none;"
+            "}"
+        );
+
+        auto* mainLayout = new QVBoxLayout(itemWidget);
+        mainLayout->setContentsMargins(16, 12, 16, 12);
+        mainLayout->setSpacing(10);
+
+        // Header: Avatar + Name + Time
+        auto* headerLayout = new QHBoxLayout();
+        headerLayout->setSpacing(10);
+        headerLayout->setContentsMargins(0, 0, 0, 0);
+
+        // Avatar (colored circle with initial)
+        QString avatarText = post.authorName.isEmpty() ? "?" : QString(post.authorName[0].toUpper());
+        auto* avatarLabel = new QLabel(avatarText);
+        avatarLabel->setFixedSize(40, 40);
+        avatarLabel->setAlignment(Qt::AlignCenter);
+        avatarLabel->setStyleSheet(
+            "QLabel {"
+            "    background: qlineargradient(x1:0, y1:0, x2:1, y2:1,"
+            "                  stop:0 #7C6B9E, stop:1 #9B8BBE);"
+            "    color: white;"
+            "    font-size: 16px;"
+            "    font-weight: bold;"
+            "    border-radius: 20px;"
+            "    border: none;"
+            "}"
+        );
+        headerLayout->addWidget(avatarLabel);
+
+        // Name + Time column
+        auto* nameTimeLayout = new QVBoxLayout();
+        nameTimeLayout->setSpacing(2);
+        nameTimeLayout->setContentsMargins(0, 0, 0, 0);
+
+        auto* nameLabel = new QLabel(post.authorName.toHtmlEscaped());
+        nameLabel->setStyleSheet(
+            "font-size: 14px;"
+            "font-weight: 600;"
+            "color: #3D3452;"
+            "border: none;"
+        );
+        nameTimeLayout->addWidget(nameLabel);
+
+        auto* timeLabel = new QLabel(timeStr);
+        timeLabel->setStyleSheet(
+            "font-size: 11px;"
+            "color: #999;"
+            "border: none;"
+        );
+        nameTimeLayout->addWidget(timeLabel);
+        
+        headerLayout->addLayout(nameTimeLayout, 1);
+        mainLayout->addLayout(headerLayout);
+
+        // Title (bold)
+        auto* titleLabel = new QLabel(post.title.toHtmlEscaped());
+        titleLabel->setStyleSheet(
+            "font-size: 15px;"
+            "font-weight: 600;"
+            "color: #3D3452;"
+            "border: none;"
+        );
+        titleLabel->setWordWrap(true);
+        mainLayout->addWidget(titleLabel);
+
+        // Content (limited to 2 lines preview)
+        auto* contentLabel = new QLabel(post.content.toHtmlEscaped());
+        contentLabel->setStyleSheet(
+            "font-size: 13px;"
+            "color: #666;"
+            "border: none;"
+            "line-height: 1.5;"
+        );
+        contentLabel->setWordWrap(true);
+        contentLabel->setMaximumHeight(40); // ~2 lines
+        mainLayout->addWidget(contentLabel);
+
+        // Footer: Category + Like/Reply
+        auto* footerLayout = new QHBoxLayout();
+        footerLayout->setSpacing(8);
+        footerLayout->setContentsMargins(0, 0, 0, 0);
+
+        // Category tag
+        QString categoryDisplay = categoryToChinese(post.category);
+        // Add emoji based on category
+        if (post.category == "sharing") categoryDisplay = "💭 " + categoryDisplay;
+        else if (post.category == "experience") categoryDisplay = "💡 " + categoryDisplay;
+        else if (post.category == "question") categoryDisplay = "❓ " + categoryDisplay;
+        else if (post.category == "general") categoryDisplay = "📚 " + categoryDisplay;
+
+        auto* categoryLabel = new QLabel(categoryDisplay);
+        categoryLabel->setStyleSheet(
+            "font-size: 12px;"
+            "color: #7C6B9E;"
+            "border: none;"
+        );
+        footerLayout->addWidget(categoryLabel);
+        footerLayout->addStretch();
+
+        // Like button (small)
+        auto* likeLabel = new QLabel(QString("👍 %1").arg(post.likeCount));
+        likeLabel->setStyleSheet(
+            "font-size: 12px;"
+            "color: #7C6B9E;"
+            "border: none;"
+        );
+        footerLayout->addWidget(likeLabel);
+
+        // Reply count
+        auto* replyLabel = new QLabel(QString("💬 %1").arg(post.replyCount));
+        replyLabel->setStyleSheet(
+            "font-size: 12px;"
+            "color: #7C6B9E;"
+            "border: none;"
+        );
+        footerLayout->addWidget(replyLabel);
+
+        mainLayout->addLayout(footerLayout);
+
+        // Separator line at bottom (only between posts)
+        auto* separator = new QFrame();
+        separator->setFrameShape(QFrame::HLine);
+        separator->setStyleSheet("border-top: 1px solid #F0ECF8;");
+        separator->setFixedHeight(1);
+        mainLayout->addWidget(separator);
+
+        // Add to list
+        auto* item = new QListWidgetItem();
         m_postList->addItem(item);
+        m_postList->setItemWidget(item, itemWidget);
+        // Force layout calculation before getting size hint
+        itemWidget->adjustSize();
+        int itemHeight = qMax(itemWidget->sizeHint().height(), itemWidget->minimumSizeHint().height());
+        item->setSizeHint(QSize(m_postList->viewport()->width() - 4, itemHeight));
     }
 }
 
@@ -373,10 +654,34 @@ void ForumPage::loadPostDetail(int postId) {
         [this, postId](const Message& response) {
             QJsonObject resp = response.payload();
             if (resp["code"].toInt() == 0) {
-                // Update post detail if needed
+                // 服务端返回的结构: {code, data: {post, replies}}
+                QJsonObject dataObj = resp.contains("data") ? resp["data"].toObject() : resp;
+
+                // Update post detail if needed - update title/content/category from server
+                if (dataObj.contains("post")) {
+                    QJsonObject postObj = dataObj["post"].toObject();
+                    for (auto& p : m_allPosts) {
+                        if (p.postId == postId) {
+                            p.title = postObj["title"].toString();
+                            p.content = postObj["content"].toString();
+                            p.category = postObj["category"].toString();
+                            p.likeCount = postObj["likeCount"].toInt();
+                            p.replyCount = postObj["replyCount"].toInt();
+                            break;
+                        }
+                    }
+                    for (auto& p : m_filteredPosts) {
+                        if (p.postId == postId) {
+                            p.likeCount = postObj["likeCount"].toInt();
+                            p.replyCount = postObj["replyCount"].toInt();
+                            break;
+                        }
+                    }
+                }
+
                 // Load replies
                 m_replies[postId].clear();
-                QJsonArray replies = resp["replies"].toArray();
+                QJsonArray replies = dataObj["replies"].toArray();
                 for (const auto& r : replies) {
                     QJsonObject rObj = r.toObject();
                     ForumReply reply;
@@ -403,6 +708,13 @@ void ForumPage::displayPostDetail(int postIndex) {
 
     const auto& post = m_filteredPosts[postIndex];
 
+    // 格式化时间戳
+    QString postTimeStr = post.timestamp;
+    QDateTime postDt = QDateTime::fromString(post.timestamp, Qt::ISODate);
+    if (postDt.isValid()) {
+        postTimeStr = postDt.toString("yyyy-MM-dd hh:mm");
+    }
+
     QString html = QString(
         "<div style='margin-bottom: 16px;'>"
         "<h2 style='color: #1a237e; margin: 0;'>%1</h2>"
@@ -412,24 +724,53 @@ void ForumPage::displayPostDetail(int postIndex) {
         "</div>"
     ).arg(post.title.toHtmlEscaped(),
           post.authorName.toHtmlEscaped(),
-          post.timestamp.toHtmlEscaped(),
+          postTimeStr,
           categoryToChinese(post.category).toHtmlEscaped(),
           post.content.toHtmlEscaped().replace("\n", "<br>"));
 
     m_detailView->setHtml(html);
 
-    // Update like count
+    // Update like count and button state
     m_likeCountLabel->setText(QString::number(post.likeCount));
+    
+    // Update like button based on isLiked state
+    if (post.isLiked) {
+        m_likeButton->setText("已点赞");
+        m_likeButton->setStyleSheet(
+            "QPushButton { padding: 6px 16px; background-color: #7C6B9E; color: white; "
+            "border: 1px solid #7C6B9E; border-radius: 4px; }"
+            "QPushButton:hover { background-color: #9B8BBE; }"
+        );
+    } else {
+        m_likeButton->setText("点赞");
+        m_likeButton->setStyleSheet(
+            "QPushButton { padding: 6px 16px; background-color: #F0ECF8; color: #7C6B9E; "
+            "border: 1px solid #7C6B9E; border-radius: 4px; }"
+            "QPushButton:hover { background-color: #E8E2F4; }"
+        );
+    }
 
     // Populate replies
     m_replyList->clear();
     int postId = post.postId;
     const auto& replies = m_replies.value(postId);
-    for (const auto& reply : replies) {
-        QString display = QString("%1 (%2):\n%3")
-            .arg(reply.authorName, reply.timestamp, reply.content);
-        auto* item = new QListWidgetItem(display);
-        m_replyList->addItem(item);
+    if (replies.isEmpty()) {
+        auto* emptyItem = new QListWidgetItem("暂无回复，来说点什么吧！");
+        emptyItem->setFlags(Qt::NoItemFlags);
+        m_replyList->addItem(emptyItem);
+    } else {
+        for (const auto& reply : replies) {
+            // 格式化回复时间戳
+            QString replyTimeStr = reply.timestamp;
+            QDateTime replyDt = QDateTime::fromString(reply.timestamp, Qt::ISODate);
+            if (replyDt.isValid()) {
+                replyTimeStr = replyDt.toString("MM-dd hh:mm");
+            }
+            QString display = QString("%1 (%2):\n%3")
+                .arg(reply.authorName, replyTimeStr, reply.content);
+            auto* item = new QListWidgetItem(display);
+            m_replyList->addItem(item);
+        }
     }
 }
 
@@ -524,19 +865,42 @@ void ForumPage::likeCurrentPost() {
         [this, postId](const Message& response) {
             QJsonObject resp = response.payload();
             if (resp["code"].toInt() == 0) {
-                // Update like count
+                // 服务端返回的结构: {code, data: {likeCount, isLiked}}
+                QJsonObject dataObj = resp.contains("data") ? resp["data"].toObject() : resp;
+                int newLikeCount = dataObj.value("likeCount").toInt(0);
+                bool isLiked = dataObj.value("isLiked").toBool(false);
+
+                // Update like count and isLiked status
                 for (auto& p : m_allPosts) {
                     if (p.postId == postId) {
-                        p.likeCount++;
-                        p.isLiked = true;
+                        p.likeCount = newLikeCount;
+                        p.isLiked = isLiked;
                         break;
                     }
                 }
                 for (auto& p : m_filteredPosts) {
                     if (p.postId == postId) {
-                        p.likeCount++;
-                        p.isLiked = true;
+                        p.likeCount = newLikeCount;
+                        p.isLiked = isLiked;
+                        // Update UI
                         m_likeCountLabel->setText(QString::number(p.likeCount));
+                        
+                        // Update like button based on isLiked state
+                        if (p.isLiked) {
+                            m_likeButton->setText("已点赞");
+                            m_likeButton->setStyleSheet(
+                                "QPushButton { padding: 6px 16px; background-color: #7C6B9E; color: white; "
+                                "border: 1px solid #7C6B9E; border-radius: 4px; }"
+                                "QPushButton:hover { background-color: #9B8BBE; }"
+                            );
+                        } else {
+                            m_likeButton->setText("点赞");
+                            m_likeButton->setStyleSheet(
+                                "QPushButton { padding: 6px 16px; background-color: #F0ECF8; color: #7C6B9E; "
+                                "border: 1px solid #7C6B9E; border-radius: 4px; }"
+                                "QPushButton:hover { background-color: #E8E2F4; }"
+                            );
+                        }
                         break;
                     }
                 }

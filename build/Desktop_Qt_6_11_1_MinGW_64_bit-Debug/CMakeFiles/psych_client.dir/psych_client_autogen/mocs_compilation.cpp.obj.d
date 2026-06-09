@@ -491,67 +491,25 @@ CMakeFiles/psych_client.dir/psych_client_autogen/mocs_compilation.cpp.obj: \
  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QHBoxLayout \
  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QProgressBar \
  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qprogressbar.h \
- C:\graduat_design\client\build\Desktop_Qt_6_11_1_MinGW_64_bit-Debug\psych_client_autogen\JCP2AIONHY/moc_chat_page.cpp \
- C:/graduat_design/client/include/ui/chat_page.h \
  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QScrollArea \
  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qscrollarea.h \
  C:/APP/QT/6.11.1/mingw_64/include/QtCore/QMap \
- C:/graduat_design/client/include/protocol.h \
- C:\graduat_design\client\build\Desktop_Qt_6_11_1_MinGW_64_bit-Debug\psych_client_autogen\JCP2AIONHY/moc_counselor_page.cpp \
- C:/graduat_design/client/include/ui/counselor_page.h \
- C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QHeaderView \
- C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qheaderview.h \
- C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QMessageBox \
- C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qmessagebox.h \
- C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qdialog.h \
- C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qdialogbuttonbox.h \
- C:/APP/QT/6.11.1/mingw_64/include/QtCore/QDateTime \
- C:/graduat_design/client/include/network/tcp_client.h \
- C:\graduat_design\client\build\Desktop_Qt_6_11_1_MinGW_64_bit-Debug\psych_client_autogen\JCP2AIONHY/moc_forum_page.cpp \
- C:/graduat_design/client/include/ui/forum_page.h \
- C:\graduat_design\client\build\Desktop_Qt_6_11_1_MinGW_64_bit-Debug\psych_client_autogen\JCP2AIONHY/moc_history_page.cpp \
- C:/graduat_design/client/include/ui/history_page.h \
- C:/APP/QT/6.11.1/mingw_64/include/QtGui/QColor \
- C:\graduat_design\client\build\Desktop_Qt_6_11_1_MinGW_64_bit-Debug\psych_client_autogen\JCP2AIONHY/moc_login_window.cpp \
- C:/graduat_design/client/include/ui/login_window.h \
- C:\graduat_design\client\build\Desktop_Qt_6_11_1_MinGW_64_bit-Debug\psych_client_autogen\JCP2AIONHY/moc_main_window.cpp \
- C:/graduat_design/client/include/ui/main_window.h \
- C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QMainWindow \
- C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qmainwindow.h \
- C:\graduat_design\client\build\Desktop_Qt_6_11_1_MinGW_64_bit-Debug\psych_client_autogen\JCP2AIONHY/moc_profile_page.cpp \
- C:/graduat_design/client/include/ui/profile_page.h \
- C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QCheckBox \
- C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qcheckbox.h \
- C:\graduat_design\client\build\Desktop_Qt_6_11_1_MinGW_64_bit-Debug\psych_client_autogen\JCP2AIONHY/moc_resource_page.cpp \
- C:/graduat_design/client/include/ui/resource_page.h \
- C:\graduat_design\client\build\Desktop_Qt_6_11_1_MinGW_64_bit-Debug\psych_client_autogen\JCP2AIONHY/moc_scale_editor_dialog.cpp \
- C:/graduat_design/client/include/ui/scale_editor_dialog.h \
- C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QDialog \
- C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QSpinBox \
- C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qspinbox.h \
- C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QFormLayout \
- C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qformlayout.h \
- C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QLayout \
- C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QGroupBox \
- C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qgroupbox.h \
- C:\graduat_design\client\build\Desktop_Qt_6_11_1_MinGW_64_bit-Debug\psych_client_autogen\JCP2AIONHY/moc_scale_manager_dialog.cpp \
- C:/graduat_design/client/include/ui/scale_manager_dialog.h \
- C:\graduat_design\client\build\Desktop_Qt_6_11_1_MinGW_64_bit-Debug\psych_client_autogen\JCP2AIONHY/moc_task_detail_dialog.cpp \
- C:/graduat_design/client/include/ui/task_detail_dialog.h \
- C:/APP/QT/6.11.1/mingw_64/include/QtCharts/QChart \
- C:/APP/QT/6.11.1/mingw_64/include/QtCharts/qchart.h \
- C:/APP/QT/6.11.1/mingw_64/include/QtCharts/QAbstractSeries \
- C:/APP/QT/6.11.1/mingw_64/include/QtCharts/qabstractseries.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtCharts/QChartView \
+ C:/APP/QT/6.11.1/mingw_64/include/QtCharts/qchartview.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtCharts/QAbstractAxis \
+ C:/APP/QT/6.11.1/mingw_64/include/QtCharts/qabstractaxis.h \
  C:/APP/QT/6.11.1/mingw_64/include/QtCharts/QChartGlobal \
  C:/APP/QT/6.11.1/mingw_64/include/QtCharts/qchartglobal.h \
  C:/APP/QT/6.11.1/mingw_64/include/QtCharts/qtcharts-config.h \
  C:/APP/QT/6.11.1/mingw_64/include/QtCharts/qtchartsexports.h \
- C:/APP/QT/6.11.1/mingw_64/include/QtCharts/QAbstractAxis \
- C:/APP/QT/6.11.1/mingw_64/include/QtCharts/qabstractaxis.h \
  C:/APP/QT/6.11.1/mingw_64/include/QtGui/QPen \
  C:/APP/QT/6.11.1/mingw_64/include/QtGui/QFont \
  C:/APP/QT/6.11.1/mingw_64/include/QtCore/QVariant \
  C:/APP/QT/6.11.1/mingw_64/include/QtCore/QObject \
+ C:/APP/QT/6.11.1/mingw_64/include/QtCharts/QAbstractSeries \
+ C:/APP/QT/6.11.1/mingw_64/include/QtCharts/qabstractseries.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtCharts/QChart \
+ C:/APP/QT/6.11.1/mingw_64/include/QtCharts/qchart.h \
  C:/APP/QT/6.11.1/mingw_64/include/QtCharts/QLegend \
  C:/APP/QT/6.11.1/mingw_64/include/QtCharts/qlegend.h \
  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QGraphicsWidget \
@@ -580,13 +538,60 @@ CMakeFiles/psych_client.dir/psych_client_autogen/mocs_compilation.cpp.obj: \
  C:/APP/QT/6.11.1/mingw_64/include/QtGui/qpainterpath.h \
  C:/APP/QT/6.11.1/mingw_64/include/QtGui/QBrush \
  C:/APP/QT/6.11.1/mingw_64/include/QtCore/QMargins \
- C:/APP/QT/6.11.1/mingw_64/include/QtCharts/QChartView \
- C:/APP/QT/6.11.1/mingw_64/include/QtCharts/qchartview.h \
- C:/APP/QT/6.11.1/mingw_64/include/QtCharts/QChart \
  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QGraphicsView \
  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qgraphicsview.h \
  C:/APP/QT/6.11.1/mingw_64/include/QtGui/qpainter.h \
  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qgraphicsscene.h \
+ C:\graduat_design\client\build\Desktop_Qt_6_11_1_MinGW_64_bit-Debug\psych_client_autogen\JCP2AIONHY/moc_chat_page.cpp \
+ C:/graduat_design/client/include/ui/chat_page.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtCore/QPointer \
+ C:/APP/QT/6.11.1/mingw_64/include/QtCore/qpointer.h \
+ C:/graduat_design/client/include/protocol.h \
+ C:\graduat_design\client\build\Desktop_Qt_6_11_1_MinGW_64_bit-Debug\psych_client_autogen\JCP2AIONHY/moc_counselor_page.cpp \
+ C:/graduat_design/client/include/ui/counselor_page.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QHeaderView \
+ C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qheaderview.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QMessageBox \
+ C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qmessagebox.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qdialog.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qdialogbuttonbox.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtCore/QDateTime \
+ C:/graduat_design/client/include/network/tcp_client.h \
+ C:\graduat_design\client\build\Desktop_Qt_6_11_1_MinGW_64_bit-Debug\psych_client_autogen\JCP2AIONHY/moc_forum_page.cpp \
+ C:/graduat_design/client/include/ui/forum_page.h \
+ C:\graduat_design\client\build\Desktop_Qt_6_11_1_MinGW_64_bit-Debug\psych_client_autogen\JCP2AIONHY/moc_history_page.cpp \
+ C:/graduat_design/client/include/ui/history_page.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtGui/QColor \
+ C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QDialog \
+ C:\graduat_design\client\build\Desktop_Qt_6_11_1_MinGW_64_bit-Debug\psych_client_autogen\JCP2AIONHY/moc_login_window.cpp \
+ C:/graduat_design/client/include/ui/login_window.h \
+ C:\graduat_design\client\build\Desktop_Qt_6_11_1_MinGW_64_bit-Debug\psych_client_autogen\JCP2AIONHY/moc_main_window.cpp \
+ C:/graduat_design/client/include/ui/main_window.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QMainWindow \
+ C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qmainwindow.h \
+ C:\graduat_design\client\build\Desktop_Qt_6_11_1_MinGW_64_bit-Debug\psych_client_autogen\JCP2AIONHY/moc_profile_page.cpp \
+ C:/graduat_design/client/include/ui/profile_page.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QCheckBox \
+ C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qcheckbox.h \
+ C:\graduat_design\client\build\Desktop_Qt_6_11_1_MinGW_64_bit-Debug\psych_client_autogen\JCP2AIONHY/moc_resource_page.cpp \
+ C:/graduat_design/client/include/ui/resource_page.h \
+ C:\graduat_design\client\build\Desktop_Qt_6_11_1_MinGW_64_bit-Debug\psych_client_autogen\JCP2AIONHY/moc_scale_card_widget.cpp \
+ C:/graduat_design/client/include/ui/scale_card_widget.h \
+ C:\graduat_design\client\build\Desktop_Qt_6_11_1_MinGW_64_bit-Debug\psych_client_autogen\JCP2AIONHY/moc_scale_editor_dialog.cpp \
+ C:/graduat_design/client/include/ui/scale_editor_dialog.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QSpinBox \
+ C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qspinbox.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QFormLayout \
+ C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qformlayout.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QLayout \
+ C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QGroupBox \
+ C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qgroupbox.h \
+ C:\graduat_design\client\build\Desktop_Qt_6_11_1_MinGW_64_bit-Debug\psych_client_autogen\JCP2AIONHY/moc_scale_manager_dialog.cpp \
+ C:/graduat_design/client/include/ui/scale_manager_dialog.h \
+ C:\graduat_design\client\build\Desktop_Qt_6_11_1_MinGW_64_bit-Debug\psych_client_autogen\JCP2AIONHY/moc_task_detail_dialog.cpp \
+ C:/graduat_design/client/include/ui/task_detail_dialog.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtCharts/QChart \
+ C:/APP/QT/6.11.1/mingw_64/include/QtCharts/QChartView \
  C:/APP/QT/6.11.1/mingw_64/include/QtCharts/QBarSeries \
  C:/APP/QT/6.11.1/mingw_64/include/QtCharts/qbarseries.h \
  C:/APP/QT/6.11.1/mingw_64/include/QtCharts/QAbstractBarSeries \

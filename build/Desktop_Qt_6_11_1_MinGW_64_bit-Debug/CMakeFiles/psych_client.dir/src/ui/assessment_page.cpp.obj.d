@@ -426,6 +426,60 @@ CMakeFiles/psych_client.dir/src/ui/assessment_page.cpp.obj: \
  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QHBoxLayout \
  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QProgressBar \
  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qprogressbar.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QScrollArea \
+ C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qscrollarea.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qabstractscrollarea.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtCore/QMap \
+ C:/APP/QT/6.11.1/mingw_64/include/QtCharts/QChartView \
+ C:/APP/QT/6.11.1/mingw_64/include/QtCharts/qchartview.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtCharts/QAbstractAxis \
+ C:/APP/QT/6.11.1/mingw_64/include/QtCharts/qabstractaxis.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtCharts/QChartGlobal \
+ C:/APP/QT/6.11.1/mingw_64/include/QtCharts/qchartglobal.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtCharts/qtcharts-config.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtCharts/qtchartsexports.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtGui/QPen \
+ C:/APP/QT/6.11.1/mingw_64/include/QtGui/qpen.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtGui/QFont \
+ C:/APP/QT/6.11.1/mingw_64/include/QtCore/QVariant \
+ C:/APP/QT/6.11.1/mingw_64/include/QtCore/QObject \
+ C:/APP/QT/6.11.1/mingw_64/include/QtCharts/QAbstractSeries \
+ C:/APP/QT/6.11.1/mingw_64/include/QtCharts/qabstractseries.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtCharts/QChart \
+ C:/APP/QT/6.11.1/mingw_64/include/QtCharts/qchart.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtCharts/QLegend \
+ C:/APP/QT/6.11.1/mingw_64/include/QtCharts/qlegend.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QGraphicsWidget \
+ C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qgraphicswidget.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qgraphicslayoutitem.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtGui/qevent.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtGui/qeventpoint.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtGui/qvector2d.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtGui/qvectornd.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtGui/qpointingdevice.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtGui/qinputdevice.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtGui/qscreen.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtCore/QList \
+ C:/APP/QT/6.11.1/mingw_64/include/QtCore/QRect \
+ C:/APP/QT/6.11.1/mingw_64/include/QtCore/QSize \
+ C:/APP/QT/6.11.1/mingw_64/include/QtCore/QSizeF \
+ C:/APP/QT/6.11.1/mingw_64/include/QtGui/QTransform \
+ C:/APP/QT/6.11.1/mingw_64/include/QtCore/qnativeinterface.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtGui/qscreen_platform.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtGui/qguiapplication.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtCore/qcoreapplication.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtCore/qcoreapplication_platform.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtGui/qinputmethod.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtGui/qguiapplication_platform.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qgraphicsitem.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtGui/qpainterpath.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtGui/QBrush \
+ C:/APP/QT/6.11.1/mingw_64/include/QtCore/QMargins \
+ C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QGraphicsView \
+ C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qgraphicsview.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtGui/qpainter.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtGui/qtextoption.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qgraphicsscene.h \
  C:/graduat_design/client/include/ui/scale_manager_dialog.h \
  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QDialog \
  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qdialog.h \
@@ -433,7 +487,6 @@ CMakeFiles/psych_client.dir/src/ui/assessment_page.cpp.obj: \
  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qtablewidget.h \
  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qtableview.h \
  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qabstractitemview.h \
- C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qabstractscrollarea.h \
  C:/APP/QT/6.11.1/mingw_64/include/QtCore/qabstractitemmodel.h \
  C:/APP/QT/6.11.1/mingw_64/include/QtCore/qitemselectionmodel.h \
  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qabstractitemdelegate.h \
@@ -450,8 +503,6 @@ CMakeFiles/psych_client.dir/src/ui/assessment_page.cpp.obj: \
  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qlineedit.h \
  C:/APP/QT/6.11.1/mingw_64/include/QtGui/qtextcursor.h \
  C:/APP/QT/6.11.1/mingw_64/include/QtGui/qtextformat.h \
- C:/APP/QT/6.11.1/mingw_64/include/QtGui/qpen.h \
- C:/APP/QT/6.11.1/mingw_64/include/QtGui/qtextoption.h \
  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QTextEdit \
  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qtextedit.h \
  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QSpinBox \
@@ -478,6 +529,20 @@ CMakeFiles/psych_client.dir/src/ui/assessment_page.cpp.obj: \
  C:/APP/QT/6.11.1/mingw_64/include/QtCore/QString \
  C:/graduat_design/client/include/utils/style_helper.h \
  C:/APP/QT/6.11.1/mingw_64/include/QtGui/QColor \
+ C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QGridLayout \
  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QGroupBox \
  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qgroupbox.h \
- C:/APP/QT/6.11.1/mingw_64/include/QtCore/QDateTime
+ C:/APP/QT/6.11.1/mingw_64/include/QtCore/QDateTime \
+ C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QGraphicsDropShadowEffect \
+ C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qgraphicseffect.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtCharts/QBarSeries \
+ C:/APP/QT/6.11.1/mingw_64/include/QtCharts/qbarseries.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtCharts/QAbstractBarSeries \
+ C:/APP/QT/6.11.1/mingw_64/include/QtCharts/qabstractbarseries.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtCore/QStringList \
+ C:/APP/QT/6.11.1/mingw_64/include/QtCharts/QBarSet \
+ C:/APP/QT/6.11.1/mingw_64/include/QtCharts/qbarset.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtCharts/QBarCategoryAxis \
+ C:/APP/QT/6.11.1/mingw_64/include/QtCharts/qbarcategoryaxis.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtCharts/QValueAxis \
+ C:/APP/QT/6.11.1/mingw_64/include/QtCharts/qvalueaxis.h

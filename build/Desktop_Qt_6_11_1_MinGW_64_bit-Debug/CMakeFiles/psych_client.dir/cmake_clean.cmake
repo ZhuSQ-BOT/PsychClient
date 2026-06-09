@@ -30,6 +30,8 @@ file(REMOVE_RECURSE
   "CMakeFiles/psych_client.dir/src/ui/profile_page.cpp.obj.d"
   "CMakeFiles/psych_client.dir/src/ui/resource_page.cpp.obj"
   "CMakeFiles/psych_client.dir/src/ui/resource_page.cpp.obj.d"
+  "CMakeFiles/psych_client.dir/src/ui/scale_card_widget.cpp.obj"
+  "CMakeFiles/psych_client.dir/src/ui/scale_card_widget.cpp.obj.d"
   "CMakeFiles/psych_client.dir/src/ui/scale_editor_dialog.cpp.obj"
   "CMakeFiles/psych_client.dir/src/ui/scale_editor_dialog.cpp.obj.d"
   "CMakeFiles/psych_client.dir/src/ui/scale_manager_dialog.cpp.obj"

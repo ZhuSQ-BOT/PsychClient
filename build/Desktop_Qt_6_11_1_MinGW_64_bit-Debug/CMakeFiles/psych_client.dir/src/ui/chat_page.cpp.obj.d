@@ -411,6 +411,14 @@ CMakeFiles/psych_client.dir/src/ui/chat_page.cpp.obj: \
  C:/APP/QT/6.11.1/mingw_64/include/QtCore/QVector \
  C:/APP/QT/6.11.1/mingw_64/include/QtCore/qvector.h \
  C:/APP/QT/6.11.1/mingw_64/include/QtCore/QMap \
+ C:/APP/QT/6.11.1/mingw_64/include/QtCore/QPointer \
+ C:/APP/QT/6.11.1/mingw_64/include/QtCore/qpointer.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtCore/QTimer \
+ C:/APP/QT/6.11.1/mingw_64/include/QtCore/qtimer.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtCore/qbasictimer.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtCore/qabstracteventdispatcher.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtCore/qeventloop.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtCore/qdeadlinetimer.h \
  C:/graduat_design/client/include/protocol.h \
  C:/APP/QT/6.11.1/mingw_64/include/QtCore/QString \
  C:/APP/QT/6.11.1/mingw_64/include/QtCore/QJsonObject \
@@ -439,12 +447,6 @@ CMakeFiles/psych_client.dir/src/ui/chat_page.cpp.obj: \
  C:/APP/QT/6.11.1/mingw_64/include/QtNetwork/qtnetworkexports.h \
  C:/APP/QT/6.11.1/mingw_64/include/QtNetwork/qabstractsocket.h \
  C:/APP/QT/6.11.1/mingw_64/include/QtNetwork/qhostaddress.h \
- C:/APP/QT/6.11.1/mingw_64/include/QtCore/QTimer \
- C:/APP/QT/6.11.1/mingw_64/include/QtCore/qtimer.h \
- C:/APP/QT/6.11.1/mingw_64/include/QtCore/qbasictimer.h \
- C:/APP/QT/6.11.1/mingw_64/include/QtCore/qabstracteventdispatcher.h \
- C:/APP/QT/6.11.1/mingw_64/include/QtCore/qeventloop.h \
- C:/APP/QT/6.11.1/mingw_64/include/QtCore/qdeadlinetimer.h \
  C:/APP/QT/6.11.1/mingw_64/include/QtCore/QHash \
  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QHBoxLayout \
  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QScrollBar \
@@ -532,4 +534,5 @@ CMakeFiles/psych_client.dir/src/ui/chat_page.cpp.obj: \
  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qtabwidget.h \
  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qrubberband.h \
  C:/APP/QT/6.11.1/mingw_64/include/QtCore/QJsonArray \
- C:/APP/QT/6.11.1/mingw_64/include/QtCore/qjsonarray.h
+ C:/APP/QT/6.11.1/mingw_64/include/QtCore/qjsonarray.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtCore/QRegularExpression

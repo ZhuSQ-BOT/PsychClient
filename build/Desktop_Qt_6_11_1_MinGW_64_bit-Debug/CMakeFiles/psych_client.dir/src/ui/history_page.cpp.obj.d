@@ -418,6 +418,18 @@ CMakeFiles/psych_client.dir/src/ui/history_page.cpp.obj: \
  C:/APP/QT/6.11.1/mingw_64/include/QtCore/QVector \
  C:/APP/QT/6.11.1/mingw_64/include/QtCore/qvector.h \
  C:/APP/QT/6.11.1/mingw_64/include/QtGui/QColor \
+ C:/APP/QT/6.11.1/mingw_64/include/QtCore/QJsonObject \
+ C:/APP/QT/6.11.1/mingw_64/include/QtCore/qjsonobject.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtCore/qjsonvalue.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtCore/qcborvalue.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtCore/qcborcommon.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtCore/qdatetime.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtCore/qcalendar.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtCore/quuid.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtCore/qjsondocument.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtCore/qjsonparseerror.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QDialog \
+ C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qdialog.h \
  C:/graduat_design/client/include/network/tcp_client.h \
  C:/APP/QT/6.11.1/mingw_64/include/QtCore/QObject \
  C:/APP/QT/6.11.1/mingw_64/include/QtNetwork/QTcpSocket \
@@ -435,16 +447,6 @@ CMakeFiles/psych_client.dir/src/ui/history_page.cpp.obj: \
  C:/APP/QT/6.11.1/mingw_64/include/QtCore/qdeadlinetimer.h \
  C:/APP/QT/6.11.1/mingw_64/include/QtCore/QHash \
  C:/graduat_design/client/include/message.h \
- C:/APP/QT/6.11.1/mingw_64/include/QtCore/QJsonObject \
- C:/APP/QT/6.11.1/mingw_64/include/QtCore/qjsonobject.h \
- C:/APP/QT/6.11.1/mingw_64/include/QtCore/qjsonvalue.h \
- C:/APP/QT/6.11.1/mingw_64/include/QtCore/qcborvalue.h \
- C:/APP/QT/6.11.1/mingw_64/include/QtCore/qcborcommon.h \
- C:/APP/QT/6.11.1/mingw_64/include/QtCore/qdatetime.h \
- C:/APP/QT/6.11.1/mingw_64/include/QtCore/qcalendar.h \
- C:/APP/QT/6.11.1/mingw_64/include/QtCore/quuid.h \
- C:/APP/QT/6.11.1/mingw_64/include/QtCore/qjsondocument.h \
- C:/APP/QT/6.11.1/mingw_64/include/QtCore/qjsonparseerror.h \
  C:/APP/QT/6.11.1/mingw_64/include/QtCore/QJsonDocument \
  C:/APP/QT/6.11.1/mingw_64/include/QtCore/QByteArray \
  C:/APP/QT/6.11.1/mingw_64/include/QtCore/QDataStream \
@@ -525,6 +527,17 @@ CMakeFiles/psych_client.dir/src/ui/history_page.cpp.obj: \
  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qgroupbox.h \
  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QSplitter \
  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qsplitter.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QPushButton \
+ C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qpushbutton.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qabstractbutton.h \
  C:/APP/QT/6.11.1/mingw_64/include/QtCore/QJsonArray \
  C:/APP/QT/6.11.1/mingw_64/include/QtCore/qjsonarray.h \
- C:/APP/QT/6.11.1/mingw_64/include/QtCore/QDateTime
+ C:/APP/QT/6.11.1/mingw_64/include/QtCore/QDateTime \
+ C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QFormLayout \
+ C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qformlayout.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QLayout \
+ C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QHBoxLayout \
+ C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QMessageBox \
+ C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qmessagebox.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qdialogbuttonbox.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtGui/QPainter

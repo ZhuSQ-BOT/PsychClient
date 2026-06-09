@@ -12,6 +12,11 @@
 #include <QJsonArray>
 #include <QHBoxLayout>
 #include <QProgressBar>
+#include <QScrollArea>
+#include <QMap>
+#include <QtCharts/QChartView>
+
+QT_USE_NAMESPACE
 
 struct QuestionOption {
     QString label;
@@ -21,6 +26,7 @@ struct QuestionOption {
 struct Question {
     int id;
     QString text;
+    QString dimension;
     QVector<QuestionOption> options;
 };
 
@@ -52,6 +58,10 @@ private slots:
     void onNextClicked();
     void onCancelClicked();
     void onOpenScaleManager();
+    void onCategoryTabClicked(const QString& category);
+
+signals:
+    void requestAiChat(const QString& context);
 
 private:
     void setupUi();
@@ -61,6 +71,8 @@ private:
     void submitAssessment();
     void showResult();
     void startAssessment();
+    void updateCategoryTabs();
+    void displayScalesByCategory(const QString& category);
 
     QVector<Question> m_questions;
     QVector<int> m_answers;
@@ -87,11 +99,26 @@ private:
     QWidget* m_resultWidget = nullptr;
     QLabel* m_resultLabel = nullptr;
     QPushButton* m_retryButton = nullptr;
+    QPushButton* m_aiChatButton = nullptr;
+    QChartView* m_resultChartView = nullptr;
+    QMap<QString, int> m_dimensionScores;
     
     // Scale selection
     QWidget* m_scaleSelectionWidget = nullptr;
     QVBoxLayout* m_scaleSelectionLayout = nullptr;
     QJsonArray m_availableScales;
+    
+    // Category tabs
+    QWidget* m_categoryTabWidget = nullptr;
+    QHBoxLayout* m_categoryTabLayout = nullptr;
+    QMap<QString, QPushButton*> m_categoryTabButtons;
+    QString m_currentCategory;
+    
+    // Scale cards area
+    QScrollArea* m_scaleCardsScrollArea = nullptr;
+    QWidget* m_scaleCardsContainer = nullptr;
+    QGridLayout* m_scaleCardsLayout = nullptr;
+    QMap<QString, QVector<QJsonObject>> m_scalesByCategory;
 };
 
 #endif // ASSESSMENT_PAGE_H

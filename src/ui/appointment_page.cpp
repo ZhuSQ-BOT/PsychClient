@@ -26,7 +26,8 @@ void AppointmentPage::loadData() {
             QJsonObject resp = response.payload();
             if (resp["code"].toInt() == 0) {
                 m_counselors.clear();
-                QJsonArray counselors = resp["counselors"].toArray();
+                QJsonObject dataObj = resp.contains("data") ? resp["data"].toObject() : resp;
+                QJsonArray counselors = dataObj["counselors"].toArray();
                 for (const auto& c : counselors) {
                     QJsonObject cObj = c.toObject();
                     Counselor counselor;
@@ -95,15 +96,25 @@ void AppointmentPage::setupCounselorListView() {
 
     auto* headerLayout = new QHBoxLayout();
     auto* titleLabel = new QLabel("预约咨询");
-    titleLabel->setStyleSheet("font-size: 18px; font-weight: bold; color: #1a237e;");
+    titleLabel->setStyleSheet("font-size: 18px; font-weight: bold; color: #7C6B9E;");
     headerLayout->addWidget(titleLabel);
     headerLayout->addStretch();
 
     m_myAppointmentsButton = new QPushButton("我的预约");
     m_myAppointmentsButton->setStyleSheet(
-        "QPushButton { background-color: #1a237e; color: white; padding: 8px 16px; "
-        "border-radius: 4px; font-weight: bold; }"
-        "QPushButton:hover { background-color: #283593; }"
+        "QPushButton {"
+        "    background: qlineargradient(x1:0, y1:0, x2:1, y2:0,"
+        "                  stop:0 #7C6B9E, stop:1 #9B8BBE);"
+        "    color: white;"
+        "    padding: 8px 20px;"
+        "    border-radius: 20px;"
+        "    font-weight: bold;"
+        "    font-size: 14px;"
+        "}"
+        "QPushButton:hover {"
+        "    background: qlineargradient(x1:0, y1:0, x2:1, y2:0,"
+        "                  stop:0 #9B8BBE, stop:1 #7C6B9E);"
+        "}"
     );
     headerLayout->addWidget(m_myAppointmentsButton);
     layout->addLayout(headerLayout);
@@ -114,10 +125,10 @@ void AppointmentPage::setupCounselorListView() {
 
     m_counselorList = new QListWidget();
     m_counselorList->setStyleSheet(
-        "QListWidget { border: 1px solid #ddd; border-radius: 4px; }"
-        "QListWidget::item { padding: 12px; border-bottom: 1px solid #f0f0f0; }"
-        "QListWidget::item:selected { background-color: #e3f2fd; }"
-        "QListWidget::item:hover { background-color: #f5f5f5; }"
+        "QListWidget { border: 1px solid #E8E2F4; border-radius: 4px; }"
+        "QListWidget::item { padding: 12px; border-bottom: 1px solid #F0ECF8; }"
+        "QListWidget::item:selected { background-color: #F0ECF8; }"
+        "QListWidget::item:hover { background-color: #FAF9FE; }"
     );
     layout->addWidget(m_counselorList);
 
@@ -139,8 +150,8 @@ void AppointmentPage::setupBookingView() {
     auto* topBar = new QHBoxLayout();
     m_backButton = new QPushButton("< 返回列表");
     m_backButton->setStyleSheet(
-        "QPushButton { padding: 6px 12px; border: 1px solid #ddd; border-radius: 4px; color: #1a237e; }"
-        "QPushButton:hover { background-color: #e3f2fd; }"
+        "QPushButton { padding: 6px 12px; border: 1px solid #E8E2F4; border-radius: 4px; color: #7C6B9E; }"
+        "QPushButton:hover { background-color: #F0ECF8; }"
     );
     topBar->addWidget(m_backButton);
     topBar->addStretch();
@@ -148,8 +159,8 @@ void AppointmentPage::setupBookingView() {
 
     m_counselorInfoLabel = new QLabel();
     m_counselorInfoLabel->setStyleSheet(
-        "font-size: 16px; font-weight: bold; color: #1a237e; padding: 8px; "
-        "background-color: #e3f2fd; border-radius: 4px;"
+        "font-size: 16px; font-weight: bold; color: #7C6B9E; padding: 8px; "
+        "background-color: #F0ECF8; border-radius: 4px;"
     );
     m_counselorInfoLabel->setWordWrap(true);
     layout->addWidget(m_counselorInfoLabel);
@@ -164,7 +175,7 @@ void AppointmentPage::setupBookingView() {
     m_dateTimeEdit->setMinimumDateTime(QDateTime::currentDateTime());
     m_dateTimeEdit->setDisplayFormat("yyyy-MM-dd HH:mm");
     m_dateTimeEdit->setStyleSheet(
-        "QDateTimeEdit { padding: 8px; border: 1px solid #ddd; border-radius: 4px; font-size: 13px; }"
+        "QDateTimeEdit { padding: 8px; border: 1px solid #E8E2F4; border-radius: 4px; font-size: 13px; }"
     );
     layout->addWidget(m_dateTimeEdit);
 
@@ -176,17 +187,17 @@ void AppointmentPage::setupBookingView() {
     m_notesEdit->setPlaceholderText("描述您的需求...");
     m_notesEdit->setMaximumHeight(80);
     m_notesEdit->setStyleSheet(
-        "QTextEdit { padding: 8px; border: 1px solid #ddd; border-radius: 4px; font-size: 13px; }"
-        "QTextEdit:focus { border-color: #1a237e; }"
+        "QTextEdit { padding: 8px; border: 1px solid #E8E2F4; border-radius: 4px; font-size: 13px; }"
+        "QTextEdit:focus { border-color: #7C6B9E; }"
     );
     layout->addWidget(m_notesEdit);
 
     m_bookButton = new QPushButton("确认预约");
     m_bookButton->setStyleSheet(
-        "QPushButton { background-color: #1a237e; color: white; padding: 10px 20px; "
+        "QPushButton { background-color: #7C6B9E; color: white; padding: 10px 20px; "
         "border-radius: 4px; font-weight: bold; font-size: 14px; }"
-        "QPushButton:hover { background-color: #283593; }"
-        "QPushButton:disabled { background-color: #ccc; }"
+        "QPushButton:hover { background-color: #9B8BBE; }"
+        "QPushButton:disabled { background-color: #E8E2F4; }"
     );
     m_bookButton->setEnabled(true);
     layout->addWidget(m_bookButton);
@@ -207,14 +218,14 @@ void AppointmentPage::setupMyAppointmentsView() {
     auto* topBar = new QHBoxLayout();
     m_backFromAppointmentsButton = new QPushButton("< 返回");
     m_backFromAppointmentsButton->setStyleSheet(
-        "QPushButton { padding: 6px 12px; border: 1px solid #ddd; border-radius: 4px; color: #1a237e; }"
-        "QPushButton:hover { background-color: #e3f2fd; }"
+        "QPushButton { padding: 6px 12px; border: 1px solid #E8E2F4; border-radius: 4px; color: #7C6B9E; }"
+        "QPushButton:hover { background-color: #F0ECF8; }"
     );
     topBar->addWidget(m_backFromAppointmentsButton);
     topBar->addStretch();
 
     auto* titleLabel = new QLabel("我的预约");
-    titleLabel->setStyleSheet("font-size: 18px; font-weight: bold; color: #1a237e;");
+    titleLabel->setStyleSheet("font-size: 18px; font-weight: bold; color: #7C6B9E;");
     topBar->addWidget(titleLabel);
     topBar->addStretch();
     layout->addLayout(topBar);
@@ -226,17 +237,17 @@ void AppointmentPage::setupMyAppointmentsView() {
     m_appointmentTable->setSelectionBehavior(QAbstractItemView::SelectRows);
     m_appointmentTable->setSelectionMode(QAbstractItemView::SingleSelection);
     m_appointmentTable->setStyleSheet(
-        "QTableWidget { border: 1px solid #ddd; border-radius: 4px; }"
-        "QTableWidget::item:selected { background-color: #e3f2fd; }"
+        "QTableWidget { border: 1px solid #E8E2F4; border-radius: 4px; }"
+        "QTableWidget::item:selected { background-color: #F0ECF8; }"
     );
     layout->addWidget(m_appointmentTable, 1);
 
     m_cancelButton = new QPushButton("取消预约");
     m_cancelButton->setStyleSheet(
-        "QPushButton { background-color: #d32f2f; color: white; padding: 10px 20px; "
+        "QPushButton { background-color: #e53935; color: white; padding: 10px 20px; "
         "border-radius: 4px; font-weight: bold; }"
-        "QPushButton:hover { background-color: #b71c1c; }"
-        "QPushButton:disabled { background-color: #ccc; }"
+        "QPushButton:hover { background-color: #c62828; }"
+        "QPushButton:disabled { background-color: #E8E2F4; }"
     );
     m_cancelButton->setEnabled(false);
     layout->addWidget(m_cancelButton);
@@ -256,11 +267,118 @@ void AppointmentPage::setupMyAppointmentsView() {
 void AppointmentPage::populateCounselors() {
     m_counselorList->clear();
 
+    if (m_counselors.isEmpty()) {
+        auto* emptyItem = new QListWidgetItem("👤 暂无咨询师数据");
+        emptyItem->setFlags(Qt::NoItemFlags);
+        emptyItem->setForeground(QColor("#999"));
+        m_counselorList->addItem(emptyItem);
+        return;
+    }
+
     for (const auto& c : m_counselors) {
-        QString display = QString("%1\n专长: %2 | 评分: %3\n%4")
-            .arg(c.name, c.specialty, QString::number(c.rating, 'f', 1), c.bio);
-        auto* item = new QListWidgetItem(display);
+        // Create custom widget for counselor item (WeChat Moments style)
+        auto* itemWidget = new QWidget();
+        itemWidget->setStyleSheet(
+            "QWidget {"
+            "    background: white;"
+            "    border: none;"
+            "}"
+        );
+
+        auto* mainLayout = new QVBoxLayout(itemWidget);
+        mainLayout->setContentsMargins(16, 12, 16, 12);
+        mainLayout->setSpacing(10);
+
+        // Header: Avatar + Name + Rating
+        auto* headerLayout = new QHBoxLayout();
+        headerLayout->setSpacing(10);
+        headerLayout->setContentsMargins(0, 0, 0, 0);
+
+        // Avatar (colored circle with initial)
+        QString avatarText = c.name.isEmpty() ? "?" : QString(c.name[0].toUpper());
+        auto* avatarLabel = new QLabel(avatarText);
+        avatarLabel->setFixedSize(40, 40);
+        avatarLabel->setAlignment(Qt::AlignCenter);
+        avatarLabel->setStyleSheet(
+            "QLabel {"
+            "    background: qlineargradient(x1:0, y1:0, x2:1, y2:1,"
+            "                  stop:0 #7C6B9E, stop:1 #9B8BBE);"
+            "    color: white;"
+            "    font-size: 16px;"
+            "    font-weight: bold;"
+            "    border-radius: 20px;"
+            "    border: none;"
+            "}"
+        );
+        headerLayout->addWidget(avatarLabel);
+
+        // Name + Rating column
+        auto* nameRatingLayout = new QVBoxLayout();
+        nameRatingLayout->setSpacing(2);
+        nameRatingLayout->setContentsMargins(0, 0, 0, 0);
+
+        auto* nameLabel = new QLabel(c.name.toHtmlEscaped());
+        nameLabel->setStyleSheet(
+            "font-size: 15px;"
+            "font-weight: 600;"
+            "color: #3D3452;"
+            "border: none;"
+        );
+        nameLabel->setWordWrap(true);
+        nameRatingLayout->addWidget(nameLabel);
+
+        auto* ratingLabel = new QLabel(QString("⭐ 评分: %1").arg(c.rating, 0, 'f', 1));
+        ratingLabel->setStyleSheet(
+            "font-size: 12px;"
+            "color: #7C6B9E;"
+            "border: none;"
+        );
+        nameRatingLayout->addWidget(ratingLabel);
+        
+        headerLayout->addLayout(nameRatingLayout, 1);
+        mainLayout->addLayout(headerLayout);
+
+        // Specialty
+        if (!c.specialty.isEmpty()) {
+            auto* specialtyLabel = new QLabel(QString("💊 专长: %1").arg(c.specialty.toHtmlEscaped()));
+            specialtyLabel->setStyleSheet(
+                "font-size: 13px;"
+                "color: #666;"
+                "border: none;"
+            );
+            specialtyLabel->setWordWrap(true);
+            mainLayout->addWidget(specialtyLabel);
+        }
+
+        // Bio (limited to 2 lines)
+        if (!c.bio.isEmpty()) {
+            auto* bioLabel = new QLabel(c.bio.toHtmlEscaped());
+            bioLabel->setStyleSheet(
+                "font-size: 12px;"
+                "color: #999;"
+                "border: none;"
+                "line-height: 1.5;"
+            );
+            bioLabel->setWordWrap(true);
+            bioLabel->setMaximumHeight(32); // ~2 lines
+            mainLayout->addWidget(bioLabel);
+        }
+
+        // Separator line at bottom
+        auto* separator = new QFrame();
+        separator->setFrameShape(QFrame::HLine);
+        separator->setStyleSheet("border-top: 1px solid #F0ECF8;");
+        separator->setFixedHeight(1);
+        mainLayout->addWidget(separator);
+
+        // Add to list
+        auto* item = new QListWidgetItem();
         m_counselorList->addItem(item);
+        m_counselorList->setItemWidget(item, itemWidget);
+        // Force layout calculation before getting size hint
+        itemWidget->adjustSize();
+        int itemHeight = qMax(itemWidget->sizeHint().height(), itemWidget->minimumSizeHint().height());
+        item->setSizeHint(QSize(m_counselorList->viewport()->width() - 4, itemHeight));
     }
 }
 

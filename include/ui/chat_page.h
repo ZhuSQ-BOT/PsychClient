@@ -9,7 +9,8 @@
 #include <QScrollArea>
 #include <QVector>
 #include <QMap>
-#include <QWidget>
+#include <QPointer>
+#include <QTimer>
 #include "protocol.h"
 #include "message.h"
 
@@ -48,6 +49,10 @@ class MessageBubbleWidget : public QWidget {
     Q_OBJECT
 public:
     explicit MessageBubbleWidget(const ChatMessage& msg, int myId, QWidget* parent = nullptr);
+    void updateContent(const QString& content);
+    
+private:
+    QLabel* m_contentLabel = nullptr;
 };
 
 class ChatPage : public QWidget {
@@ -57,12 +62,15 @@ public:
     void loadData(bool forceReload = false);
     void handleIncomingMessage(const QJsonObject& data);
     void handleOnlineStatusUpdate(const QJsonObject& data);
+    void handleAiChatResponse(const QJsonObject& data);
+    void setAssessmentContext(const QString& context);
 
 private slots:
     void onContactClicked();
     void onSendMessage();
     void onAddFriend();
     void onSendImage();
+    void updateTypingAnimation();
 
 private:
     void setupUi();
@@ -72,6 +80,8 @@ private:
     void displayMessages();
     void loadMessageHistory(int contactId);
     void showEmojiPopup();
+    void showTypingIndicator();
+    void hideTypingIndicator();
 
     // --- Contact list ---
     QScrollArea* m_contactScroll = nullptr;
@@ -92,7 +102,13 @@ private:
     // --- Data ---
     QVector<Contact> m_contacts;
     QMap<int, QVector<ChatMessage>> m_conversations;
-    int m_currentContactId = -1;
+    int m_currentContactId = 0;
+    
+    // --- Typing indicator ---
+    QTimer* m_typingTimer = nullptr;
+    MessageBubbleWidget* m_typingIndicator = nullptr;
+    int m_typingDotCount = 0;
+    bool m_isWaitingForAi = false;
 };
 
 #endif

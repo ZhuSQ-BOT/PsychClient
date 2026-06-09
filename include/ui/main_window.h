@@ -22,6 +22,7 @@ public:
 private slots:
     void switchPage(int index);
     void onLogout();
+    void onAssessmentRequestAiChat(const QString& context);
 
 private:
     void setupUi();

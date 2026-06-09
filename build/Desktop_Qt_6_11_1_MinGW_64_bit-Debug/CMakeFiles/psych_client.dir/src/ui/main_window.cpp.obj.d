@@ -444,12 +444,63 @@ CMakeFiles/psych_client.dir/src/ui/main_window.cpp.obj: \
  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QHBoxLayout \
  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QProgressBar \
  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qprogressbar.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QScrollArea \
+ C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qscrollarea.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qabstractscrollarea.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtCore/QMap \
+ C:/APP/QT/6.11.1/mingw_64/include/QtCharts/QChartView \
+ C:/APP/QT/6.11.1/mingw_64/include/QtCharts/qchartview.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtCharts/QAbstractAxis \
+ C:/APP/QT/6.11.1/mingw_64/include/QtCharts/qabstractaxis.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtCharts/QChartGlobal \
+ C:/APP/QT/6.11.1/mingw_64/include/QtCharts/qchartglobal.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtCharts/qtcharts-config.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtCharts/qtchartsexports.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtGui/QPen \
+ C:/APP/QT/6.11.1/mingw_64/include/QtGui/QFont \
+ C:/APP/QT/6.11.1/mingw_64/include/QtCore/QVariant \
+ C:/APP/QT/6.11.1/mingw_64/include/QtCore/QObject \
+ C:/APP/QT/6.11.1/mingw_64/include/QtCharts/QAbstractSeries \
+ C:/APP/QT/6.11.1/mingw_64/include/QtCharts/qabstractseries.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtCharts/QChart \
+ C:/APP/QT/6.11.1/mingw_64/include/QtCharts/qchart.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtCharts/QLegend \
+ C:/APP/QT/6.11.1/mingw_64/include/QtCharts/qlegend.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QGraphicsWidget \
+ C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qgraphicswidget.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qgraphicslayoutitem.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtGui/qevent.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtGui/qeventpoint.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtGui/qvector2d.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtGui/qvectornd.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtGui/qpointingdevice.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtGui/qinputdevice.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtGui/qscreen.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtCore/QList \
+ C:/APP/QT/6.11.1/mingw_64/include/QtCore/QRect \
+ C:/APP/QT/6.11.1/mingw_64/include/QtCore/QSize \
+ C:/APP/QT/6.11.1/mingw_64/include/QtCore/QSizeF \
+ C:/APP/QT/6.11.1/mingw_64/include/QtGui/QTransform \
+ C:/APP/QT/6.11.1/mingw_64/include/QtCore/qnativeinterface.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtGui/qscreen_platform.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtGui/qguiapplication.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtCore/qcoreapplication.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtCore/qcoreapplication_platform.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtGui/qinputmethod.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtGui/qguiapplication_platform.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qgraphicsitem.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtGui/qpainterpath.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtGui/QBrush \
+ C:/APP/QT/6.11.1/mingw_64/include/QtCore/QMargins \
+ C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QGraphicsView \
+ C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qgraphicsview.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtGui/qpainter.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qgraphicsscene.h \
  C:/graduat_design/client/include/ui/history_page.h \
  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QTableWidget \
  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qtablewidget.h \
  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qtableview.h \
  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qabstractitemview.h \
- C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qabstractscrollarea.h \
  C:/APP/QT/6.11.1/mingw_64/include/QtCore/qabstractitemmodel.h \
  C:/APP/QT/6.11.1/mingw_64/include/QtCore/qitemselectionmodel.h \
  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qabstractitemdelegate.h \
@@ -462,14 +513,16 @@ CMakeFiles/psych_client.dir/src/ui/main_window.cpp.obj: \
  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qtabbar.h \
  C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qrubberband.h \
  C:/APP/QT/6.11.1/mingw_64/include/QtGui/QColor \
- C:/graduat_design/client/include/ui/chat_page.h \
- C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QScrollArea \
- C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/qscrollarea.h \
- C:/APP/QT/6.11.1/mingw_64/include/QtCore/QMap \
- C:/graduat_design/client/include/protocol.h \
- C:/APP/QT/6.11.1/mingw_64/include/QtCore/QString \
  C:/APP/QT/6.11.1/mingw_64/include/QtCore/QJsonObject \
  C:/APP/QT/6.11.1/mingw_64/include/QtCore/qjsonobject.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtWidgets/QDialog \
+ C:/graduat_design/client/include/ui/chat_page.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtCore/QPointer \
+ C:/APP/QT/6.11.1/mingw_64/include/QtCore/qpointer.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtCore/QTimer \
+ C:/APP/QT/6.11.1/mingw_64/include/QtCore/qtimer.h \
+ C:/graduat_design/client/include/protocol.h \
+ C:/APP/QT/6.11.1/mingw_64/include/QtCore/QString \
  C:/APP/QT/6.11.1/mingw_64/include/QtCore/QJsonDocument \
  C:/APP/QT/6.11.1/mingw_64/include/QtCore/QByteArray \
  C:/APP/QT/6.11.1/mingw_64/include/QtCore/QDataStream \
@@ -504,8 +557,6 @@ CMakeFiles/psych_client.dir/src/ui/main_window.cpp.obj: \
  C:/APP/QT/6.11.1/mingw_64/include/QtNetwork/qtnetworkexports.h \
  C:/APP/QT/6.11.1/mingw_64/include/QtNetwork/qabstractsocket.h \
  C:/APP/QT/6.11.1/mingw_64/include/QtNetwork/qhostaddress.h \
- C:/APP/QT/6.11.1/mingw_64/include/QtCore/QTimer \
- C:/APP/QT/6.11.1/mingw_64/include/QtCore/qtimer.h \
  C:/APP/QT/6.11.1/mingw_64/include/QtCore/QHash \
  C:/graduat_design/client/include/ui/admin_page.h \
  C:/graduat_design/client/include/utils/auth_manager.h \
